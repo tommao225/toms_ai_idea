@@ -1,0 +1,62 @@
+{
+  "id": "the-mirage-estates-past",
+  "title": "戏梦山庄的过往",
+  "seal": "山庄",
+  "category": "图志",
+  "hand": "戏梦山庄旧人",
+  "handStatus": "inferred",
+  "script": "楷书",
+  "carrier": "纸",
+  "summary": "图释、商会名录、三杰赋与武训，写戏梦山庄的旧日体面。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 4,
+  "regions": [
+    "梅谷湖",
+    "庞镇"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "戏梦山庄图释",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "本商会旧址，初为小筑，后扩为山庄。今再拟扩建，依山就水，延展四隅。\n\n前接庞镇集市，便通商贾；后虽倚断魂禁地，可砌石为界，据地势之威以安基业。",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_005"
+    },
+    {
+      "no": 2,
+      "title": "商会名录",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "谨此列名铭志，十二本邑翘楚，同启鼎新之业。\n\n余成章\n将门之后，开设武馆兵器铺，群侠敬重。\n\n姚乐天\n主酒肆客栈，性烈人豪，门下昼夜喧腾如沸。\n\n高渊\n香料、药材巨擘。商号远通西域，惠及黎庶。雅好民俗技艺，广结江湖奇士。\n\n柳千帆\n……",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_006"
+    },
+    {
+      "no": 3,
+      "title": "三杰赋",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "幸得三杰齐到访，群英慕名至，偶戏佳声扬。\n\n席间，玉音子潜心宫商，以指叩案，妙韵和鸣；荒行子兀自独酌，偶发一语，必点武道迷津；墨玑子温润随性，与吾辈以诗佐酒，尽抒江湖豪情。\n\n可叹世道多舛，怪面横生。幸有三杰仗剑，扶正道于将倾！且尽杯中，同醉此宵，共咏昆仑英雄！",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_Letter_008"
+    },
+    {
+      "no": 4,
+      "title": "废弃的武训",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "诸位护院：\n\n演武场乃我等切磋技艺、精进武功之地，当点到为止，不得结怨生仇。\n\n胜者可得雅座戏票一张，与众宾客同赏同乐！\n\n望诸位奋勇争先，一展所长！",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_Letter_007"
+    }
+  ],
+  "gameDescription": "依山傍水起层轩，百戏争辉胜昼天。\n门连闹市通商旅，广纳宾朋列玉筵。\n演武台高争雅券，宫商调里醉华烟。\n莫道断魂邻禁地，笙歌一曲隔云边。",
+  "gameCode": "XiMeng",
+  "coverImage": "game/books/covers/book-ximengshanzhuangdeguowang.webp",
+  "coverKind": "book",
+  "coverLabel": "戏梦山庄的过往"
+}

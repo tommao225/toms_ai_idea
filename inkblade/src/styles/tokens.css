@@ -1,0 +1,26 @@
+﻿:root {
+  color-scheme: dark;
+  --ink: #08090a;
+  --ink-2: #0f1112;
+  --ink-3: #17191b;
+  --ink-4: #222527;
+  --paper: #e9dfc8;
+  --paper-2: #ddcfb2;
+  --paper-3: #cbb894;
+  --cinnabar: #a92f26;
+  --cinnabar-2: #c74a36;
+  --gold: #b08d57;
+  --ash: #8d877c;
+  --ash-2: #b7afa1;
+  --line: rgba(233, 223, 200, 0.14);
+  --line-strong: rgba(233, 223, 200, 0.32);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  --brush: "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", cursive;
+  --cursive: "STKaiti", "KaiTi", "楷体", var(--brush);
+  --latin: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --max: 1240px;
+  --gutter: clamp(18px, 4vw, 56px);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  --paper-image: none;
+}
+

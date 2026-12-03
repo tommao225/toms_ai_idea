@@ -1,0 +1,261 @@
+{
+  "id": "beiqixigu",
+  "name": "悲泣溪谷",
+  "order": 2,
+  "summary": "峡谷、山洞、山道与龙柱一带的石刻群，题刻内容能从本地化表里完整校出。",
+  "sourceNote": "文字取自游戏本地化表；位置按资源键归入当前地域，截图与现场校字待补。",
+  "works": [
+    {
+      "id": "bxg-shike-cangtoushi1",
+      "kind": "carving",
+      "title": "藏头诗石刻",
+      "location": "悲泣溪谷·峡谷",
+      "carrier": "石",
+      "script": null,
+      "transcription": "熠熠星河落翠微，世外仙源醉忘归。\n其下幽泉漱玉冷，伟崖悬松伴云飞。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "按两行藏头诗录文；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_CangToushi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-chukou1",
+      "kind": "carving",
+      "title": "谷口石刻",
+      "location": "悲泣溪谷·谷口",
+      "carrier": "石",
+      "script": null,
+      "transcription": "幽谷砺剑\n危峰削壁入云端，险径盘空落雨寒。\n风行幽壑追龙啸，云卷松涛起狂澜。\n崇山峻岭终能越，江湖风雨更难安。\n磨刀砺剑明此志，除凶斩恶洗尘寰。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "首行为题，后四行为诗；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_ChuKou1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike1",
+      "kind": "carving",
+      "title": "断石刻（一）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "漱石枕流",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "四字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike2",
+      "kind": "carving",
+      "title": "断石刻（二）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "空谷清音",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "四字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike3",
+      "kind": "carving",
+      "title": "断石刻（三）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "此山中",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "三字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike4",
+      "kind": "carving",
+      "title": "断石刻（四）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "壁立千仞",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "四字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe4"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike5",
+      "kind": "carving",
+      "title": "断石刻（五）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "古洞流泉",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "四字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe5"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-duanshike6",
+      "kind": "carving",
+      "title": "断石刻（六）",
+      "location": "悲泣溪谷·断石",
+      "carrier": "石",
+      "script": null,
+      "transcription": "剑横北斗，踏破山河",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "八字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_DuanShiKe6"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-jueju1",
+      "kind": "carving",
+      "title": "绝句石刻",
+      "location": "悲泣溪谷·峡谷",
+      "carrier": "石",
+      "script": null,
+      "transcription": "卸甲抛尘事，披蓑卧烟霞。\n长醉山光里，枕石数落花。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "五言绝句；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_JueJu1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-longzhumenkou",
+      "kind": "carving",
+      "title": "龙柱门口石刻",
+      "location": "悲泣溪谷·龙柱门口",
+      "carrier": "石",
+      "script": null,
+      "transcription": "禳灾止厄",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "四字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_LongZhuMenKou"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-longzhushanya",
+      "kind": "carving",
+      "title": "龙柱山崖石刻",
+      "location": "悲泣溪谷·龙柱山崖",
+      "carrier": "石",
+      "script": null,
+      "transcription": "上慰先祖，下安苍生",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "八字题刻。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_LongZhuShanYa"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-shandao1",
+      "kind": "carving",
+      "title": "山道石刻",
+      "location": "悲泣溪谷·山道",
+      "carrier": "石",
+      "script": null,
+      "transcription": "绝涧行\n空山人迹远，苍崖古道凶。\n苔篆青阶刻，枯藤刀剑鸣。\n龙吟幽谷寂，雷响百兽惊。\n何日风云定，闲说天下平。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "首行为题，后四句为五言诗；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_ShanDao1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-shandong1",
+      "kind": "carving",
+      "title": "山洞石刻",
+      "location": "悲泣溪谷·山洞",
+      "carrier": "石",
+      "script": null,
+      "transcription": "圣母慈，耀无边。悯苍生，降人间。\n劫火起，世道艰。众生苦，泪涟涟。\n仰圣容，心始安。诚一念，达九天。\n消罪业，解冤愆。度幽冥，济尘寰。\n如甘露，润心田。如明灯，破长暗。\n神恩重，报难全。愿生生，侍座前。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "圣母颂六章；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_ShanDong1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bxg-shike-tingzi1",
+      "kind": "carving",
+      "title": "亭子石刻",
+      "location": "悲泣溪谷·亭子",
+      "carrier": "石",
+      "script": null,
+      "transcription": "溪山吟\n翠谷流泉绕石深，苍松覆岫锁云痕。\n飞虹饮涧摇清浅，乱竹穿风弄晓昏。\n江湖攘攘多侠客，世道昏昏恨无门。\n待将妖邪祭神鬼，藏锋洗剑隐烟村。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "首行为题，后四句为七言诗；位置待截图。",
+      "evidence": [
+        "loc: Dlg_XG_ShiKe_TingZi1"
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "hua-the-bride",
+  "title": "新娘阿花",
+  "seal": "阿花",
+  "category": "信札",
+  "hand": "媒婆、阿花父亲、阿辉等",
+  "handStatus": "documented",
+  "script": "小楷、俗体与粗笔并存",
+  "carrier": "纸",
+  "summary": "同一桩婚事留下几种完全不同的手笔：媒婆的红纸、父亲的小楷、阿辉七扭八歪的信。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 7,
+  "regions": [
+    "悲泣溪谷"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "媒婆的信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "如今李员外膝下仅此一子，二十有三，天性纯良，体魄健壮，食量亦非常人可比，当真是千里挑一的佳婿！\n\n万望宋公多加考虑，莫使令嫒错失此等良缘！\n\n媒人王氏",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_018",
+      "image": "game/books/pages/新娘阿花/01-媒婆的信.webp"
+    },
+    {
+      "no": 2,
+      "title": "阿花父亲回信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "承蒙夫人牵线搭桥！\n\n小女得配高门，实乃祖宗积德，三生有幸！\n\n至于小女与邻家之子交好一说，不过邻里闲话，夫人切莫挂怀！敝人亦当严加教诲，使小女更明事理，成此秦晋之好！\n\n宋孚 敬上",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_019",
+      "image": "game/books/pages/新娘阿花/02-阿花父亲回信.webp"
+    },
+    {
+      "no": 3,
+      "title": "阿辉的书信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "李家那个大傻子，你可千万不能嫁！\n\n我没李家有钱，但我有膀子力气！你值当地上最美的花，天上最亮的月，我都要寻来给你！\n\n明晚半夜，村头溪边，我等你！咱们远走高飞！\n\n辉",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_020",
+      "image": "game/books/pages/新娘阿花/03-阿辉的书信.webp"
+    },
+    {
+      "no": 4,
+      "title": "轻佻的召集令",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "昨日隔壁村办喜事，不料红事变白事，新娘子给新郎开了膛，还趁乱逃之夭夭，不知去向！\n\n听说那新娘姿色绝伦，若真能逮住，定要瞧瞧是何等人物！有胆量的，石蒜花谷，咱们一同会会那美娇娘！",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_021",
+      "image": "game/books/pages/新娘阿花/04-轻佻的召集令.webp"
+    },
+    {
+      "no": 5,
+      "title": "相公柳上励",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "相公啊，我一直在那浓烟滚滚的高塔下等你……\n\n犹记那日赏月，你指月为誓，说：“蔷薇荼荼，明月皎皎，亦可照你我二人，情意绵长，此心不渝。”\n\n相公啊，你的誓言可还作数？\n\n阿花",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_022",
+      "image": "game/books/pages/新娘阿花/05-相公柳上励.webp"
+    },
+    {
+      "no": 6,
+      "title": "相公黄妙",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "相公啊，我一直在那浓烟滚滚的高塔下等你……\n\n犹记那日，你用草杆编花，别在我发上。你还说，有朝一日，定要为我画眉梳妆。\n\n相公啊，你的誓言可还作数？\n\n阿花",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_023",
+      "image": "game/books/pages/新娘阿花/06-相公黄妙.webp"
+    },
+    {
+      "no": 7,
+      "title": "相公贾千秋",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "相公啊，我一直在那浓烟滚滚的高塔下等你……\n\n犹记那日，我寻到你时，你正醉倒在一片红色的花丛中，像一张摊开的面皮。可你嘴里还在咕哝说，定会为我办一场最风光的喜宴。\n\n相公啊，你何时来兑现你的誓言？\n\n阿花",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_024",
+      "image": "game/books/pages/新娘阿花/07-相公贾千秋.webp"
+    }
+  ],
+  "gameDescription": "约定的人没有来。来的是他的死讯，和一个痴傻的新郎。\n\n哄睡那痴人，再摸出嫁妆箱底的刀……她听说过，有一个法子，能让死人还魂。",
+  "gameCode": "AHua",
+  "coverImage": "game/books/covers/book-ahuajilu.webp",
+  "coverKind": "book",
+  "coverLabel": "阿花辑录"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "reflections",
+  "title": "沉思杂记",
+  "seal": "杂记",
+  "category": "随笔",
+  "hand": "佚名",
+  "handStatus": "unknown",
+  "script": null,
+  "carrier": "纸",
+  "summary": "十八则短记谈影境武林、门派与旧事，是最接近地方志的一册。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 18,
+  "regions": [
+    "跨区域",
+    "悲泣溪谷",
+    "血色森林",
+    "陆家村",
+    "庞镇",
+    "狱山",
+    "梅谷湖"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "影境武林",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": true,
+      "body": "影境东临无尽大海，北及雪原冰川，西面与茫茫荒漠相连，南部则遍布火山沼泽。\n\n平原依耕地而繁荣，河海因商贸而富庶，而山林戈壁则因偏僻贫瘠，或人烟稀少，或动荡不休。\n\n但无论是何处所在，有人的地方，便有三教九流，便有人情世故。一人独行，两人携手，三人齐聚，便有了武林。成千上万的大小门派，各行各业的贩夫走卒，便汇聚成这武林中的芸芸众生。\n\n武林中不乏阴谋诡计，更未曾有过恒久不变的顶峰。但总会有真切的情感、人性应有的尊严与辉光，无法被那残酷的角逐所掩埋。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_001"
+    },
+    {
+      "no": 2,
+      "title": "正道联盟",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": true,
+      "body": "正道联盟为武林中一众名门正派共同构筑起的庞大联盟力量。\n\n最初，武林的实际掌控者龙氏家族，召集武林中十八个主要的正道门派，组建起“武林正道联盟”，而后逐渐将其壮大，发展为联合了一百七十余门派的强大势力。而随着龙氏覆灭，武林正道联盟声望日渐衰颓。\n\n九年前，“怪面”之乱爆发，武林中人心惶惶动乱不休，正道联盟组织力量抵抗“怪面”，却收效甚微，损失惨重，颇有分崩离析之势。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_003"
+    },
+    {
+      "no": 3,
+      "title": "Pangzhen（中文名待核）",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": false,
+      "body": "庞镇，本是因冰镇酒而兴盛的东方小镇。镇上酒楼众多，风物宜人。\n\n富商巨贾纷纷于此置业安居，更有十二位本地富商，合建商会小筑，后又扩建为演出百戏的戏梦山庄。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_012"
+    },
+    {
+      "no": 4,
+      "title": "驿站，难得的休憩之所",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "“怪面”之乱爆发之初，正道联盟于武林各处广设驿站，供往来奔波的侠客、商贾落脚歇息。\n\n然随着怪面日益猖獗，正道式微，驿站也日渐凋敝，纵使屋舍尚存，亦无人打理照应。\n\n而那些仍有正道中人驻守的驿站，便是难得的休憩之所。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_013"
+    },
+    {
+      "no": 5,
+      "title": "杀气塔废墟",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "“十一人阁”覆灭后，其制造“怪面”的杀气改造塔尽数被毁。唯余塔内熔炉，因无人知晓关闭之法，只得任其日夜空转，黑烟蔽日。\n\n然近年，炉心频生异变。深入塔内者，极易受其污染，体表逐渐硬化如金属。但有僧人的功法可抵御此等侵蚀，甚至能化其力为己用，伤其无血，毒火不侵，独畏雷击。\n\n受此牵连，近来大量僧人被诱入废墟深处，不知这幕后黑手，究竟是何方势力？",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_014"
+    },
+    {
+      "no": 6,
+      "title": "龙柱封着何物？",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "这溪谷中的龙柱虽近在眼前，然若抵达，还需穿过一处山洞。\n\n昔年幻术师行事无忌，肆意在影境中撕开连通表里武林的裂缝，终酿滔天大祸。\n\n其间因果，或与当时统御武林的龙氏家族有关。故而为安抚人心，龙氏家族耗巨资，聚异士，筑起封印通路“入口”的“楔子”。便成了这遍布影境的龙柱。\n\n如今，多数龙柱已在龙氏覆灭与怪面之乱中崩毁。但也有部分残柱，竟被其所封之物“唤醒”，反现大凶之象。此处龙柱杀气弥漫，莫非正是此因？",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_015"
+    },
+    {
+      "no": 7,
+      "title": "里武林",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "里武林，即有着不同于现世时间、空间运作规则的一片异空间。因无数修习“幻术”之人的不断触及、开启，而逐渐显现出宽广与复杂。\n\n里武林中，人的意识可投影出新的事物、景象。已死之人残留的意识，也可在此存在。\n\n而“里武林”中的争斗，虽无流血，却更加凶险——败者会迷失于胜者的幻境中，连心智也被其操纵。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_011"
+    },
+    {
+      "no": 8,
+      "title": "血色森林",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "血色森林，本为苍翠所在。\n\n两年前，昆仑三杰率正道于林间设伏，围剿怪面，战况惨烈。正道、怪面皆尸骸成丘，死伤无数。杀气伴着血气，下渗根须，上染叶脉，浸红满山林木。\n\n而今，借着残存邪器进行了改造的山贼马匪，仍在林中游荡。枝头红叶已愈发凄艳，宛若泣血。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_016"
+    },
+    {
+      "no": 9,
+      "title": "妙手小张是何许人也？",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "江湖中曾有一奇侠，千变万化，真假莫辨，分身亦有数个。专盗名门利刃、稀世秘籍，却从不碰穷人家的米粮。\n\n而今，江湖又出一奇人，分身不多，只有五个，所携奇货，却是无所不有——溶剂、金属、香灰、符纸……样样皆备。凡有价之物，皆可与他交换。\n\n纵然是这般的世道，也无人敢偷他的东西。起这心思的人，要么连他的影子都摸不着，要么便被那系着铜钱的飞刀，高高挂到树上。\n\n如今，此人新接了一桩买卖：为身份非同寻常的雇主，寻访几件遗失的珍宝。\n\n若问此人是谁，论年纪，当非那位奇侠本人，倒该是他子侄辈的人物。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_017"
+    },
+    {
+      "no": 10,
+      "title": "白山派",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "立派数百年之久的白山派曾为武林大派，更是武林正道的中流砥柱。\n\n直到彼年的掌门继任大会，独孤灵鹤凭借杀气改造的力量，血洗了整个白山，以报昔年杀子之仇。自此，白山派再不复往日鼎盛。\n\n门派倾颓之际，毕桃桃担起掌门之职，重整旗鼓，并率领众弟子加入了昆仑三杰领导的正道力量，共抗怪面。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_004"
+    },
+    {
+      "no": 11,
+      "title": "镜林游记",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "今日独行，误入林薮深处。烟霞渐浓，笼罩四野，忽见一古榕蟠踞于前，肤理纠结，迥非凡俗。\n\n其干罅隙间，竟生一人面，轮廓栩栩，神情诡谲，引人心胆生寒。霎时，此树方圆妖氛乍现，乾坤倒错，邪异之象破空而出……心下大骇，急寻出路。",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_006",
+      "image": "game/books/pages/沉思杂记/11-镜林游记.webp"
+    },
+    {
+      "no": 12,
+      "title": "陆家村",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "陆家村，依山傍水，毗邻庞镇，故而早年便有飞贼，在村中暗设往来庞镇的密道，贩运黑货。\n\n而为着村后梅谷湖北、枷笼山山顶，供奉着列祖列宗的陆氏宗祠，哪怕是“怪面之乱”后，此地仍屡遭怪面余孽侵扰，仍有许多村民，坚守在村中。\n\n后来，“昆仑三杰”来此剿除怪面，为这风雨飘摇的村子撑起了一片庇护与希望。\n\n然一年前的那场惨胜后，昆仑三杰再未共守大营；正道大营亦元气大伤，变故渐生；正道联盟更是名存实亡。陆氏村民也再次失去依仗。\n\n他们似乎彻底断了拔剑反抗的念想。近一年来，村中对“蒙花圣母”的信仰格外盛行，甚至四下蔓延。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_018"
+    },
+    {
+      "no": 13,
+      "title": "龙氏家族",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "龙氏家族，武林正道联盟的领导者，江湖公认的第一世家。\n\n龙氏以商贾起家，继而逐步暗控武林财脉，更创立独门武学，以独有的金色剑气名震江湖。\n\n除了极具威势的财力与武力，龙氏家族亦行事光明磊落，兼具裁决江湖是非之威望，故而深受传统正道门派的敬服与追随。\n\n聚拢同道，铁腕伐异，使龙氏长盛不衰。而在鼎盛背后，龙氏内部的争斗，也从未止息过。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_007"
+    },
+    {
+      "no": 14,
+      "title": "暗魔天堡",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "暗魔天堡，昔年江湖唯一能与龙氏分庭抗礼的“黑道”势力。\n\n其先祖意外与龙氏家族结怨，以致暗魔天堡被龙氏为首的江湖正道敌视打压。\n\n身负奇异血脉，天性孤高冷傲的魔堡中人，无心角逐，却也不惧敌对。抗衡之中，魔堡获得了边缘门派与叛逆之众的拥戴，也顺势成为“异端”的庇护。\n\n而不同于龙氏家族，暗魔天堡避世独立，不立宗派；族中人丁不盛，但理念相通。加之独特的武功与行事作风，使得魔堡以一种神秘的强大威慑武林。\n\n直至三十余年前，暗魔天堡覆灭在一场蓄谋已久的大火中。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_008"
+    },
+    {
+      "no": 15,
+      "title": "八卦阁",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "八卦阁乃武林中消息汇聚之所，散布影境各地，分号五十有余。\n\n其分号主事，皆非“八卦童子”；江湖之中，亦无此号人物。\n\n然若将五十余位主事算作一人，便成了那所谓的“八卦童子”。\n\n天下没有“八卦童子”不知道的事。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_019"
+    },
+    {
+      "no": 16,
+      "title": "缺损的《山道地图》",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "（一份简单的草图，笔墨潦草。其中，圣母娘娘庙被特别标注了出来。约是两炷香路程。）",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_016"
+    },
+    {
+      "no": 17,
+      "title": "梅谷六景",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "百年前，此地兵戈鏖战，白骨沉泥。后有渔者网鲤，丰硕鲜美，竟胜他处百倍。又有梅树伴水而生，红艳欲滴。\n\n故风雅之士日渐结庐于此，讳谓“埋骨”，便更名“梅谷”，又建乐坊，赏梅听曲。\n\n然每逢阴雨之夜，犹有金戈铁马声于此低徊。",
+      "bodySource": "DT_LocTable:ReadingDes_MGC_Letter_004"
+    },
+    {
+      "no": 18,
+      "title": "断魂山地志",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "断魂山者，位处梅谷湖西北隅，山势奇绝，峰峦叠嶂。其间至高至险者，断魂崖也。\n\n昔年崖顶突现奇观，戾气冲霄，当日竟飘飞雪，自此经年不化，再鲜有过客。更有传曰：“霜雪落，神鬼殁！”",
+      "bodySource": "DT_LocTable:ReadingDes_QSD_Letter_003"
+    }
+  ],
+  "gameCode": "ChenSi",
+  "coverImage": "game/books/covers/book-chensizaji.webp",
+  "coverKind": "book",
+  "coverLabel": "沉思杂记"
+}

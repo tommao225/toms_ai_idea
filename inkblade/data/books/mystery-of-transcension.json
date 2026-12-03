@@ -1,0 +1,102 @@
+{
+  "id": "mystery-of-transcension",
+  "title": "杀气改造之谜",
+  "seal": "杀改",
+  "category": "典籍",
+  "hand": "技术典籍抄手",
+  "handStatus": "inferred",
+  "script": "楷书",
+  "carrier": "纸",
+  "summary": "解释杀气、机关术与龙体改造的技术典籍，含《浑源石志》残篇。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 8,
+  "regions": [
+    "悲泣溪谷",
+    "庞镇",
+    "正道大营"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "杀气是什么？",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "杀气乃一切武功之本。\n\n它来源于芸芸众生的恩怨情仇、嬉笑怒骂，从屠夫宰猪到高手对决，只要出手有制敌之心，就必定携带着杀气。\n\n制敌取胜的信念越强，杀气越精纯，招式威力也越大。真正的高手，可以在微妙的平衡间操控杀气，而不会被杀气所掌控，冲昏理智。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_002"
+    },
+    {
+      "no": 2,
+      "title": "杀气改造",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "杀气改造，即将杀气生成装置植入人体，辅以一定程度的肢体改造，可使人造杀气源源不断地流淌于使用者的五脏六腑、奇经八脉，充盈之盛，远非寻常武者可比。\n\n使用者武学愈是精深，阅历愈是深厚，与此法门相合而激发的力量便愈是强横。\n\n然而如此得来的杀气，亦会日渐侵蚀其心志，终将使用者化作只知杀戮的机器。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_006"
+    },
+    {
+      "no": 3,
+      "title": "机关术",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "以燃料能源替代杀气，操控机关齿轮等机械造物的技术，便是“机关术”。\n\n许多机关师凭借精湛的工匠技艺，和充满巧思的机关设计行走江湖，全然不亚于最顶尖的武者。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_010"
+    },
+    {
+      "no": 4,
+      "title": "《浑源石志·龙体改造篇》",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "……\n以浑源石制器。杀气波动减缓者，不足二成。\n\n粗研内服，初见成效，杀气波动减缓者，升至五成，有待继续观察。",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_009",
+      "image": "game/books/pages/杀气改造之谜/04-《浑源石志·龙体改造篇》.webp"
+    },
+    {
+      "no": 5,
+      "title": "杀气炉操作须知事项",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "若炉水灼蚀皮肤，当即刻削尽伤处，勿存侥幸。\n\n杀气蚀肺，久吸必殆。操作时须覆铁面掩口。\n\n身有伤处者，勿近炉畔。\n\n……",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_028",
+      "image": "game/books/pages/杀气改造之谜/05-杀气炉操作须知事项.webp"
+    },
+    {
+      "no": 6,
+      "title": "勘探调査",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "……炉火已熄，其内渣土堆积，未见浑源石残存……\n\n今杀气暴动日益频繁……恐怕……唯内服残渣一试……",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_030",
+      "image": "game/books/pages/杀气改造之谜/06-勘探调査.webp"
+    },
+    {
+      "no": 7,
+      "title": "心脉经注",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "心者，生之本也。\n\n杀气改造之法，集武学、奇术、机关术之大成者，可引杀气流贯，远胜寻常高手所蓄。\n\n若以精巧杀气装置代人心脏，成气血之源，岂非既可得无穷杀机，亦能延人寿数乎？",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_007"
+    },
+    {
+      "no": 8,
+      "title": "医者的手记残页",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "白山派雯师姐素性温和，然进行龙体之术后，她竟性情大变，时有暴戾之气。\n\n余翻阅谢氏门人旧卷，得一法门：自断双臂，以己身为器，可吸纳他人杀气。此法虽是凶险，然若抽尽毒性杀气，使大营弟子还诸本性，我辈在所不惜。\n\n……确能抽取杀气……今渐觉男子之力苦涩难耐，唯女弟子之气清香甘甜。\n\n……今日行医，竟将一女弟子之杀气抽尽，形如风干之木……哈哈！畅快，畅快！",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_019"
+    }
+  ],
+  "gameDescription": "随“十一人阁”一同在武林中播撒混乱的，是一种名为“杀气改造”的法门。\n\n能让人战力大增，却也会使人沦为被杀气驱使的行尸走肉。无人可以幸免。",
+  "gameCode": "GaiZao",
+  "coverImage": "game/books/covers/book-shaqigaizaozhimi.webp",
+  "coverKind": "book",
+  "coverLabel": "杀气改造之谜"
+}

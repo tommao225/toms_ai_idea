@@ -1,0 +1,90 @@
+{
+  "id": "the-heralds-experiment-notes",
+  "title": "梦差实验手札",
+  "seal": "手札",
+  "category": "手札",
+  "hand": "梦差",
+  "handStatus": "inferred",
+  "script": "行书",
+  "carrier": "纸",
+  "summary": "从娘娘圣躯到零号人偶，梦差实验的七页记录。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 7,
+  "regions": [
+    "正道大营",
+    "悲泣溪谷",
+    "庞镇"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "【梦差实验手札】娘娘圣躯",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "【序】\n若以“囚命”之制偶技艺，夺天地之造化，成至高至圣之躯，方可载圣母娘娘无上伟力。\n\n陆家村愚民虽资质不足，但数量众多，应当足以成此大计。\n……\n【第一百五十八日】\n陆家村：\n十一号，双臂溃烂\n十三号，头颅碎裂\n十四号，躯干腐化\n二十号，未能成形……这些凡夫俗子的血肉，果然不堪大用！",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_001"
+    },
+    {
+      "no": 2,
+      "title": "【梦差实验手札】零号人偶",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "【第一百九十四日】\n那些“正道侠女”，她们的意识和血脉，果然比那些愚民强上百倍！\n\n再加上“零号”……优美的肢体，非凡的幻术才能，还有那冰冷、哀伤而又坚韧的意识。研究她，实在令人醍醐灌顶！\n\n不愧是“公子”，这一计委实精妙。今零号人偶在手，必能事半功倍。",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_002"
+    },
+    {
+      "no": 3,
+      "title": "【梦差实验手札】熄心",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "【第二百八十三日】\n终于可以开始“无限煌心”实验了。\n\n一旦此法完成，圣躯便能以煌心作为能量之源，待圣母娘娘的意识完整无缺地转移其中，煌心所生之杀气，必能任圣母娘娘取之不尽用之不竭！\n\n我的圣母娘娘啊，仁德宽厚的圣母娘娘啊，已被那些卑劣的规则束缚于里武林太久了！如今，表里武林，皆可归于圣母娘娘的掌心了！",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_003"
+    },
+    {
+      "no": 4,
+      "title": "【梦差实验手札】圣躯完成",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "【第三百五十七日】\n一号：意识残缺，但形态完整\n二号：眼神呆滞，躯体完好\n三号：能保持清醒，但难堪大用\n四号：失败品（这一行被划去了。）\n五号：近乎完美，可惜未能稳定\n六号：令人欣喜的进展\n\n……七号……一切近乎完美，若无意外，必能成为承载娘娘意识的最佳容器！",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_004"
+    },
+    {
+      "no": 5,
+      "title": "【梦差实验手札】装载熄心",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "【第三百六十日】\n“七号”已成，可定名“娘娘圣躯”，即刻送往戏梦山庄，与“无限煌心”进行最终合并。",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_005"
+    },
+    {
+      "no": 6,
+      "title": "【梦差实验手札】裂缝准备",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "【第三百六十一日】\n今日会晤至高尊者，所议皆妥。待煌心与圣躯结合后，便可实行仪式。\n\n此事何其幸甚！至高尊者得圣婴助力，将“门”打开的时间提前了一甲子之多！\n\n圣母娘娘临世，实属天意！",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_006"
+    },
+    {
+      "no": 7,
+      "title": "【梦差实验手札】备用圣躯",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "【第三百六十二日】\n那“组织”叛徒实在难测……为防变故，需先将备用圣躯“六号”送至断魂山顶。",
+      "bodySource": "DT_LocTable:ReadingDes_MengChai_Page_007"
+    }
+  ],
+  "gameDescription": "手札之中，未记任何“人”的名字，只有一串串编号，连同那扭曲的狂热，一并被记录下来。",
+  "gameCode": "ShiYan",
+  "coverImage": "game/books/covers/book-mengchashiyanshouzha.webp",
+  "coverKind": "book",
+  "coverLabel": "梦差实验手札"
+}

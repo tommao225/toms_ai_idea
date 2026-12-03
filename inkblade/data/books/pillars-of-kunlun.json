@@ -1,0 +1,111 @@
+{
+  "id": "pillars-of-kunlun",
+  "title": "昆仑三杰",
+  "seal": "昆仑",
+  "category": "文书",
+  "hand": "正道联盟书手",
+  "handStatus": "inferred",
+  "script": "楷书",
+  "carrier": "纸",
+  "summary": "弟子评语、联剿策论、委任状与檄文，写的是三位名门高手如何被门派记忆。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 9,
+  "regions": [
+    "正道大营",
+    "悲泣溪谷",
+    "陆家村",
+    "狱山"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "昆仑三杰是谁？",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": true,
+      "body": "昆仑派大师姐玉音子，二师兄荒行子，三师弟墨玑子，三人并称昆仑三杰。\n\n三人武功修为不相上下，性情则各有不同。玉音子性情刚烈，荒行子沉默寡言，墨玑子则为人温润随和。江湖中人对玉音子心怀崇敬，对荒行子多有畏惧，而对墨玑子则甚是拥护爱戴。\n\n昔日，昆仑三杰乃正道联盟在烨城一带的中流砥柱，声威赫赫。“怪面之乱”爆发后，正道联盟特意将三人遣调至此，肩负起团结附近弱小门派，共剿怪面残余，守护武林安宁之重任。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_005"
+    },
+    {
+      "no": 2,
+      "title": "弟子们评价",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "玉音子大人武功卓绝，品性高洁，更怀慈柔之心，常收孤女入门下，不求武学精进，只为予一隅安宁。\n\n荒行子大人寡言重行，曾孤身直入怪面据点，数日方归，竟携数颗强敌头颅。\n\n墨玑子大人书剑双绝，君子风度，尤善调停纷争。纵江湖恩怨盘根错节，亦能化干戈为玉帛。",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_027",
+      "image": "game/books/pages/昆仑三杰/02-弟子们评价.webp"
+    },
+    {
+      "no": 3,
+      "title": "联剿策论",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "今陆家村已为“怪面”所据，然村中尚有百姓藏身于地窖、废屋。怪面狂悖，若贸然于村中交战，恐致无辜罹难。\n\n故宜于西南树林设伏，诱敌出村，引入林中。待其兵力分散，再各个击破，方为上策。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_015",
+      "image": "game/books/pages/昆仑三杰/03-联剿策论.webp"
+    },
+    {
+      "no": 4,
+      "title": "正道联盟委任状",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "诸江湖同道敬鉴：\n\n怪面肆虐东部，涂炭生灵，其罪罄竹难书，剿灭之事刻不容缓！\n\n兹正道联盟特此委任： 昆仑派玉音子为东武林总指挥，即日起统领各派精英豪杰，全权负责清剿怪面事宜。\n\n望玉音子当仁不让，领众英荡涤邪道，早复江湖太平！\n\n特此文告       \n正道联盟  凌云九座（印）",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_002"
+    },
+    {
+      "no": 5,
+      "title": "正道大营工事图",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "（森严周密的正道大营布防规划图。\n\n营前防御工事夹道而设，踞山成关；正门一双箭塔巍然耸立，俯瞰战场。刀盾壁垒、陷阱关隘，遍及大营内外，尽显一片肃杀。）",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_010"
+    },
+    {
+      "no": 6,
+      "title": "六宗门书",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "当今怪面肆虐，武林危如累卵，我六派素为中流砥柱，理当摒弃门户之见，以技艺互补、以气节相扶。\n\n如是聚众派之合力，凝正道之侠情，则邪道必寸隙难乘，江湖定再复清明！\n\n昆仑三杰  共书",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_006"
+    },
+    {
+      "no": 7,
+      "title": "琴谱札记",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "偶得先人残谱，慢板幽咽如泣。而江湖逍遥自在，慢曲难追豪情，不如将旧谱重编，增其节拍，添其跌宕，不为精奇，只求快意。",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_007"
+    },
+    {
+      "no": 8,
+      "title": "女弟子文书",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "敬禀吾师：\n\n弟子等已于大营内外妥善布防，请师父勿要为后方诸事分心挂虑。\n\n惟愿此番与“组织”协战，师父旗开得胜，荡涤妖邪，早日凯旋！\n\n众弟子  敬上",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_008"
+    },
+    {
+      "no": 9,
+      "title": "抗敌檄文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "吾等三人，蒙师门栽培，受正道厚望，更感念此番众门派勠力同心，诸江湖侠客千里驰援，万千百姓奋起抗暴，今特于此立誓：\n\n吾等必倾尽所能，以正克邪。怪面不灭，誓不罢休！愿诸君共瞩，天地共鉴！\n\n玉音子 荒行子 墨玑子 共书",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_013"
+    }
+  ],
+  "gameDescription": "时至今日，武林中依旧流传着“昆仑三杰”的赫赫威名。仿佛说得越多，传得越广，便越能守住昔日的荣光，便越能支撑住这摇摇欲坠的正道。",
+  "gameCode": "SanJie",
+  "coverImage": "game/books/covers/book-kunlunsanjie.webp",
+  "coverKind": "book",
+  "coverLabel": "昆仑三杰"
+}

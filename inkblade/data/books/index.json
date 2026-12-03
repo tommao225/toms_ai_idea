@@ -1,0 +1,301 @@
+{
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文未收录。",
+  "bookCount": 22,
+  "pageCount": 218,
+  "books": [
+    {
+      "id": "reflections",
+      "title": "沉思杂记",
+      "seal": "杂记",
+      "category": "随笔",
+      "pageCount": 18,
+      "regions": [
+        "跨区域",
+        "悲泣溪谷",
+        "血色森林",
+        "陆家村",
+        "庞镇",
+        "狱山",
+        "梅谷湖"
+      ],
+      "featured": false
+    },
+    {
+      "id": "investigating-the-villagers-belongings",
+      "title": "村民遗物调查",
+      "seal": "遗物",
+      "category": "文书",
+      "pageCount": 11,
+      "regions": [
+        "悲泣溪谷",
+        "血色森林",
+        "陆家村"
+      ],
+      "featured": false
+    },
+    {
+      "id": "the-order",
+      "title": "组织",
+      "seal": "组织",
+      "category": "密档",
+      "pageCount": 9,
+      "regions": [
+        "跨区域",
+        "血色森林",
+        "陆家村",
+        "庞镇"
+      ],
+      "featured": false
+    },
+    {
+      "id": "the-four-axes-case-files",
+      "title": "“四凶斧”案卷",
+      "seal": "四凶",
+      "category": "案卷",
+      "pageCount": 8,
+      "regions": [
+        "悲泣溪谷"
+      ],
+      "featured": true
+    },
+    {
+      "id": "hua-the-bride",
+      "title": "新娘阿花",
+      "seal": "阿花",
+      "category": "信札",
+      "pageCount": 7,
+      "regions": [
+        "悲泣溪谷"
+      ],
+      "featured": true
+    },
+    {
+      "id": "fragments-of-the-mandate",
+      "title": "正道联盟拾遗",
+      "seal": "拾遗",
+      "category": "文书",
+      "pageCount": 18,
+      "regions": [
+        "悲泣溪谷",
+        "血色森林",
+        "庞镇",
+        "正道大营",
+        "梅谷湖",
+        "狱山",
+        "断魂山"
+      ],
+      "featured": false
+    },
+    {
+      "id": "wulin-tales",
+      "title": "江湖异闻线索",
+      "seal": "异闻",
+      "category": "异闻",
+      "pageCount": 16,
+      "regions": [
+        "悲泣溪谷",
+        "陆家村",
+        "血色森林",
+        "庞镇",
+        "跨区域",
+        "狱山"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mystery-of-transcension",
+      "title": "杀气改造之谜",
+      "seal": "杀改",
+      "category": "典籍",
+      "pageCount": 8,
+      "regions": [
+        "悲泣溪谷",
+        "庞镇",
+        "正道大营"
+      ],
+      "featured": false
+    },
+    {
+      "id": "pillars-of-kunlun",
+      "title": "昆仑三杰",
+      "seal": "昆仑",
+      "category": "文书",
+      "pageCount": 9,
+      "regions": [
+        "正道大营",
+        "悲泣溪谷",
+        "陆家村",
+        "狱山"
+      ],
+      "featured": false
+    },
+    {
+      "id": "zuo-shangs-game",
+      "title": "左殇棋局",
+      "seal": "棋局",
+      "category": "密函",
+      "pageCount": 7,
+      "regions": [
+        "血色森林",
+        "陆家村",
+        "庞镇",
+        "梅谷湖"
+      ],
+      "featured": true
+    },
+    {
+      "id": "huangxings-betrayal",
+      "title": "荒行子的背叛",
+      "seal": "背叛",
+      "category": "密函",
+      "pageCount": 5,
+      "regions": [
+        "血色森林",
+        "正道大营",
+        "狱山"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mystery-of-the-lady",
+      "title": "圣母娘娘之谜",
+      "seal": "圣母",
+      "category": "经卷",
+      "pageCount": 10,
+      "regions": [
+        "陆家村",
+        "庞镇",
+        "狱山",
+        "梅谷湖"
+      ],
+      "featured": false
+    },
+    {
+      "id": "prayers-and-vows",
+      "title": "各式发愿文",
+      "seal": "发愿",
+      "category": "发愿文",
+      "pageCount": 9,
+      "regions": [
+        "陆家村",
+        "狱山"
+      ],
+      "featured": true
+    },
+    {
+      "id": "the-herald",
+      "title": "梦差",
+      "seal": "梦差",
+      "category": "密札",
+      "pageCount": 12,
+      "regions": [
+        "陆家村",
+        "正道大营",
+        "庞镇",
+        "悲泣溪谷"
+      ],
+      "featured": false
+    },
+    {
+      "id": "thread-binding-sect",
+      "title": "囚命",
+      "seal": "囚命",
+      "category": "典籍",
+      "pageCount": 15,
+      "regions": [
+        "陆家村",
+        "血色森林",
+        "庞镇",
+        "正道大营",
+        "悲泣溪谷"
+      ],
+      "featured": true
+    },
+    {
+      "id": "people-of-pangzhen",
+      "title": "庞镇众生相",
+      "seal": "众生",
+      "category": "市井文书",
+      "pageCount": 17,
+      "regions": [
+        "庞镇",
+        "狱山",
+        "梅谷湖"
+      ],
+      "featured": true
+    },
+    {
+      "id": "quick-hand-zhangs-relic-list",
+      "title": "妙手小张珍宝清单",
+      "seal": "清单",
+      "category": "清单",
+      "pageCount": 5,
+      "regions": [
+        "血色森林",
+        "陆家村",
+        "庞镇",
+        "梅谷湖"
+      ],
+      "featured": false
+    },
+    {
+      "id": "disciples-of-moji",
+      "title": "墨玑子的弟子们",
+      "seal": "弟子",
+      "category": "信札",
+      "pageCount": 8,
+      "regions": [
+        "正道大营"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mojis-final-letter",
+      "title": "墨玑子绝笔",
+      "seal": "绝笔",
+      "category": "绝笔",
+      "pageCount": 6,
+      "regions": [
+        "正道大营"
+      ],
+      "featured": true
+    },
+    {
+      "id": "the-heralds-experiment-notes",
+      "title": "梦差实验手札",
+      "seal": "手札",
+      "category": "手札",
+      "pageCount": 7,
+      "regions": [
+        "正道大营",
+        "悲泣溪谷",
+        "庞镇"
+      ],
+      "featured": false
+    },
+    {
+      "id": "the-mirage-estates-past",
+      "title": "戏梦山庄的过往",
+      "seal": "山庄",
+      "category": "图志",
+      "pageCount": 4,
+      "regions": [
+        "梅谷湖",
+        "庞镇"
+      ],
+      "featured": true
+    },
+    {
+      "id": "fragments-of-the-blackwater-crew",
+      "title": "水行帮拾遗",
+      "seal": "水行",
+      "category": "帮派文书",
+      "pageCount": 9,
+      "regions": [
+        "梅谷湖"
+      ],
+      "featured": false
+    }
+  ]
+}

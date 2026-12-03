@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/raw/
+public/assets/game/original/
+screenshots/inbox/
+tools/**/bin/
+tools/**/obj/
+*.log
+.DS_Store
+

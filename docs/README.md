@@ -139,3 +139,4 @@ related: [ADR-0001]
 |---|---|---|
 | films | [docs/films](films/README.md) | 原型转生产（进行中） |
 | crucible | [docs/crucible](crucible/README.md) | 立项与首个可玩版本（已确认） |
+| inkblade | [docs/inkblade](inkblade/README.md) | 书法档案站立项（进行中，MVP 已跑通） |

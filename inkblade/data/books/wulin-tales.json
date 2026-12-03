@@ -1,0 +1,184 @@
+{
+  "id": "wulin-tales",
+  "title": "江湖异闻线索",
+  "seal": "异闻",
+  "category": "异闻",
+  "hand": "江湖人，多人",
+  "handStatus": "inferred",
+  "script": null,
+  "carrier": "纸",
+  "summary": "密信、药方、手记、缉凶谱，一册由线索引出的江湖杂案。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 16,
+  "regions": [
+    "悲泣溪谷",
+    "陆家村",
+    "血色森林",
+    "庞镇",
+    "跨区域",
+    "狱山"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "队长陈柱的密信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "今有狂暴怪面作乱溪谷一带。持一残破锈刃，凶戾非常。凡中招者，皆血如泉涌，应正是我队此前遗失的“残钢刃”！\n\n着尔等速往溪谷夺回此刀，切记秘密行事，勿使荒大人知晓！否则我等全队人头不保！\n\n队长 陈柱",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_010",
+      "image": "game/books/pages/江湖异闻线索/01-队长陈柱的密信.webp"
+    },
+    {
+      "no": 2,
+      "title": "给副官的手令",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "付副官：\n\n前番你所疑之事，我恐节外生枝，徒添纷扰，故而暂且搁置。然……一味回避终非长久之计，直面真相方为吾辈正途。\n\n今见持此令者，望你助其寻得一二线索。\n\n队长  郑嵘  令",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_033",
+      "image": "game/books/pages/江湖异闻线索/02-给副官的手令.webp"
+    },
+    {
+      "no": 3,
+      "title": "玉儿的药方",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "金创草\n传闻多生在龙巢之外……虽然没见过龙巢，但似乎溪水边也能见到。\n\n凝脂叶\n偏爱生在频繁落石的山崖底下，与黄色野花为伴。\n去找时记得看头顶！千万别被石头砸到了！\n\n止血藤\n喜水，多攀附于水畔碎石或堤岸边沿，顺着溪流慢慢找总能遇见。",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_034",
+      "image": "game/books/pages/江湖异闻线索/03-玉儿的药方.webp",
+      "imageQuality": "hi"
+    },
+    {
+      "no": 4,
+      "title": "龙氏大学士的立碑报告",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "………………\n\n今龙柱遍立，然此任綦重，吾弗敢稍懈。唯求躬镌碑铭，永昭后世，并以此身奉守禁地，代偿族愆，百世不渝。\n\n龙氏大学士……",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_017",
+      "image": "game/books/pages/江湖异闻线索/04-龙氏大学士的立碑报告.webp"
+    },
+    {
+      "no": 5,
+      "title": "白赤练的手记",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "琴头：曾出现在陆家村。\n\n背板：被正道带去大营，森林东北部……\n\n琴弦：很多水的地方……梅谷湖？……唱曲声？……琵琶在响吗？……是幻觉……幻觉幻觉幻觉幻觉幻觉……",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_001",
+      "image": "game/books/pages/江湖异闻线索/05-白赤练的手记.webp"
+    },
+    {
+      "no": 6,
+      "title": "失散贼兄记录",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "瘦猴·老周\n长吊桥前遭马匪头子追杀，似乎藏身附近一人屠子盘踞的山洞内。\n\n飞鼠·李耗子\n被马匪头子关进地下洞窟。\n\n夜枭·阿贵\n探宝时遭狂犬袭击，失散处：营地旁有弩机的山洞。\n\n泥鳅·阿震\n失散处：白山派山舍地窖。或许地窖中还有别的出口……",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_011",
+      "image": "game/books/pages/江湖异闻线索/06-失散贼兄记录.webp"
+    },
+    {
+      "no": 7,
+      "title": "飞贼“滑溜手”的血书",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "当年我也是个人物。十三岁偷员外的玉带，十七岁摸了正道掌门的账本……\n\n可那天翻墙一腾手，金簪子落进那穷人家的草垛子……那家小孩扒拉出来，欢喜地叫喊着，“爹的病有救了！”我就想，罢了，老子这是劫富济贫，是积德，光彩。\n\n谁知第二日，那家男人被当贼打死，女人被发卖，孩子也丢了……我老能梦着那女人……心口插着那簪子，簪头蝴蝶的翅膀一颤……一颤……\n\n……是我害了他们……那孩子……我一直在找……若我遇难……请告知……梁上君。",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_012",
+      "image": "game/books/pages/江湖异闻线索/07-飞贼滑溜手的血书.webp"
+    },
+    {
+      "no": 8,
+      "title": "缉凶谱：四怪面头目",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "花千笑：\n剑痴。原为道门掌门，嗜酒如命，持五尺长剑，善舞醉剑，酒意愈浓则剑法愈凌厉，实力难测。\n宜以灵动迅捷之招式扰其剑势，克其长刃。\n\n荆野：\n亡命之徒。常乘快马，手持刺棘盾，腰悬斩马长刀，心性阴狠，出手不留活口。\n宜以凌厉强攻破其守势，并施幻术远攻扰其心神。\n\n铁狂：\n拳痴。赤身搏战，拳路多变，拳风刚猛。\n以刚克刚绝非上策，宜以轻灵身法游斗周旋。\n\n白赤练：\n身世不详，所持兵刃奇诡非常，可化蛇形攀咬，招式阴柔诡谲。\n蛇行虽诡，反惧强攻，兼以幻术远攻，当可压制。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_017",
+      "image": "game/books/pages/江湖异闻线索/08-缉凶谱：四怪面头目.webp"
+    },
+    {
+      "no": 9,
+      "title": "歌女人偶的书信",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "沛郎：\n\n奴家任性，何尝不是郎君疼出来的？郎君怎能如此薄情，转头便埋怨皆是奴家的过错……\n\n奴家便等在与郎君定下终身之地……纵使海枯石烂，天崩地裂，奴家也要等到心心念念的郎君！\n\n庆娘 念君",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_014",
+      "image": "game/books/pages/江湖异闻线索/09-歌女人偶的书信.webp"
+    },
+    {
+      "no": 10,
+      "title": "废弃人偶的留书",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "要离开了……荡秽大人没有亲自动手……\n\n他召唤了假身。它与大人样貌相同，但眼睛，都是红色的……它会协助大人，保护大家，有它在，很少受伤……\n\n可这次，它要来处理我们了……残次品……只能丢弃……梦差大人的命令，荡秽大人没办法。\n\n大家说，没关系……大人已经为我们做了很多了。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_019"
+    },
+    {
+      "no": 11,
+      "title": "娘娘的嘱托",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "……汝等……方石……网中……\n\n……物供之吾乃……外天自源……\n\n……速奉此物……至梅谷湖西……吾之法相座前……\n\n……苦厄……如是……吾允解之……",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_033"
+    },
+    {
+      "no": 12,
+      "title": "哥哥的来信（阿袖亲启）",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "吾妹阿袖：\n\n知你受苦，为兄心如刀绞。今随信附上移魂圣水，速令婢女饮下，并以圣母之花覆面。\n\n娘娘慈悲，必显灵佑，解此危难！\n\n兄  阿瑾",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_034"
+    },
+    {
+      "no": 13,
+      "title": "小雪的物品清单",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": false,
+      "body": "断裂铁剑\n刘大侠总是凶巴巴的，但其实是个好人！\n\n女侠发钗\n婉姐姐最心爱的发钗。我也想像她一样勇敢！\n\n漆黑的刀鞘\n一定是无影客的。可惜，我只找到刀鞘……\n\n无影客说过，八卦童子知道很多大侠的事，大侠们的东西，也都可以给他保管。可等大侠们回来了，发现自己的东西不见了，那该多着急？",
+      "bodySource": "DT_LocTable:ReadingDes_Xiaoxue_Letter_001"
+    },
+    {
+      "no": 14,
+      "title": "赎罪名单",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "方立，村民。斩首，生前最后一句：“我、我没得罪你吧？”\n\n老枯，大夫。斩首。“你这身子骨要保重啊。”\n\n秦菊花，馒头贩。横劈。“馒头刚出炉，你尝尝。”\n\n邓诡匠。斩首。“前面溪流很急，当心。”\n\n无名农夫。刺穿心脏。“……明年的红薯更大。”\n\n白雪儿……刺穿腹部……“瞧，大柱哥，那边的云像小兔子。”",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_002"
+    },
+    {
+      "no": 15,
+      "title": "周平子的遗书",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "玉音子大人在那场与“组织”的联合行动中失踪，荒行子和墨大人共同统率大营，可我发现，荒行子在暗中会晤一个被称为“公子”的人。\n\n他们交往密切，似已达成了什么协议，而墨大人坚决反对。\n\n我虽愚钝，不知那“公子”究竟是何方神圣，荒行子所图为何，但墨大人的忧虑与坚决，自是有目共睹。\n\n……本想探查荒行子与那“公子”的会晤，但他那亲信\n（纸上的字句骤然中断，只留下一片殷红的血渍。）",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_017"
+    },
+    {
+      "no": 16,
+      "title": "陆三迁绝笔",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "解元吾儿：\n\n爹知道，陆氏百年宗祠改建成了圣母娘娘庙，你心有不平。但这是咱们陆氏造的孽障，咱就得还！\n\n爹按梦里娘娘的嘱托，上山顶祈福。这路虽是凶险，却总能得一位高人相助。想来是娘娘知……\n\n（信件戛然而止，突兀地留下一段墨痕。似是匆促停笔，再未能写完。）",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_001"
+    }
+  ],
+  "gameDescription": "途中所受之托，暗查之事，兼几桩无人肯再细究的江湖秘事，尽数纳于此处。\n\n若遇离奇异闻无从着手，不妨重翻旧录。字里行间，或有一二线索。",
+  "gameCode": "YiWen",
+  "coverImage": "game/books/covers/book-jianghuyiwenxiansuo.webp",
+  "coverKind": "book",
+  "coverLabel": "江湖异闻线索"
+}

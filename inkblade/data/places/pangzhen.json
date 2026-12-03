@@ -1,0 +1,387 @@
+{
+  "id": "pangzhen",
+  "name": "庞镇",
+  "order": 8,
+  "summary": "商铺、戏楼、宗祠与民居挤在一处的市镇，也是通用匾额与专门题字混得最多的地方。",
+  "sourceNote": "位置来自流程攻略，匾文与书体来自公开考据；未录文的条目明确标待拓。",
+  "works": [
+    {
+      "id": "pz-jiulou-couplet",
+      "kind": "couplet",
+      "title": "酒馆门口对联",
+      "location": "庞镇·酒馆门口",
+      "carrier": "木",
+      "script": null,
+      "transcription": "洗尘何必桃源去\n留客全凭酒肴香\n且尽杯中",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "上、下联与横批取自游戏内本地化；匾额与门面截图待补。",
+      "sources": [
+        {
+          "label": "庞镇全收集流程（B 站专栏）",
+          "url": "https://m.bilibili.com/opus/1267281228002754561"
+        }
+      ],
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_JiuLou"
+      ]
+    },
+    {
+      "id": "pz-jingyangxuan-couplet",
+      "kind": "couplet",
+      "title": "景炀轩门前对联",
+      "location": "庞镇·景炀轩",
+      "carrier": "木",
+      "script": null,
+      "transcription": null,
+      "transcriptionStatus": "pending",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "located",
+      "note": "铃铛 4 景炀轩左侧对联可互动；联文待录。",
+      "sources": [
+        {
+          "label": "庞镇全收集流程（17173）",
+          "url": "https://news.17173.com/content/11112026/170437649.shtml"
+        }
+      ]
+    },
+    {
+      "id": "pz-jingyangxuan-plaque",
+      "kind": "plaque",
+      "title": "景炀轩门匾",
+      "location": "庞镇·景炀轩",
+      "carrier": "木",
+      "script": null,
+      "transcription": null,
+      "transcriptionStatus": "pending",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "located",
+      "note": "攻略以“门匾下”定位，未确认匾文是否就是“景炀轩”，不先入为主。",
+      "sources": [
+        {
+          "label": "庞镇全收集流程（17173）",
+          "url": "https://news.17173.com/content/11112026/170437649.shtml"
+        }
+      ]
+    },
+    {
+      "id": "pz-baguage-couplet",
+      "kind": "couplet",
+      "title": "八卦阁对联",
+      "location": "庞镇·八卦阁",
+      "carrier": "木",
+      "script": null,
+      "transcription": "量功量名无量天下英雄\n利真利是还利武林众生",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "联文取自游戏内本地化；位置与字迹待截图确认。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_BaGuaGe"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-xilou-plaque",
+      "kind": "plaque",
+      "title": "戏楼匾额",
+      "location": "庞镇·戏楼",
+      "carrier": "木",
+      "script": "楷书（颜体变体）",
+      "transcription": null,
+      "transcriptionStatus": "pending",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "documented",
+      "note": "公开考据提到这块匾用少见的红绿配色，基调是颜真卿，骨架开张而用笔有自身变化；匾文待录。",
+      "sources": [
+        {
+          "label": "把书法做成叙事（下篇）",
+          "url": "https://mp.weixin.qq.com/s/_F5ta-2F6HYV7Ozabl3Icw"
+        }
+      ]
+    },
+    {
+      "id": "pz-lifengge-plaque",
+      "kind": "plaque",
+      "title": "砺锋阁匾",
+      "location": "庞镇·砺锋阁（荒行子住所）",
+      "carrier": "木",
+      "script": null,
+      "transcription": "砺锋阁",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "documented",
+      "note": "考据认为这块匾是专门设计，把荒行子的性格呈现得较完整；字形与配色待截图。",
+      "sources": [
+        {
+          "label": "把书法做成叙事（下篇）",
+          "url": "https://mp.weixin.qq.com/s/_F5ta-2F6HYV7Ozabl3Icw"
+        }
+      ]
+    },
+    {
+      "id": "pz-dade-liufang",
+      "kind": "plaque",
+      "title": "大德流芳（通用匾）",
+      "location": "庞镇·多处亭台楼阁、宗祠、住宅",
+      "carrier": "木",
+      "script": null,
+      "transcription": "大德流芳",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "documented",
+      "instances": 0,
+      "note": "玩家观察到庞镇大量牌匾复用此四字，连荒行子 Boss 房与戏梦山庄凉亭也是。按“通用匾”记一条，不拆成几十件作品。",
+      "sources": [
+        {
+          "label": "NGA：大德流芳",
+          "url": "https://ngabbs.com/read.php?tid=47871280"
+        }
+      ]
+    },
+    {
+      "id": "pz-guangfeng-jiyue",
+      "kind": "plaque",
+      "title": "光风霁月（店铺通用匾）",
+      "location": "庞镇·店铺",
+      "carrier": "木",
+      "script": null,
+      "transcription": "光风霁月",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "documented",
+      "note": "与“大德流芳”并列为庞镇最常见的通用匾；具体店铺分布待统计。",
+      "sources": [
+        {
+          "label": "NGA：大德流芳",
+          "url": "https://ngabbs.com/read.php?tid=47871280"
+        }
+      ]
+    },
+    {
+      "id": "pz-minju-1",
+      "kind": "couplet",
+      "title": "民居对联（一）",
+      "location": "庞镇·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "琴棋书画诗酒花\n柴米油盐酱醋茶\n人间仙境",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "生活对联，横批“人间仙境”。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_MinJu1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-minju-2",
+      "kind": "couplet",
+      "title": "民居对联（二）",
+      "location": "庞镇·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "春夏冰酿凝玉翠\n秋冬冻醪耀金光\n四时来财",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "与庞镇冰酿有关的民居联。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_MinJu2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-minju-3",
+      "kind": "couplet",
+      "title": "民居对联（三）",
+      "location": "庞镇·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "荆树有花兄弟乐\n砚田无税子孙耕",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "无横批；联文取自本地化。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_MinJu3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-wushi-1",
+      "kind": "couplet",
+      "title": "武师宅对联（一）",
+      "location": "庞镇·武师宅",
+      "carrier": "木",
+      "script": null,
+      "transcription": "声震河山除百祟\n身披锦绣吐千祥\n狮舞太平",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "舞狮与武师宅相关。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_WuShi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-wushi-2",
+      "kind": "couplet",
+      "title": "武师宅对联（二）",
+      "location": "庞镇·武师宅",
+      "carrier": "木",
+      "script": null,
+      "transcription": "鼓声雷动惊天地\n狮影神威烁古今",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "舞狮主题；无横批。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_WuShi2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-wushi-3",
+      "kind": "couplet",
+      "title": "武师宅对联（三）",
+      "location": "庞镇·武师宅",
+      "carrier": "木",
+      "script": null,
+      "transcription": "腾挪辗转动惊三千世界\n起落跌宕气贯九重高天",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "长联，舞狮身法。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_WuShi3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-zuzhijiuguan-couplet",
+      "kind": "couplet",
+      "title": "组织酒馆对联",
+      "location": "庞镇·组织酒馆",
+      "carrier": "木",
+      "script": null,
+      "transcription": "杯中幻梦迷仙客\n醉里孤歌作鬼邻",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "组织酒馆门联，无横批。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_ZuZhiJiuGuan1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-tongyong-1",
+      "kind": "couplet",
+      "title": "通用对联（一）",
+      "location": "庞镇·通用门面",
+      "carrier": "木",
+      "script": null,
+      "transcription": "祭天祈福年丰稔\n法祖修为世泽长",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "无横批；具体门面待截图确认。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_TongYong1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-tongyong-2",
+      "kind": "couplet",
+      "title": "通用对联（二）",
+      "location": "庞镇·通用门面",
+      "carrier": "木",
+      "script": null,
+      "transcription": "东来紫气西来福\n南进祥光北进财\n时亨运泰",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "横批“时亨运泰”，多处通用。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_TongYong2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-tongyong-3",
+      "kind": "couplet",
+      "title": "通用对联（三）",
+      "location": "庞镇·药铺门面",
+      "carrier": "木",
+      "script": null,
+      "transcription": "祈得灾祸无\n药到福寿长",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "药铺门联；无横批。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_TongYong3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-tongyong-4",
+      "kind": "couplet",
+      "title": "通用对联（四）",
+      "location": "庞镇·药铺门面",
+      "carrier": "木",
+      "script": null,
+      "transcription": "消灾解厄事和顺\n去病除疾体安康\n蒙花慈佑",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "横批“蒙花慈佑”；与圣母信仰并存。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_TongYong4"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pz-youshen-couplet",
+      "kind": "couplet",
+      "title": "神龛对联",
+      "location": "庞镇·神龛",
+      "carrier": "木",
+      "script": null,
+      "transcription": "千烛摇光共仰神威昭日月\n万炉升香同拜圣德佑太平\n福泽众生",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "长联，横批“福泽众生”；具体神龛待截图。",
+      "evidence": [
+        "loc: Dlg_PZ_DuiLian_YouShen_1"
+      ],
+      "sources": []
+    }
+  ]
+}

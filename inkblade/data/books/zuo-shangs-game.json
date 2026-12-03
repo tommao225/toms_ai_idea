@@ -1,0 +1,93 @@
+{
+  "id": "zuo-shangs-game",
+  "title": "左殇棋局",
+  "seal": "棋局",
+  "category": "密函",
+  "hand": "左殇一方",
+  "handStatus": "inferred",
+  "script": "行书",
+  "carrier": "纸",
+  "summary": "命令函、盟誓、未署名诗与密道图，一册像棋谱一样铺开的布局。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 7,
+  "regions": [
+    "血色森林",
+    "陆家村",
+    "庞镇",
+    "梅谷湖"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "命令函",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": true,
+      "body": "左冥主驾临，日内将途经官道。\n\n着令尔等即刻封锁沿途要道，凡闲杂人等，一概驱离百丈之外。\n\n违者，格杀勿论。",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_008",
+      "image": "game/books/pages/左殇棋局/01-命令函.webp"
+    },
+    {
+      "no": 2,
+      "title": "联合讨贼盟誓",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "怪面猖獗，武林倾颓，吾等“组织”三人，誓与昆仑三杰勠力同心，共伐凶顽。\n\n盟中诸事，休戚与共；战则并肩，危则相援。\n\n怪面不灭，盟约不散；此誓昭昭，天地共鉴！\n\n左殇（印）玉音子（印）",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_016",
+      "image": "game/books/pages/左殇棋局/02-联合讨贼盟誓.webp"
+    },
+    {
+      "no": 3,
+      "title": "一封未署名的诗",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "“组织”永远留有后手，可能是一个密道，也可能是一颗暗棋。 \n\n蛇牙、蛇信、蛇眼三物，还是只能留给你啊。",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_001"
+    },
+    {
+      "no": 4,
+      "title": "一封未署名的信",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "青蛇蟠古屋，\n\n残体藏何处？\n\n像后玄门启，\n\n通幽戏梦庄。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_035"
+    },
+    {
+      "no": 5,
+      "title": "紫色碎片手札",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "紫色碎片……远古……武器碎片……\n\n于里武林……如带血之肉落入鲛鲨之群，瞬息间引“浊”集聚……亦可自里武林抽取无限的杀气，故而……",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_002"
+    },
+    {
+      "no": 6,
+      "title": "青蛇屋密道图",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "（夹带在信中的老旧密道建造图纸，是“组织”的机密文件。\n\n这密道连通了青蛇屋与戏梦山庄，而打开密道的机关零件，分别存放在“组织”的赤、黑、白三座蛇屋中。）",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_003"
+    },
+    {
+      "no": 7,
+      "title": "“无限煌心“的设计图样",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "（图为心脏式样的机巧之物，中心包裹着一枚“紫色碎片”。\n其下写有“煌心”二字。）\n\n注：依天书残卷，此法所生杀气浑厚而稳定，承载者可驭之自如，杜绝杀气暴动、走火入魔之患。\n\n玄玉",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_BSW_Letter_004"
+    }
+  ],
+  "gameDescription": "盘上明子，厮杀正酣，未知盘下那一手，又走了几多年？",
+  "gameCode": "QiJu",
+  "coverImage": "game/books/covers/book-zuoshangqiju.webp",
+  "coverKind": "book",
+  "coverLabel": "左殇棋局"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "quick-hand-zhangs-relic-list",
+  "title": "妙手小张珍宝清单",
+  "seal": "清单",
+  "category": "清单",
+  "hand": "妙手小张",
+  "handStatus": "inferred",
+  "script": "俗体",
+  "carrier": "纸",
+  "summary": "五份流失珍宝清单，是妙手小张的账，也是庞镇、陆家村等地的失物地图。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 5,
+  "regions": [
+    "血色森林",
+    "陆家村",
+    "庞镇",
+    "梅谷湖"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "血色森林流失珍宝清单",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "染血印章\n寿山石雕就，方正厚重。兽钮凛然，篆文古朴。\n\n掌门鼻烟壶\n鸽卵大小，扁圆饱满。金珀为地，澄澈透亮。\n\n古代弩机\n精铜铸造，四部机括严密，廓底阴刻匠名与年月。",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_TreasureList_001"
+    },
+    {
+      "no": 2,
+      "title": "陆家村流失珍宝清单",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "洞房花烛\n五彩蜜蜡精制，双鹊盘绕。\n\n双童玉佩\n羊脂白玉，透雕双童嬉戏莲叶间。\n\n尚未蒙花的雕像\n整块黄花梨雕琢，姿态安然，眉眼慈悲。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_TreasureList_001",
+      "image": "game/books/pages/妙手小张珍宝清单/02-陆家村流失珍宝清单.webp"
+    },
+    {
+      "no": 3,
+      "title": "庞镇流失珍宝清单",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "玉笔架\n祥云纹青玉笔，配青山玉笔架。\n\n墨\n特制药墨，形如蝉蜕，隐散苦涩药香。\n\n虎型镇纸\n纯金卧虎镇纸，上覆朱漆。\n\n雕花边砚\n砚台石质细腻，边沿蔷薇栩栩如生。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_TreasureList_001"
+    },
+    {
+      "no": 4,
+      "title": "梅谷湖域流失珍宝清单",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "观浊星盘\n苍蓝漆盘，密刻星野经纬。\n\n无常日晷\n青石制晷，残处以水晶补。\n\n蓝花司南\n精巧瓷匣，匣面浮雕蓝花。",
+      "bodySource": "DT_LocTable:ReadingDes_MeiGu_TreasureList_001"
+    },
+    {
+      "no": 5,
+      "title": "戏梦山庄流失珍宝清单",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "将军铜镜\n古铜铸就，绿松石错嵌镜背。\n\n金银香囊\n金银饰片交叠缀覆，动则泠泠有声。\n\n云月金簪\n云纹蜿蜒，缭绕簪首美玉，宛若流云抱月。",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_TreasureList_001"
+    }
+  ],
+  "gameDescription": "小张要取回的，皆是有来历的物件。\n\n金银或许早已称不出它们的分量，但它们装着的往事，总该有人替它们讲完。",
+  "gameCode": "XiaoZhang",
+  "coverImage": "game/books/covers/book-miaoshouxiaozhangzhenbaoqingdan.webp",
+  "coverKind": "book",
+  "coverLabel": "妙手小张珍宝清单"
+}

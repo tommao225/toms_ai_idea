@@ -31,6 +31,7 @@ mkdir -p ~/VSCodeProjects/新项目
 |---|---|---|
 | `films/` | 电影榜单导航站（按口径的前 100 部 + 打卡 + 奖项维度） | `films/README.md` |
 | `crucible/` | 2D 侧视剖面物质沙盘游戏（规划中，先做 itch 网页 demo） | `crucible/README.md` |
+| `inkblade/` | 书法档案站（站点 MVP 已跑通） | `inkblade/README.md` |
 
 专题目录里的代码与数据只在各自目录内增长；根目录只放通用工具（`scripts/`、`templates/`）与规则（`AGENTS.md`、`.dsh/`）。
 

@@ -1,0 +1,108 @@
+{
+  "id": "the-order",
+  "title": "组织",
+  "seal": "组织",
+  "category": "密档",
+  "hand": "组织书记者",
+  "handStatus": "inferred",
+  "script": "行楷",
+  "carrier": "纸",
+  "summary": "记组织的层级、冥主冥使与四大蛇屋，是理解影境权力结构的密档。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 9,
+  "regions": [
+    "跨区域",
+    "血色森林",
+    "陆家村",
+    "庞镇"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "“组织”就是“组织”",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": false,
+      "body": "“组织”就是“组织”，它没有别的名字。\n\n“组织”杀人，杀别人杀不了的人；“组织”也救人，救别人救不了的人。\n\n“组织”维护武林所公认的“规则”，并专注公平，摒弃“正邪不两立”的道德标准，将其一视同仁。\n\n正凭此理念，数十年间，创始人沐天邈将这个最初仅有三人的“组织”不断壮大。时至今日，“组织”维护“规则”所构成的压力已然无处不在。但它的实际情况仍然鲜少为外界所知。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_001"
+    },
+    {
+      "no": 2,
+      "title": "冥主与冥使们",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": false,
+      "body": "【冥主：沐天邈】\n“组织”创始人，武艺超群，更能识人用人。四十年来，在其领导下，“组织”吸收了众多高手，更使其贯彻的规则影响了整个武林。\n\n【冥使：虚空】\n武林中首屈一指的幻术大师，掌握整个“组织”的情报组织，并处理所有与“里武林”有关的事宜。在与“十一人阁”的战斗中肉身毁灭，只能依靠意识投影现身。\n\n【冥使：小厮】\n机关术天才，似乎出身机关世家，因触犯禁忌而遭驱逐，故以“小厮”之名卑微自称。制造了大量神奇的机关造物，远超这个时代。\n\n【冥使：“魔僧”暗禅】\n僧人，修炼了三百六十种已经失传的邪派武功，并至少在九种兵器的用法上可排入武林前十之列。但性情喜怒无常，已经消失无踪。\n\n【冥使：“黑伤”魂】\n沐冥主义子之一，少时被收养到“组织”之中。其身法“影”形如鬼魅，刀法“刃”一击毙命，是“组织”最锋利的尖刀。\n\n【冥使：“紫冥”左殇】\n沐冥主义子之一，与魂一同被收养在“组织”中。精于布局，智谋不逊于冥主，剑术亦达到化境，并拥有绝世无双的黄金剑气。\n\n【第六冥使】\n记录已销毁。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_002"
+    },
+    {
+      "no": 3,
+      "title": "组织高手",
+      "region": "跨区域",
+      "regionGroup": "跨区域",
+      "hasLocationShot": false,
+      "body": "【雷当】\n原为魂的搭档，为人刚直稳重，赤胆忠心。数年前右臂被斩断，后装上了一门巨大虎炮，有以一敌百之能。\n\n【长鸿】\n长枪武者，侠肝义胆，沉着可靠，无心涉足纷争，意在护其妻女安宁。枪法卓绝，虽常在种种艰巨任务中出生入死，却总能转危为安。\n\n【玉妖】\n少主沐小葵的贴身护卫，能以凌厉身法，施展穿戴于腿脚上的一双利刃——“妖锯”，凌空舞动间，便使敌人身首异处。\n\n【铁鬼】\n与玉妖同为少主沐小葵的贴身护卫，使用玄铁打造的一双拳套，拳法刚猛无俦，并将其精髓传授于少主沐小葵。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_003"
+    },
+    {
+      "no": 4,
+      "title": "十一人阁",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "昔年，各派高手为观摩一本“天书残册”，蜂拥至断魂崖。而后却受到奇特钟声的影响，在断魂崖相互厮杀，血流成河。\n\n可是，当时仍有十人幸存了下来，连同一位现场逝者的遗孤，这“十一人阁”依托“天书残册”中的知识，获得了新生。在杀气的影响下，他们为各自的执念炮制阴谋与惨剧，使“杀气改造”蔓延至整个武林。\n\n后来，经过数年艰苦的战斗，“组织”将“十一人阁”逐个击破。但是，他们是否能真正死去呢？",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_008"
+    },
+    {
+      "no": 5,
+      "title": "机关船和船坞",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "小厮的“机关工坊”为“组织”开发了许多便于出行的装置，机关船便是其中之一，以杀气为动力，驱动船快速行进。\n\n临水的城镇中，往往设有船坞，供这些机关船修整和补给。而管理码头的船老大们，必定都有两把刷子——一是精通机关船的构造与维护，二是人脉深厚，往来船队带回水路信息、城镇动向、周边势力情报，无一能逃脱船老大的耳目。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_006"
+    },
+    {
+      "no": 6,
+      "title": "灭龙魔",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "三十余年前，“组织”与龙氏家族里应外合，攻破暗魔天堡。\n\n此战后不足一月，“组织”又迅速以连环计离间、分化龙氏家族，致使龙氏家族内战，而后分散为诸多小家族，最终于武林销声匿迹。\n\n据传，“组织”分别从暗魔天堡与龙氏家族各俘获一名婴儿，秘密培养至今。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_007"
+    },
+    {
+      "no": 7,
+      "title": "鬼差和楔子",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "“组织”秘密培养的死士，谓之“鬼差”。\n\n通过施加“楔子命令”——将一个意念像楔子般“钉”入其思想，将原本的思想取而代之，使被施加者自发地认同和遵从这个被“钉”入的意念，进而成为“忠诚”于“组织”的鬼差。\n\n但这终究只是一种催眠之法，无法形成绝对的控制，更无法控制意志强大之人。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_004"
+    },
+    {
+      "no": 8,
+      "title": "秘密酒馆",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "“组织”通过其遍布五湖四海的“酒馆”收取委托，而只完成那些“组织”认定应当出手的委托。\n\n“合格”的委托往往出自于相对弱势的门派或个人，当他们蒙受不白之冤，遭遇不公之事，或在传统江湖的环境中求助无门时，便可以求助于“组织”。",
+      "bodySource": "DT_LocTable:ReadingDes_XingCe_Letter_005"
+    },
+    {
+      "no": 9,
+      "title": "四大蛇屋",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "青蛇屋，位处庞镇后街，精于仿制诸多江湖秘药。\n\n赤蛇屋，血色森林长桥以北，专研医术、奇术相融之道。\n\n黑蛇屋，陆家村西隅，精研解药。\n\n白蛇屋，梅谷湖东部岛屿，已停止配药。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_032"
+    }
+  ],
+  "gameCode": "ZuZhi",
+  "coverImage": "game/books/covers/book-zuzhixingce.webp",
+  "coverKind": "book",
+  "coverLabel": "组织行册"
+}

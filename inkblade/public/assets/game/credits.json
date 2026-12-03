@@ -1,0 +1,586 @@
+{
+  "note": "游戏内素材版权归灵游坊。本站只使用低分辨率局部，用于非商业考据展示，收到通知即下架。",
+  "source": "本地游戏 ProjectPBZ/Content/Paks，2026-12-03 导出",
+  "assets": [
+    {
+      "output": "ui/literature-bg.webp",
+      "note": "读物界面底图，降采样"
+    },
+    {
+      "output": "books/covers/book-scroll.webp",
+      "note": "书册图标，裁去空白并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-beiqixigu.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-duanhunshan.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-jialongshan.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-lujiacun.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-meiguhu.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-pangzhen.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-ximengshanzhuang.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-xuesesenlin.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-xuzhang.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "titles/chapters/chapter-zhengdaodaying.webp",
+      "note": "章节徽记，裁切并降采样"
+    },
+    {
+      "output": "ui/bookpage-active.webp",
+      "note": "读物界面控件"
+    },
+    {
+      "output": "ui/bookpage-inactive.webp",
+      "note": "读物界面控件"
+    },
+    {
+      "output": "ui/arrow-left.webp",
+      "note": "读物界面控件"
+    },
+    {
+      "output": "ui/arrow-right.webp",
+      "note": "读物界面控件"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-baihecunhongfangzi.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-diexuezhilu.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-duanhun.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-fuhuayin.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-houshou.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-humian.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-hunzhan.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-linzhongshaji.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-longyuzhuo.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-men.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-niliuershang.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-poju.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-rongqi.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-shenbujiandi.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-shixincun.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-sizhen.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-wan.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-xumu.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "titles/calligraphy/chaptername-yingxiongzuiren.webp",
+      "note": "游戏内题字贴图，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-03.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-04.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-05.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-06.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-08.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-09.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-10.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-11.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-12.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-14.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-15.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-16.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-17.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-19.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-20.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-21.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-22.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-cs_01.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-mengchai.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-mojizi.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-xc_01.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "books/icons/bookicon-xiongfu.webp",
+      "note": "书册图标，裁切并降采样"
+    },
+    {
+      "output": "titles/endings/ending-juezhan.webp",
+      "note": "结局题字贴图，裁切、提亮并降采样"
+    },
+    {
+      "output": "titles/endings/ending-longyin.webp",
+      "note": "结局题字贴图，裁切、提亮并降采样"
+    },
+    {
+      "output": "titles/endings/ending-yanmie.webp",
+      "note": "结局题字贴图，裁切、提亮并降采样"
+    },
+    {
+      "output": "titles/endings/ending-yinhen.webp",
+      "note": "结局题字贴图，裁切、提亮并降采样"
+    },
+    {
+      "output": "ui/paper.webp",
+      "note": "本站程序生成，非游戏素材"
+    },
+    {
+      "output": "books/covers/book-chensizaji.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：沉思杂记"
+    },
+    {
+      "output": "books/covers/book-cunminyiwudiaocha.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：村民遗物调查"
+    },
+    {
+      "output": "books/covers/book-zuzhixingce.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：组织行册"
+    },
+    {
+      "output": "books/covers/book-sixiongfu.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：四凶斧"
+    },
+    {
+      "output": "books/covers/book-ahuajilu.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：阿花辑录"
+    },
+    {
+      "output": "books/covers/book-zhengdaolianmengshiyi.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：正道联盟拾遗"
+    },
+    {
+      "output": "books/covers/book-jianghuyiwenxiansuo.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：江湖异闻线索"
+    },
+    {
+      "output": "books/covers/book-shaqigaizaozhimi.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：杀气改造之谜"
+    },
+    {
+      "output": "books/covers/book-kunlunsanjie.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：昆仑三杰"
+    },
+    {
+      "output": "books/covers/book-zuoshangqiju.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：左殇棋局"
+    },
+    {
+      "output": "books/covers/book-huangxingzidebeipan.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：荒行子的背叛"
+    },
+    {
+      "output": "books/covers/book-shengmuniangniangzhimi.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：圣母娘娘之谜"
+    },
+    {
+      "output": "books/covers/book-geshifayuanwen.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：各式发愿文"
+    },
+    {
+      "output": "books/covers/book-mengcha.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：梦差"
+    },
+    {
+      "output": "books/covers/book-qiuming.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：囚命"
+    },
+    {
+      "output": "books/covers/book-pangzhenzhongsheng.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：庞镇众生"
+    },
+    {
+      "output": "books/covers/book-miaoshouxiaozhangzhenbaoqingdan.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：妙手小张珍宝清单"
+    },
+    {
+      "output": "books/covers/book-mojizidedizimen.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：墨玑子的弟子们"
+    },
+    {
+      "output": "books/covers/book-baopushouji.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：抱朴手记"
+    },
+    {
+      "output": "books/covers/book-mengchashiyanshouzha.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：梦差实验手札"
+    },
+    {
+      "output": "books/covers/book-ximengshanzhuangdeguowang.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：戏梦山庄的过往"
+    },
+    {
+      "output": "books/covers/book-shuixingbangshiyi.webp",
+      "note": "书册封面，按项目所有者标记重命名；原标记名：水行帮拾遗"
+    },
+    {
+      "output": "titles/logo/logo-yingzhirenling.webp",
+      "note": "游戏内主标题书法贴图，512 原生，不放大"
+    },
+    {
+      "output": "books/pages/囚命/06-七巧药典.webp",
+      "note": "书页图：囚命 · 第 6 页《七巧药典》"
+    },
+    {
+      "output": "books/pages/囚命/07-【人偶基地簿书】第一处实验基地.webp",
+      "note": "书页图：囚命 · 第 7 页《【人偶基地簿书】第一处实验基地》"
+    },
+    {
+      "output": "books/pages/囚命/08-【人偶基地簿书】空间拓展.webp",
+      "note": "书页图：囚命 · 第 8 页《【人偶基地簿书】空间拓展》"
+    },
+    {
+      "output": "books/pages/四凶斧案卷/01-斧老大的绝笔信.webp",
+      "note": "书页图：“四凶斧”案卷 · 第 1 页《斧老大的绝笔信》"
+    },
+    {
+      "output": "books/pages/四凶斧案卷/05-顾凌然上书明大掌门.webp",
+      "note": "书页图：“四凶斧”案卷 · 第 5 页《顾凌然上书明大掌门》"
+    },
+    {
+      "output": "books/pages/四凶斧案卷/06-武队长绝笔信.webp",
+      "note": "书页图：“四凶斧”案卷 · 第 6 页《武队长绝笔信》"
+    },
+    {
+      "output": "books/pages/四凶斧案卷/07-谋士许丰的密信.webp",
+      "note": "书页图：“四凶斧”案卷 · 第 7 页《谋士许丰的密信》"
+    },
+    {
+      "output": "books/pages/四凶斧案卷/08-明大掌门的回信.webp",
+      "note": "书页图：“四凶斧”案卷 · 第 8 页《明大掌门的回信》"
+    },
+    {
+      "output": "books/pages/圣母娘娘之谜/01-圣母告谕.webp",
+      "note": "书页图：圣母娘娘之谜 · 第 1 页《圣母告谕》"
+    },
+    {
+      "output": "books/pages/圣母娘娘之谜/02-法事榜文：如何面见圣母娘娘？.webp",
+      "note": "书页图：圣母娘娘之谜 · 第 2 页《法事榜文：如何面见圣母娘娘？》"
+    },
+    {
+      "output": "books/pages/妙手小张珍宝清单/02-陆家村流失珍宝清单.webp",
+      "note": "书页图：妙手小张珍宝清单 · 第 2 页《陆家村流失珍宝清单》"
+    },
+    {
+      "output": "books/pages/左殇棋局/01-命令函.webp",
+      "note": "书页图：左殇棋局 · 第 1 页《命令函》"
+    },
+    {
+      "output": "books/pages/左殇棋局/02-联合讨贼盟誓.webp",
+      "note": "书页图：左殇棋局 · 第 2 页《联合讨贼盟誓》"
+    },
+    {
+      "output": "books/pages/新娘阿花/01-媒婆的信.webp",
+      "note": "书页图：新娘阿花 · 第 1 页《媒婆的信》"
+    },
+    {
+      "output": "books/pages/新娘阿花/02-阿花父亲回信.webp",
+      "note": "书页图：新娘阿花 · 第 2 页《阿花父亲回信》"
+    },
+    {
+      "output": "books/pages/新娘阿花/03-阿辉的书信.webp",
+      "note": "书页图：新娘阿花 · 第 3 页《阿辉的书信》"
+    },
+    {
+      "output": "books/pages/新娘阿花/04-轻佻的召集令.webp",
+      "note": "书页图：新娘阿花 · 第 4 页《轻佻的召集令》"
+    },
+    {
+      "output": "books/pages/新娘阿花/05-相公柳上励.webp",
+      "note": "书页图：新娘阿花 · 第 5 页《相公柳上励》"
+    },
+    {
+      "output": "books/pages/新娘阿花/06-相公黄妙.webp",
+      "note": "书页图：新娘阿花 · 第 6 页《相公黄妙》"
+    },
+    {
+      "output": "books/pages/新娘阿花/07-相公贾千秋.webp",
+      "note": "书页图：新娘阿花 · 第 7 页《相公贾千秋》"
+    },
+    {
+      "output": "books/pages/昆仑三杰/02-弟子们评价.webp",
+      "note": "书页图：昆仑三杰 · 第 2 页《弟子们评价》"
+    },
+    {
+      "output": "books/pages/昆仑三杰/03-联剿策论.webp",
+      "note": "书页图：昆仑三杰 · 第 3 页《联剿策论》"
+    },
+    {
+      "output": "books/pages/杀气改造之谜/04-《浑源石志·龙体改造篇》.webp",
+      "note": "书页图：杀气改造之谜 · 第 4 页《《浑源石志·龙体改造篇》》"
+    },
+    {
+      "output": "books/pages/杀气改造之谜/05-杀气炉操作须知事项.webp",
+      "note": "书页图：杀气改造之谜 · 第 5 页《杀气炉操作须知事项》"
+    },
+    {
+      "output": "books/pages/杀气改造之谜/06-勘探调査.webp",
+      "note": "书页图：杀气改造之谜 · 第 6 页《勘探调査》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/01-绝望血书.webp",
+      "note": "书页图：村民遗物调查 · 第 1 页《绝望血书》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/02-废弃田契.webp",
+      "note": "书页图：村民遗物调查 · 第 2 页《废弃田契》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/03-村民借据.webp",
+      "note": "书页图：村民遗物调查 · 第 3 页《村民借据》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/04-山村布告.webp",
+      "note": "书页图：村民遗物调查 · 第 4 页《山村布告》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/05-寻子启事.webp",
+      "note": "书页图：村民遗物调查 · 第 5 页《寻子启事》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/06-与伯父的联络信.webp",
+      "note": "书页图：村民遗物调查 · 第 6 页《与伯父的联络信》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/07-保护小姐的嘱托.webp",
+      "note": "书页图：村民遗物调查 · 第 7 页《保护小姐的嘱托》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/08-水井封锁告示.webp",
+      "note": "书页图：村民遗物调查 · 第 8 页《水井封锁告示》"
+    },
+    {
+      "output": "books/pages/村民遗物调查/11-治丧簿.webp",
+      "note": "书页图：村民遗物调查 · 第 11 页《治丧簿》"
+    },
+    {
+      "output": "books/pages/梦差/01-梦差给至高者的信.webp",
+      "note": "书页图：梦差 · 第 1 页《梦差给至高者的信》"
+    },
+    {
+      "output": "books/pages/梦差/02-尚未完成的《圣母经》.webp",
+      "note": "书页图：梦差 · 第 2 页《尚未完成的《圣母经》》"
+    },
+    {
+      "output": "books/pages/梦差/03-囚命者信函.webp",
+      "note": "书页图：梦差 · 第 3 页《囚命者信函》"
+    },
+    {
+      "output": "books/pages/梦差/04-至高者来信.webp",
+      "note": "书页图：梦差 · 第 4 页《“至高者”来信》"
+    },
+    {
+      "output": "books/pages/梦差/05-关于荡秽的密报.webp",
+      "note": "书页图：梦差 · 第 5 页《关于“荡秽”的密报》"
+    },
+    {
+      "output": "books/pages/梦差/06-哑巴人偶图纸.webp",
+      "note": "书页图：梦差 · 第 6 页《哑巴人偶图纸》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/01-正道弟子伤病录簿.webp",
+      "note": "书页图：正道联盟拾遗 · 第 1 页《正道弟子伤病录簿》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/02-物资清点记录.webp",
+      "note": "书页图：正道联盟拾遗 · 第 2 页《物资清点记录》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/03-战报.webp",
+      "note": "书页图：正道联盟拾遗 · 第 3 页《战报》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/04-驻守簿录.webp",
+      "note": "书页图：正道联盟拾遗 · 第 4 页《驻守簿录》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/05-江湖客的投奔书信.webp",
+      "note": "书页图：正道联盟拾遗 · 第 5 页《江湖客的投奔书信》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/06-求援回信.webp",
+      "note": "书页图：正道联盟拾遗 · 第 6 页《求援回信》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/07-正道榜文.webp",
+      "note": "书页图：正道联盟拾遗 · 第 7 页《正道榜文》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/08-阵亡名簿.webp",
+      "note": "书页图：正道联盟拾遗 · 第 8 页《阵亡名簿》"
+    },
+    {
+      "output": "books/pages/正道联盟拾遗/09-正道联盟军令状.webp",
+      "note": "书页图：正道联盟拾遗 · 第 9 页《正道联盟军令状》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/01-队长陈柱的密信.webp",
+      "note": "书页图：江湖异闻线索 · 第 1 页《队长陈柱的密信》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/02-给副官的手令.webp",
+      "note": "书页图：江湖异闻线索 · 第 2 页《给副官的手令》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/03-玉儿的药方.webp",
+      "note": "书页图：江湖异闻线索 · 第 3 页《玉儿的药方》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/04-龙氏大学士的立碑报告.webp",
+      "note": "书页图：江湖异闻线索 · 第 4 页《龙氏大学士的立碑报告》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/05-白赤练的手记.webp",
+      "note": "书页图：江湖异闻线索 · 第 5 页《白赤练的手记》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/06-失散贼兄记录.webp",
+      "note": "书页图：江湖异闻线索 · 第 6 页《失散贼兄记录》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/07-飞贼滑溜手的血书.webp",
+      "note": "书页图：江湖异闻线索 · 第 7 页《飞贼“滑溜手”的血书》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/08-缉凶谱：四怪面头目.webp",
+      "note": "书页图：江湖异闻线索 · 第 8 页《缉凶谱：四怪面头目》"
+    },
+    {
+      "output": "books/pages/江湖异闻线索/09-歌女人偶的书信.webp",
+      "note": "书页图：江湖异闻线索 · 第 9 页《歌女人偶的书信》"
+    },
+    {
+      "output": "books/pages/沉思杂记/11-镜林游记.webp",
+      "note": "书页图：沉思杂记 · 第 11 页《镜林游记》"
+    },
+    {
+      "output": "books/pages/荒行子的背叛/01-荒行子手谕.webp",
+      "note": "书页图：荒行子的背叛 · 第 1 页《荒行子手谕》"
+    }
+  ]
+}

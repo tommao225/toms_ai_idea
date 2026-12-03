@@ -1,0 +1,167 @@
+{
+  "id": "thread-binding-sect",
+  "title": "囚命",
+  "seal": "囚命",
+  "category": "典籍",
+  "hand": "药典抄手",
+  "handStatus": "documented",
+  "script": "隶书",
+  "carrier": "竹简",
+  "summary": "移魂人偶、七巧药典与基地簿书，关外门派与囚命之术的技术档案。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 15,
+  "regions": [
+    "陆家村",
+    "血色森林",
+    "庞镇",
+    "正道大营",
+    "悲泣溪谷"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "移魂人偶",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "“囚命”一派，可以“移魂之法”抽取活人的部分意识，附着于人偶之上，使人偶不仅可以不依凭丝线，便活灵活现、行动自如，且完全依照主人的命令行事，百依百顺、唯命是从。\n\n而对被“移魂”者而言，一旦意识进入人偶，就不能再移回肉身，肉身虽未死，但已是行尸走肉。\n\n人偶若毁坏，肉身也就死去，反之肉身若死去，人偶中的意识也就消散。",
+      "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_009"
+    },
+    {
+      "no": 2,
+      "title": "幻术要纪",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "塞外边陲，曾有一门派，高徒数人，接踵而逝。\n\n逝者五脏俱裂，经脉尽毁，然阖目若眠，无丝毫痛苦。后有医者，素精幻术，查勘后，叹曰：“此乃毒与幻之合也。毒蚀其身，幻惑其心，故身虽遭厄，而神不自知，临死犹觉安乐。”",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_Letter_009"
+    },
+    {
+      "no": 3,
+      "title": "关外草木图志",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "【珠草】\n性温，味辛，可制毒，致使血肉腐坏，麻痹灼痛。\n\n【朝生鬼伞】\n性寒，味甘，可致耳鸣目眩。可辅助幻术修行。\n\n【龙爪花】\n花瓣反卷，皱缩如龙爪，多生于山石阴湿处。相传，可生死人，肉白骨。曾引十数门派竞相争夺，后绝迹于世。\n……",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_Letter_010"
+    },
+    {
+      "no": 4,
+      "title": "关外门派通考",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "昔年，关外门派虽众，唯“囚命”一派，以其首者“邪主”阴狠暴戾，而江湖闻名。\n\n邪主身形矮小如童子，而面相阴鸷，目如鹰隼。喜以酷刑残害俘虏，更好傀儡邪术，玩弄活人如死物，驱使奴隶如牛马。\n\n后“囚命”为武林正道讨伐，终臣服于龙氏家族。",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_Letter_011"
+    },
+    {
+      "no": 5,
+      "title": "人偶基地营造图释",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "此密道旧为飞贼藏匿逃遁之处，今欲改作人偶制造之所，当依其隐蔽便利，布设防守与工坊。\n\n一者，密道入口迁至井下，以人偶封锁。\n二者……",
+      "bodySource": "DT_LocTable:ReadingDes_FZMD_Map_001"
+    },
+    {
+      "no": 6,
+      "title": "七巧药典",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "关外门派多以七巧草为引，故所制药剂，亦多以七巧为名。\n\n七巧琉璃：清澈如水，无色无味。\n\n七巧雪：棉状飞絮，轻盈如雪，入口酸涩。\n\n七巧星：白色药粉，质地细腻，隐有幻术流转。\n\n七巧玲珑：白色药粉，质地细腻，隐有幻术流转，类同七巧星……",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_006",
+      "image": "game/books/pages/囚命/06-七巧药典.webp"
+    },
+    {
+      "no": 7,
+      "title": "【人偶基地簿书】第一处实验基地",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "三月初九 惊蛰\n\n清理飞贼密道。\n\n活捉头目“鬼眼”张成武、“夜行”李四联及其党羽一十三人，余众尽除，密道得清。然“遁地鼠”陆五修诈降逃脱，不知所踪。\n\n梦差大人甚怒，受惩者数十人，尽成人偶。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_013",
+      "image": "game/books/pages/囚命/07-【人偶基地簿书】第一处实验基地.webp"
+    },
+    {
+      "no": 8,
+      "title": "【人偶基地簿书】空间拓展",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": true,
+      "body": "冬月十六 小雪\n\n实验规模与日俱增，陆氏村人尽作人偶，意识转移之术渐趋完善。\n\n然梦差大人犹有不悦。基地渐显拥挤，亟需谋求新址，扩张场地。",
+      "bodySource": "DT_LocTable:ReadingDes_FZMD_Letter_001",
+      "image": "game/books/pages/囚命/08-【人偶基地簿书】空间拓展.webp"
+    },
+    {
+      "no": 9,
+      "title": "记录：七巧玲珑与七巧星",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "查得七巧郎君独门药剂有二：\n\n其一，七巧玲珑。剧毒，无色无味，中者必死。\n\n其二，七巧星。无色无味，无毒。可封锁经脉，使人呈假死之状。纵无解药，两个时辰后自然消解。",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_Letter_013"
+    },
+    {
+      "no": 10,
+      "title": "记录：七巧解药",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "查得梦差冷荼所制七巧解药，可解七巧玲珑与七巧星。\n\n另有一解药，质地与七巧解药极为相似，但仅可延缓七巧玲珑发作时间，不可解毒。",
+      "bodySource": "DT_LocTable:ReadingDes_XSSL_Letter_014"
+    },
+    {
+      "no": 11,
+      "title": "关于“花”的手札",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "（只有花的草图，有字的部分都被撕掉了。）",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_022"
+    },
+    {
+      "no": 12,
+      "title": "移魂散配方手稿",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "主药：\n柏子仁，二钱\n首乌藤，七分\n朱砂……\n蚕沙……\n\n辅药：\n白芍……\n芡实……\n安息香 ……\n（后面出现了大量修改。）\n\n……若将二者相合，改良得当，或可使其趋于无色无味，并以更少剂量诱发移魂。",
+      "bodySource": "DT_LocTable:ReadingDes_Rongqi_Letter_008"
+    },
+    {
+      "no": 13,
+      "title": "囚命移魂法",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "施行之法：\n以移魂散诱使生灵魂识与躯壳剥离。再引游离魂识，强渡里武林之径。最后，封注魂识于偶躯中。\n\n成品状况：\n笨拙、痴呆、嗜杀。\n注：均因里武林幻径短暂不稳，剥离之意识难以完整。若偶躯与原身相仿，或可增强稳定。\n\n批：\n只可充作基本战力，待梦差大人依“零号”改良。",
+      "bodySource": "DT_LocTable:ReadingDes_Rongqi_Letter_009"
+    },
+    {
+      "no": 14,
+      "title": "第七十九批废弃品清单",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "七九一：武当，关月霞，损耗稳定。\n七九二：昆仑，陈静，自毁意识减弱。\n七九三：白山，毕桃桃，武功增益迅速。\n七九四：少林，释海心，自我意识降低。\n七九五：血刀门，杨红袖，严守指令。\n七九六：衡山，郑梦琴，协作性提升。\n七九七：华山，许婉，所蓄杀气提升。\n……",
+      "bodySource": "DT_LocTable:ReadingDes_Rongqi_Letter_010"
+    },
+    {
+      "no": 15,
+      "title": "邪主的来信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "（以西域文字写就，一时之间无法看懂。）",
+      "bodySource": "DT_LocTable:ReadingDes_HFZ_Letter_004"
+    }
+  ],
+  "gameDescription": "那个销声匿迹已久的关外奇术门派，今携“移魂之术”，再掀江湖风云。",
+  "gameCode": "QiuMing",
+  "coverImage": "game/books/covers/book-qiuming.webp",
+  "coverKind": "book",
+  "coverLabel": "囚命"
+}

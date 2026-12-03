@@ -1,0 +1,48 @@
+import titles from '../../data/titles.json';
+import { asset, escapeHtml } from '../lib/html';
+import type { PageResult } from '../router';
+
+export function titlesPage(): PageResult {
+  return {
+    title: '题字 · 影墨',
+    active: 'titles',
+    html: `
+      <section class="titles-logo">
+        <img src="${asset('game/titles/logo/logo-yingzhirenling.webp')}" alt="影之刃零" />
+      </section>
+
+      <section class="section titles-gallery">
+        <div class="calligraphy-grid">
+          ${titles.works
+            .map(
+              (work) => `
+            <figure class="calligraphy-card">
+              <img src="${asset(`game/titles/calligraphy/chaptername-${work.id}.webp`)}" alt="${escapeHtml(work.name)}" loading="lazy" />
+              <figcaption>
+                <strong>${escapeHtml(work.name)}</strong>
+              </figcaption>
+            </figure>`,
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>落笔即定局</h2>
+        </div>
+        <div class="ending-row">
+          ${titles.endings
+            .map(
+              (ending) => `
+            <figure class="ending-card">
+              <img src="${asset(`game/titles/endings/ending-${ending.id}.webp`)}" alt="${escapeHtml(ending.name)}" loading="lazy" />
+            </figure>`,
+            )
+            .join('')}
+        </div>
+      </section>
+    `,
+  };
+}
+

@@ -1,0 +1,107 @@
+{
+  "id": "prayers-and-vows",
+  "title": "各式发愿文",
+  "seal": "发愿",
+  "category": "发愿文",
+  "hand": "香客各色人等",
+  "handStatus": "documented",
+  "script": "工整与潦草并陈",
+  "carrier": "纸",
+  "summary": "九份不同香客写下的发愿文，字迹、涂改与语气各异。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 9,
+  "regions": [
+    "陆家村",
+    "狱山"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "给圣母的祷文",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "弟子半生刀头舔血，死不足惜！然大哥待我如手足，救我于穷途……今弟子以残躯为祭，求娘娘慈悲，引我大哥出此木人之村，得见天日！\n\n弟子徐威叩首，蒙花百拜。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_018"
+    },
+    {
+      "no": 2,
+      "title": "周川发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "敬祈圣母娘娘垂听：\n\n弟子周川，庞镇人氏。家母卧病日久，昏睡不醒，形容消瘦。弟子遍访良医，未见起色。今闻娘娘圣德广大，特来叩拜，恳请娘娘慈悲，庇佑家母早日康复。\n\n弟子 周川 敬上",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_005"
+    },
+    {
+      "no": 3,
+      "title": "李幺妹发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "求娘娘眷顾。眼下湖水涨落失了准，实在不好下网。村子外头又总是打打杀杀的，不好卖鱼……求娘娘慈悲，保佑我家能过安稳日子，也保佑梅谷村风调雨顺。信女给您磕头了。\n\n梅谷村 李幺妹",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_006"
+    },
+    {
+      "no": 4,
+      "title": "王益仁发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "敬祈神明垂听：\n\n弟子益仁，近日邂逅庞氏之女静茹，淑女品貌俱佳，家学渊源，自此一见倾心。弟子自知出身寒微，难许佳人荣华富贵，故而自愿入赘庞府，承彼家业，扬庞氏家声，伏乞圣母成全！\n\n庞镇 王益仁 敬拜",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_007"
+    },
+    {
+      "no": 5,
+      "title": "不肖子孙三迁发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "敬祈大慈大悲圣母娘娘垂听：\n\n陆氏十六世孙三迁叩首。陆氏祖上失德，误借神佛风水宝地修建宗祠，罪孽深重，幸而娘娘仁慈，托梦点拨，使陆氏得以弥补罪过。今村中怪病肆虐，木人横行，还望娘娘再度垂怜，为陆氏指点乾坤，度脱苦难！\n\n愚叟 陆三迁 敬上",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_008"
+    },
+    {
+      "no": 6,
+      "title": "被武当派涂抹的发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "陈兄：\n\n我等正道中人，岂能向邪教妖邪发愿祈福？若再拉拢我入教，莫怪小弟割席绝交！\n\n武当 陆冲云",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_009"
+    },
+    {
+      "no": 7,
+      "title": "无名的发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "免得仇家发现，我就不留名姓了。圣母娘娘，我不求名利，只求您为我洗脱罪责，不必再四处躲藏，颠沛流离，让我也能得个安然终老！",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_010"
+    },
+    {
+      "no": 8,
+      "title": "血刀门发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "血刀门韩一刀，今来上香求愿。“组织”不仅毁我祭坛，夺我祭品，更使我所炼绝世武功功败垂成！\n\n望蒙花圣母娘娘为我做主，降灾祸于“组织”！若您老人家应验显灵，韩某愿奉上数十红祭！",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_011"
+    },
+    {
+      "no": 9,
+      "title": "霹雳堂陈虎头发愿文",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "俺，霹雳堂陈虎头。不大信什么神鬼仙魔，只信手上炸弹，背后弟兄！蒙花圣母，若你真像那什么告谕、宝卷上说的那么大能耐，那就助我霹雳堂天下无敌！到时候，俺给你立一座金像！",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_012"
+    }
+  ],
+  "gameDescription": "众口万愿，不知圣母娘娘听了哪一条。可有谁真的心愿得偿，前来还愿？",
+  "gameCode": "FaYuan",
+  "coverImage": "game/books/covers/book-geshifayuanwen.webp",
+  "coverKind": "book",
+  "coverLabel": "各式发愿文"
+}

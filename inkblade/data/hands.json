@@ -1,0 +1,90 @@
+[
+  {
+    "id": "song-fu",
+    "name": "宋孚",
+    "role": "阿花父亲 · 乡绅",
+    "script": "小楷",
+    "font": "kai",
+    "sample": "承蒙夫人牵线搭桥！小女得配高门，实乃祖宗积德，三生有幸！",
+    "note": "笔画舒展端正，收笔含蓄，是全书札里最“有家学”的一路。公开考据认为近文徵明小楷。",
+    "bookId": "hua-the-bride",
+    "confidence": "documented"
+  },
+  {
+    "id": "hui",
+    "name": "阿辉",
+    "role": "阿花邻家 · 穷相好",
+    "script": "粗笔",
+    "font": "brush",
+    "sample": "李家那个大傻子，你可千万不能嫁！我没李家有钱，但我有膀子力气！",
+    "note": "字大、行歪、墨重，和斧老大一路。不是不会写，是没把写字当回事。",
+    "bookId": "hua-the-bride",
+    "confidence": "documented"
+  },
+  {
+    "id": "matchmaker",
+    "name": "媒人王氏",
+    "role": "媒婆",
+    "script": "俗体",
+    "font": "brush",
+    "sample": "如今李员外膝下仅此一子，二十有三，天性纯良，体魄健壮，食量亦非常人可比。",
+    "note": "写得快、写得熟，礼数周全而笔锋圆滑；红纸与黑墨的对比，比字本身更先声夺人。",
+    "bookId": "hua-the-bride",
+    "confidence": "inferred"
+  },
+  {
+    "id": "peng-meng",
+    "name": "彭猛",
+    "role": "四凶斧之首",
+    "script": "粗豪行书",
+    "font": "cursive",
+    "sample": "狗屁凌云九座！人面兽心明老贼！奸杀女子被我等撞破，更颠倒黑白，血口喷人！",
+    "note": "越写越重、越写越快，到“报仇雪恨”三连时已经不管行距。情绪直接压在纸上。",
+    "bookId": "the-four-axes-case-files",
+    "confidence": "inferred"
+  },
+  {
+    "id": "mojizi",
+    "name": "墨玑子",
+    "role": "正道大营 · 剑术宗师",
+    "script": "行草",
+    "font": "cursive",
+    "sample": "今怪面之属，何其猖獗。我等麾下亦不乏弟子，或甘堕邪法，或受杀气所惑。",
+    "note": "绝笔六页，越往后越不收锋。不是炫技，是知道写不完，索性把话写完。",
+    "bookId": "mojis-final-letter",
+    "confidence": "documented"
+  },
+  {
+    "id": "qixiao",
+    "name": "药典抄手",
+    "role": "囚命 · 七巧药典",
+    "script": "隶书",
+    "font": "serif",
+    "sample": "关外门派多以七巧草为引，故所制药剂，亦多以七巧为名。",
+    "note": "写在竹简上，字却是规整隶书，横平竖直，像药方多过像书法。公开考据提到近赵之谦一路。",
+    "bookId": "thread-binding-sect",
+    "confidence": "documented"
+  },
+  {
+    "id": "chen-hutou",
+    "name": "陈虎头",
+    "role": "霹雳堂",
+    "script": "潦草俗体",
+    "font": "brush",
+    "sample": "俺，霹雳堂陈虎头。不大信什么神鬼仙魔，只信手上炸弹，背后弟兄！",
+    "note": "发愿文里的异类：别人求平安，他求天下无敌；字也跟着横冲直撞。",
+    "bookId": "prayers-and-vows",
+    "confidence": "documented"
+  },
+  {
+    "id": "pangzhen-hands",
+    "name": "庞镇众生",
+    "role": "市井 · 多人",
+    "script": "纤细与潦草并陈",
+    "font": "serif",
+    "sample": "初五 小雨。徐二哥来找我，被爹撞见了。我只是想拦住爹……可爹倒在地上，浑身是血。",
+    "note": "同一册里，日记、契据、诉状、请帖各有各的写法。字迹的差别，就是人和人的差别。",
+    "bookId": "people-of-pangzhen",
+    "confidence": "documented"
+  }
+]

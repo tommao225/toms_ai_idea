@@ -1,0 +1,120 @@
+{
+  "id": "mystery-of-the-lady",
+  "title": "圣母娘娘之谜",
+  "seal": "圣母",
+  "category": "经卷",
+  "hand": "圣母信仰经生",
+  "handStatus": "inferred",
+  "script": "写经体",
+  "carrier": "纸",
+  "summary": "告谕、宝卷、法旨与星表，围绕圣母信仰的经卷与文书。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 10,
+  "regions": [
+    "陆家村",
+    "庞镇",
+    "狱山",
+    "梅谷湖"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "圣母告谕",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "大慈大悲救苦救难蒙花圣母至尊\n\n将自净土莲台\n\n示微垂迹于尘寰浊世\n\n托显一切金身宝像\n\n接引沉溺之众生\n\n度脱苦厄于无常",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_008",
+      "image": "game/books/pages/圣母娘娘之谜/01-圣母告谕.webp"
+    },
+    {
+      "no": 2,
+      "title": "法事榜文：如何面见圣母娘娘？",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "结花为先。备洁净红布三尺，宽约盈掌，结作稠密花团。\n\n再遮面。系花团于面上，遮蔽耳目，隔绝外物。\n\n三入梦。平卧榻上，静气凝神，祈福求愿默念于心。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_009",
+      "image": "game/books/pages/圣母娘娘之谜/02-法事榜文：如何面见圣母娘娘？.webp"
+    },
+    {
+      "no": 3,
+      "title": "【圣母宝卷】其一：庞声遇圣",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "蒙花圣母者，慈悲济世之神灵也。其使者梦差，常以红花系于诸佛像面容，使圣母得窥人间疾苦。\n\n昔有庞姓青年，名声，生而羸弱。一夕，心口剧痛，呻吟彻夜。庞母得圣母托梦曰：“汝子病根深重，当以绸花覆面，夜寐时诚心默念吾名。”\n\n庞家依法而行，果见庞声沉疴尽去，不日便身强体健，更得武艺傍身。",
+      "bodySource": "DT_LocTable:ReadingDes_BaoJuan_Page_001"
+    },
+    {
+      "no": 4,
+      "title": "【圣母宝卷】其二：木人换心",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "祸福相依，盛极必衰。一日，庞声与江湖豪客较技，竟被其长枪贯穿心口。\n\n然一游方术士经过，叹此子与圣母有缘，取良木雕成人形，将庞声心脏纳入其中，又制面具一副，酷似庞声容貌，覆于木人面上。须臾，木人双目忽睁，起身而立，竟比生前更显精神！\n\n庞声死而复生，皆因蒙花圣母护佑。凡遇此等奇事，当知天地间确有圣母娘娘在焉，不可不敬也。",
+      "bodySource": "DT_LocTable:ReadingDes_BaoJuan_Page_002"
+    },
+    {
+      "no": 5,
+      "title": "近卫队信神疏",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "蒙花圣母乃涤罪者也。欲消罪孽，长寿长生，当心诚意正，善颂善祷。虔敬奉行者，必得庇佑，善果自至。犹疑怠慢者，必遭灾殃，永世不复！",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_004"
+    },
+    {
+      "no": 6,
+      "title": "幻术师的手记残页",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "晚矣，晚矣！\n\n尊者以“镜”封禁遗迹，无信物者皆不得入！吾等徘徊在外，只怕已误接迎圣母之仪……\n\n有识之士勘察“镜面”乃言：唯诸般灭法之法齐聚，方可开此尘封。\n\n然彼等寄身于草扎之躯，遁行于里武林中……以吾等微末之能，安能觅其踪迹……",
+      "bodySource": "DT_LocTable:ReadingDes_YiJi_Letter_001"
+    },
+    {
+      "no": 7,
+      "title": "至高尊者法旨",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "诸徒听令：\n\n昔有法舟，载我众渡厄海、破迷津，泊于此岸，实乃救世渡人之至宝，通灵显化，神异非常。\n\n今本座命尔等齐聚里武林，倾己身幻法之力，竭至诚至敬之心，重铸王船！\n\n待摆渡之舟落成，圣母自彼岸降世，吾等即以此舟迎奉尊临，沐无上恩泽！",
+      "bodySource": "DT_LocTable:ReadingDes_YiJi_Letter_002"
+    },
+    {
+      "no": 8,
+      "title": "凌乱的字条",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "为奉圣母，众皆狂悖。违逆者，缄口者，尽遭屠戮……非也非也……妄也，诳语也，妖言也！\n\n凡有此念者，皆当诛灭！诛灭……不可，不……不信不信信信信信亻言亻言亻言亻言言言口口口二二二一一一",
+      "bodySource": "DT_LocTable:ReadingDes_YiJi_Letter_003"
+    },
+    {
+      "no": 9,
+      "title": "圣母娘娘真身图",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "漫天星宿通浊海，无尽乾坤皆法相。\n噬灭穹隆吞宙宇，重开万古作仙乡。",
+      "bodySource": "DT_LocTable:ReadingDes_QSD_Letter_002"
+    },
+    {
+      "no": 10,
+      "title": "星表",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "宇宙玄奥，常显诸异。诸异之上，更有至异。非星非辰，非云非气，所至处，经纬失衡，星度离偏，寰宇晦暗。\n\n古贤只知其蔓生穹隆，无以穷尽，未知其因何而起，源头何在。故以星表记之，名曰：“浊侵”。",
+      "bodySource": "DT_LocTable:ReadingDes_QSD_Letter_004"
+    }
+  ],
+  "gameDescription": "蒙花遮面，究竟是为迎圣母降临人间，还是为了遮蔽叩拜者的双眼？",
+  "gameCode": "ShengMu",
+  "coverImage": "game/books/covers/book-shengmuniangniangzhimi.webp",
+  "coverKind": "book",
+  "coverLabel": "圣母娘娘之谜"
+}

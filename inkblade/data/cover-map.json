@@ -1,0 +1,156 @@
+[
+  {
+    "bookId": "reflections",
+    "label": "沉思杂记",
+    "pinyin": "chensizaji",
+    "file": "book-chensizaji.webp",
+    "path": "books/covers/book-chensizaji.webp"
+  },
+  {
+    "bookId": "investigating-the-villagers-belongings",
+    "label": "村民遗物调查",
+    "pinyin": "cunminyiwudiaocha",
+    "file": "book-cunminyiwudiaocha.webp",
+    "path": "books/covers/book-cunminyiwudiaocha.webp"
+  },
+  {
+    "bookId": "the-order",
+    "label": "组织行册",
+    "pinyin": "zuzhixingce",
+    "file": "book-zuzhixingce.webp",
+    "path": "books/covers/book-zuzhixingce.webp"
+  },
+  {
+    "bookId": "the-four-axes-case-files",
+    "label": "四凶斧",
+    "pinyin": "sixiongfu",
+    "file": "book-sixiongfu.webp",
+    "path": "books/covers/book-sixiongfu.webp"
+  },
+  {
+    "bookId": "hua-the-bride",
+    "label": "阿花辑录",
+    "pinyin": "ahuajilu",
+    "file": "book-ahuajilu.webp",
+    "path": "books/covers/book-ahuajilu.webp"
+  },
+  {
+    "bookId": "fragments-of-the-mandate",
+    "label": "正道联盟拾遗",
+    "pinyin": "zhengdaolianmengshiyi",
+    "file": "book-zhengdaolianmengshiyi.webp",
+    "path": "books/covers/book-zhengdaolianmengshiyi.webp"
+  },
+  {
+    "bookId": "wulin-tales",
+    "label": "江湖异闻线索",
+    "pinyin": "jianghuyiwenxiansuo",
+    "file": "book-jianghuyiwenxiansuo.webp",
+    "path": "books/covers/book-jianghuyiwenxiansuo.webp"
+  },
+  {
+    "bookId": "mystery-of-transcension",
+    "label": "杀气改造之谜",
+    "pinyin": "shaqigaizaozhimi",
+    "file": "book-shaqigaizaozhimi.webp",
+    "path": "books/covers/book-shaqigaizaozhimi.webp"
+  },
+  {
+    "bookId": "pillars-of-kunlun",
+    "label": "昆仑三杰",
+    "pinyin": "kunlunsanjie",
+    "file": "book-kunlunsanjie.webp",
+    "path": "books/covers/book-kunlunsanjie.webp"
+  },
+  {
+    "bookId": "zuo-shangs-game",
+    "label": "左殇棋局",
+    "pinyin": "zuoshangqiju",
+    "file": "book-zuoshangqiju.webp",
+    "path": "books/covers/book-zuoshangqiju.webp"
+  },
+  {
+    "bookId": "huangxings-betrayal",
+    "label": "荒行子的背叛",
+    "pinyin": "huangxingzidebeipan",
+    "file": "book-huangxingzidebeipan.webp",
+    "path": "books/covers/book-huangxingzidebeipan.webp"
+  },
+  {
+    "bookId": "mystery-of-the-lady",
+    "label": "圣母娘娘之谜",
+    "pinyin": "shengmuniangniangzhimi",
+    "file": "book-shengmuniangniangzhimi.webp",
+    "path": "books/covers/book-shengmuniangniangzhimi.webp"
+  },
+  {
+    "bookId": "prayers-and-vows",
+    "label": "各式发愿文",
+    "pinyin": "geshifayuanwen",
+    "file": "book-geshifayuanwen.webp",
+    "path": "books/covers/book-geshifayuanwen.webp"
+  },
+  {
+    "bookId": "the-herald",
+    "label": "梦差",
+    "pinyin": "mengcha",
+    "file": "book-mengcha.webp",
+    "path": "books/covers/book-mengcha.webp"
+  },
+  {
+    "bookId": "thread-binding-sect",
+    "label": "囚命",
+    "pinyin": "qiuming",
+    "file": "book-qiuming.webp",
+    "path": "books/covers/book-qiuming.webp"
+  },
+  {
+    "bookId": "people-of-pangzhen",
+    "label": "庞镇众生",
+    "pinyin": "pangzhenzhongsheng",
+    "file": "book-pangzhenzhongsheng.webp",
+    "path": "books/covers/book-pangzhenzhongsheng.webp"
+  },
+  {
+    "bookId": "quick-hand-zhangs-relic-list",
+    "label": "妙手小张珍宝清单",
+    "pinyin": "miaoshouxiaozhangzhenbaoqingdan",
+    "file": "book-miaoshouxiaozhangzhenbaoqingdan.webp",
+    "path": "books/covers/book-miaoshouxiaozhangzhenbaoqingdan.webp"
+  },
+  {
+    "bookId": "disciples-of-moji",
+    "label": "墨玑子的弟子们",
+    "pinyin": "mojizidedizimen",
+    "file": "book-mojizidedizimen.webp",
+    "path": "books/covers/book-mojizidedizimen.webp"
+  },
+  {
+    "bookId": "mojis-final-letter",
+    "label": "抱朴手记",
+    "pinyin": "baopushouji",
+    "file": "book-baopushouji.webp",
+    "path": "books/covers/book-baopushouji.webp"
+  },
+  {
+    "bookId": "the-heralds-experiment-notes",
+    "label": "梦差实验手札",
+    "pinyin": "mengchashiyanshouzha",
+    "file": "book-mengchashiyanshouzha.webp",
+    "path": "books/covers/book-mengchashiyanshouzha.webp"
+  },
+  {
+    "bookId": "the-mirage-estates-past",
+    "label": "戏梦山庄的过往",
+    "pinyin": "ximengshanzhuangdeguowang",
+    "file": "book-ximengshanzhuangdeguowang.webp",
+    "path": "books/covers/book-ximengshanzhuangdeguowang.webp"
+  },
+  {
+    "bookId": "fragments-of-the-blackwater-crew",
+    "label": "水行帮拾遗",
+    "pinyin": "shuixingbangshiyi",
+    "file": "book-shuixingbangshiyi.webp",
+    "path": "books/covers/book-shuixingbangshiyi.webp"
+  }
+]

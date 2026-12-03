@@ -1,0 +1,73 @@
+{
+  "id": "huangxings-betrayal",
+  "title": "荒行子的背叛",
+  "seal": "背叛",
+  "category": "密函",
+  "hand": "荒行子及其往来者",
+  "handStatus": "inferred",
+  "script": "行草",
+  "carrier": "纸",
+  "summary": "手谕、公子来信与龙体之术残页，指向一场里应外合的背叛。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 5,
+  "regions": [
+    "血色森林",
+    "正道大营",
+    "狱山"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "荒行子手谕",
+      "region": "赤红森林",
+      "regionGroup": "血色森林",
+      "hasLocationShot": false,
+      "body": "诸位同道：\n\n玉音子掌门不幸战殁，英魂千古。墨玑子怯战潜逃，背弃联盟，实乃昆仑之耻，武林之辱。\n\n长刃为誓，江湖共鉴！今吾已寻得“龙体之术”，吾荒行子必亲率大营弟子荡尽邪道，不灭不休！\n\n荒行子（印）",
+      "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_002",
+      "image": "game/books/pages/荒行子的背叛/01-荒行子手谕.webp"
+    },
+    {
+      "no": 2,
+      "title": "公子来信",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "荒行子阁下：\n\n闻先生近日所困，吾已有良策可解。\n\n不日当亲往贵处，详陈方略，共商大计，匡扶正义。\n\n公子  敬上",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_011"
+    },
+    {
+      "no": 3,
+      "title": "《龙体之术详解》的残页",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "龙体改造之术，承自杀气改造，其理相通，而其效迥异，重在增益力量，又保神志清明。\n\n此法极尽巧思，不单以机巧植于人身，更辅之以……\n\n（后面的内容被有意破坏掉了。）",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_009"
+    },
+    {
+      "no": 4,
+      "title": "“龙体之术”执行令",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "诸位同道：\n\n凡我正道弟子，皆须至校场施行龙体之术。\n\n此法增益力量，百利无弊，正道安危皆系于此，为剿怪面势在必行！\n\n抗命不从者，斩立决！枭首示众，以儆效尤！\n\n荒行子（印）",
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_005"
+    },
+    {
+      "no": 5,
+      "title": "不具名的字条",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "荒大人令：所有爆弹客，即刻移调往牢笼洞窟！再有误炸生事者，全队同罪！\n\n山门钥匙一并移交洞窟看守队长掌管！",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_014"
+    }
+  ],
+  "gameDescription": "叛名之下，究竟是何居心？铁腕背后，正道又何以立身？",
+  "gameCode": "BeiPan",
+  "coverImage": "game/books/covers/book-huangxingzidebeipan.webp",
+  "coverKind": "book",
+  "coverLabel": "荒行子的背叛"
+}

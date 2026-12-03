@@ -1,0 +1,102 @@
+{
+  "id": "the-four-axes-case-files",
+  "title": "“四凶斧”案卷",
+  "seal": "四凶",
+  "category": "案卷",
+  "hand": "斧老大、武队长、顾凌然等",
+  "handStatus": "inferred",
+  "script": "行书与粗笔并存",
+  "carrier": "纸",
+  "summary": "围绕四凶斧之乱汇集的绝笔、密信与回信，字迹从粗豪到公文楷都有。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 8,
+  "regions": [
+    "悲泣溪谷"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "斧老大的绝笔信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "狗屁凌云九座！人面兽心明老贼！奸杀女子被我等撞破，更颠倒黑白，血口喷人！\n\n畜生顾凌然，与我等称兄道弟，实为明老贼走狗，残杀我三个弟兄！\n\n……若我彭猛改造得成……必要报仇雪恨！报仇雪恨！报仇雪恨！！！",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_002",
+      "image": "game/books/pages/四凶斧案卷/01-斧老大的绝笔信.webp"
+    },
+    {
+      "no": 2,
+      "title": "四凶斧之乱-祸乱",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "这些个邪道，还真有几分骨气。斧老四牙拔了八颗，大刑也上了几遍，愣是不肯签字画押。\n\n还有那斧老三，竟是一上公堂就翻了供，亏得我还苦心杜撰了七篇他们如何奸淫掳掠，恶贯满盈……这下全都毁了！我的升迁怕是再也无望了！",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_XiongFu_001"
+    },
+    {
+      "no": 3,
+      "title": "四凶斧之乱-混乱",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "今个会审斧老二，竟被他道出桩惊天大事！\n\n话说是十一年前，明大掌门欲奸杀女子，被凶斧四人撞破，狼狈脱逃，也从此结怨。后来，凶斧四人结识了顾大侠。一行人前脚还借着酒兴，共话明掌门腌臜，谁知转头便被顾大侠擒获，受尽酷刑。\n\n哈哈！这厮讲得有声有色，当真让人大饱耳福！",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_XiongFu_002"
+    },
+    {
+      "no": 4,
+      "title": "四凶斧之乱-惑乱",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "探子回报说，斧老大盘踞在人烟稀少处，还以废弃装置进行了粗陋的“杀气改造”，凶悍非常。\n\n难道真如队长所言，这是我等的报应？可这世道本就冤屈者多，纵使他说的是真相，也已救不了命……又拿什么换回公道？",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_XiongFu_003"
+    },
+    {
+      "no": 5,
+      "title": "顾凌然上书明大掌门",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "谨禀明掌门尊前：\n\n凶斧四人嗜血成性，实乃武林大患！弟子愿传书于四凶斧，谎称因盗取正道秘卷，三日后问斩，恳请来援。届时，可趁其连夜奔袭百里，疲敝不堪，一举擒获！\n\n若此举能成，弟子虽死无憾！伏望掌门裁夺！\n\n青峰派弟子凌然 叩呈",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_014",
+      "image": "game/books/pages/四凶斧案卷/05-顾凌然上书明大掌门.webp"
+    },
+    {
+      "no": 6,
+      "title": "武队长绝笔信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "正道联盟九长老钧鉴：\n\n怪面来袭，本应倾力御敌。怎料上峰顾大侠弃战而走，只为押解斧首彭猛献与明大掌门邀功请赏！\n\n我等仓促转运囚车之际，彭猛趁乱暴起，将我十余弟兄尽数屠戮！为剿怪面，我等在所不惜！然遭此横祸，我等弟兄何以瞑目？恳请诸长老明察秋毫，严惩误事之人！\n\n武超 叩首",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_004",
+      "image": "game/books/pages/四凶斧案卷/06-武队长绝笔信.webp"
+    },
+    {
+      "no": 7,
+      "title": "谋士许丰的密信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "顾大人钧鉴：\n\n今昆仑玉音子下落不明，荒行子与墨玑子亦起嫌隙。其麾下部众，已渐有散沙之势！\n\n属下以为，大人当握此良机，即刻将四凶斧押往明大掌门处。届时，大人劳苦功高，谁人可比？玉音子之权柄，必非大人莫属！\n\n许丰",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_005",
+      "image": "game/books/pages/四凶斧案卷/07-谋士许丰的密信.webp"
+    },
+    {
+      "no": 8,
+      "title": "明大掌门的回信",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": true,
+      "body": "顾贤侄：\n\n汝素来行事果决，想来四凶斧一案，汝必能妥善处置，光我正道之威。\n\n莫负厚望。阅后即焚。\n\n日月斋主人",
+      "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_006",
+      "image": "game/books/pages/四凶斧案卷/08-明大掌门的回信.webp"
+    }
+  ],
+  "gameDescription": "信笺、绝笔、札记、手稿……凡与“四凶斧”背后秘辛互有牵连之物，皆可汇于此卷，草蛇灰线，交织互证，连成一份洗雪冤屈的真相。",
+  "gameCode": "XiongFu",
+  "coverImage": "game/books/covers/book-sixiongfu.webp",
+  "coverKind": "book",
+  "coverLabel": "四凶斧"
+}

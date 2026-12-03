@@ -1,0 +1,47 @@
+{
+  "placeCount": 4,
+  "workCount": 44,
+  "places": [
+    {
+      "id": "beiqixigu",
+      "name": "悲泣溪谷",
+      "order": 2,
+      "summary": "峡谷、山洞、山道与龙柱一带的石刻群，题刻内容能从本地化表里完整校出。",
+      "workCount": 14,
+      "kinds": {
+        "carving": 14
+      }
+    },
+    {
+      "id": "lujiacun",
+      "name": "陆家村",
+      "order": 7,
+      "summary": "水井、宗祠与河道院子构成的村落，绿色书页最集中的地方，也是题壁普查的第一站。",
+      "workCount": 6,
+      "kinds": {
+        "couplet": 6
+      }
+    },
+    {
+      "id": "pangzhen",
+      "name": "庞镇",
+      "order": 8,
+      "summary": "商铺、戏楼、宗祠与民居挤在一处的市镇，也是通用匾额与专门题字混得最多的地方。",
+      "workCount": 20,
+      "kinds": {
+        "couplet": 15,
+        "plaque": 5
+      }
+    },
+    {
+      "id": "meiguhu",
+      "name": "梅谷湖",
+      "order": 9,
+      "summary": "水行帮与渔家、船帮并存的湖域，民居、水行与商号联语都能从本地化表里校出。",
+      "workCount": 4,
+      "kinds": {
+        "couplet": 4
+      }
+    }
+  ]
+}

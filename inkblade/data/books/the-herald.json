@@ -1,0 +1,142 @@
+{
+  "id": "the-herald",
+  "title": "梦差",
+  "seal": "梦差",
+  "category": "密札",
+  "hand": "梦差及其往来者",
+  "handStatus": "inferred",
+  "script": "行书",
+  "carrier": "纸",
+  "summary": "梦差的往来信函、未完成经卷与图纸，记录荡秽与煌心工坊的暗线。",
+  "featured": false,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 12,
+  "regions": [
+    "陆家村",
+    "正道大营",
+    "庞镇",
+    "悲泣溪谷"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "梦差给至高者的信",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "至高尊者敬鉴：\n\n承蒙尊者垂询，晚辈已将九十九号制作完成，此后，便可由此通达湖心。\n\n其水晶眼珠，晚辈亦妥善秘藏，绝无失窃之患，尊者勿忧。\n\n梦差谨上",
+      "bodySource": "DT_LocTable:ReadingDes_QSKD_Letter_001",
+      "image": "game/books/pages/梦差/01-梦差给至高者的信.webp"
+    },
+    {
+      "no": 2,
+      "title": "尚未完成的《圣母经》",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "此经旨在广颂圣母无量恩泽，启化愚昧乡民，慰抚移魂操偶所致诸般异象之疑惧，以成圣母之弘愿。\n\n蒙花圣母宝诰\n\n渺渺尘寰里，劫火正洞燃。\n怪面显狰狞，苍生苦倒悬。\n刀兵长难靖，正道久沦陷。\n长夜何漫漫，苦海渺无边。\n慈怀圣母尊，济世渡劫难。\n只身赴水火，垂怜遍人间。\n蒙花结为契，诚心自可见。\n旧像隐蒙容，圣意广流传。\n祈之定必应，祷之定必安。\n大慈复大悲，救苦亦救难……",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_002",
+      "image": "game/books/pages/梦差/02-尚未完成的《圣母经》.webp"
+    },
+    {
+      "no": 3,
+      "title": "囚命者信函",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "谨禀梦差大人：\n\n谨遵梦差大人之令，人偶战力已全数交付“组织”。\n\n囚命者  赤芍",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_003",
+      "image": "game/books/pages/梦差/03-囚命者信函.webp"
+    },
+    {
+      "no": 4,
+      "title": "“至高者”来信",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "梦差：\n\n得悉“零号人偶”与“娘娘圣躯”研究进度良好，本座甚感欣慰。\n\n只是，恐有叛徒作乱，那约定之“信物”，迄今未交至本座之手。\n\n本座已遣座下弟子彻查此事，亦望梦差再加提防，绝此疏漏。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_004",
+      "image": "game/books/pages/梦差/04-至高者来信.webp"
+    },
+    {
+      "no": 5,
+      "title": "关于“荡秽”的密报",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "谨禀梦差大人：\n\n今已将陆家村彻底封锁，必能捉拿荡秽，夺回失物！\n\n（落款处是一枚诡异的印记。）",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_005",
+      "image": "game/books/pages/梦差/05-关于荡秽的密报.webp"
+    },
+    {
+      "no": 6,
+      "title": "哑巴人偶图纸",
+      "region": "陆家村",
+      "regionGroup": "陆家村",
+      "hasLocationShot": false,
+      "body": "（缺了舌头的人偶，“哑巴”二字似乎便是它的名字。旁边有一根单独标画的“舌头”，下方还记着两行小字。）\n\n既是舌头，也是钥匙。\n\n需将哑巴安置于红房子。",
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_007",
+      "image": "game/books/pages/梦差/06-哑巴人偶图纸.webp"
+    },
+    {
+      "no": 7,
+      "title": "煌心工坊的规矩",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "一、任何入“煌心”工坊者，皆须服下特制药品“七巧星”一剂。\n此药效力温和，仅致服用者四肢暂时酥软无力，以便约束行动，绝无性命之虞。离坊之时服下解药，便可即刻恢复如常；亦可选择待两个时辰后药力自行消解。拒不服用者，禁止入内。\n\n二、未经坊主亲允，访客不得擅自离开指定位次或走动观瞧，更不得擅闯重地。否则后果自负。\n\n三、煌心工坊所见所闻，尽为坊内机密，不得于坊外妄言妄议，任何泄密者，后果自负。\n\n……（此类规矩还有十余条。）",
+      "bodySource": "DT_LocTable:ReadingDes_Rongqi_Letter_006"
+    },
+    {
+      "no": 8,
+      "title": "未发出的信函",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "公子阁下：\n承蒙公子妙计襄助，依托“零号”工艺，圣母圣躯日趋完善，七日之内，最终调试可成。\n\n此具男性形体“阳体圣躯”，与圣母圣躯阴阳相异，颇费工力，乃为阁下倾力打造，借以聊表寸心，敬谢阁下鼎力相助之谊。\n\n无奈访问“无限煌心”工坊一事，还请阁下谅解，务必遵守工坊规矩。此为实验必要之安全保障，公子阁下亦不便例外，若遣下属前来，更须施以双倍剂量药剂。万望阁下放心，此举于性命、武功绝对无碍。",
+      "bodySource": "DT_LocTable:ReadingDes_Rongqi_Letter_005"
+    },
+    {
+      "no": 9,
+      "title": "冷荼亲信的回报",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "谨禀主人：\n\n移魂散已尽数投入陆家村、庞镇诸处水井、河流之中。\n\n（落款处是一枚诡异的印记。）",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_Letter_002"
+    },
+    {
+      "no": 10,
+      "title": "宠物",
+      "region": "悲泣溪谷",
+      "regionGroup": "悲泣溪谷",
+      "hasLocationShot": false,
+      "body": "比起废弃实验品，它更喜欢那些武林人士的味道。还总将所得之物，融合到自己身上，试图为己所用……它倒是个值得研究的宠物。\n\n如今胆敢与我作对的武林人也不多见了。下次，该给它喂些什么呢？",
+      "bodySource": "DT_LocTable:ReadingDes_HFZ_Letter_005"
+    },
+    {
+      "no": 11,
+      "title": "带有三种字迹的残页",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "“三魂归一”……可为什么……我们没好起来？三头小娃娃……也丢了……\n\n忘掉那可笑的谎话吧！那个白赤练败了！等梦差去了心池，我们就藏到那片森林！\n\n不 再 被 操 控——不！那里不够冷！\n\n那就用你的冰，把那变成冬天！\n\n不不……他会知道……我们……逃不掉的！！！",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_Letter_009"
+    },
+    {
+      "no": 12,
+      "title": "关于“玉琮”的研究笔录",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "“玉琮”之内，寒气、邪火、钢刃之锐意，三力调和，无坚不摧，亦无法分离。\n\n今以幻术试其破绽，“混沌”虽厌冰寒，但反应不敏，而“寒冰”稍遇热物，便会奋力挣扎。若以极热兵刃攻击，可打破三力平衡，令三魂短暂分离……\n\n一旦分离，三魂实力骤减，毫无裨益，可惜可惜。",
+      "bodySource": "DT_LocTable:ReadingDes_Ximeng_Letter_010"
+    }
+  ],
+  "gameDescription": "东武林的“囚命”一脉，皆奉“梦差”号令。然所谓“梦差”二字，似为“蒙花圣母差使”之意。",
+  "gameCode": "MengChai",
+  "coverImage": "game/books/covers/book-mengcha.webp",
+  "coverKind": "book",
+  "coverLabel": "梦差"
+}

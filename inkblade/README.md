@@ -1,0 +1,108 @@
+﻿# 影墨（inkblade）
+
+《影之刃零》书法档案站。把游戏里的题字、书札、题壁收成一部可以翻阅的“墨迹志”，而不是做素材下载站。
+
+## 现在是什么
+
+站点已经可以构建和浏览：
+
+- **22 册书札、218 页目录**，其中 **216 页**已从游戏内 `DT_LocTable` 取到正文。
+- **60 页**有游戏内书页贴图；22 册封面均用项目所有者标记过的书册图，按拼音命名为 `book-<pinyin>.webp`，映射见 [`data/cover-map.json`](data/cover-map.json)。
+- 真实主标题书法、**19 帧**游戏内题字贴图、4 个结局题字已落到「题字」页。
+- 题壁已录 4 处地域、44 条记录：庞镇、陆家村、梅谷湖、悲泣溪谷；41 条有释文，3 条待拓。
+- 顶部导航 5 项：卷首、题字、书札、题壁、字迹；考据页保留在页脚，不占导航。
+
+## 怎么跑
+
+```bash
+pnpm install
+pnpm dev      # 本地开发
+pnpm build    # 产出到 dist/
+pnpm preview  # 预览构建产物
+pnpm check    # TypeScript 检查
+```
+
+需要 Node 20+；本项目用 Node 24 验证。`pnpm-workspace.yaml` 里放行了 `esbuild` 的安装脚本。
+
+## 页面
+
+| 路由 | 内容 |
+|---|---|
+| `#/` | 卷首：三卷导览、精选书札、字迹与题壁入口 |
+| `#/titles` | 题字：真实主标题、19 帧游戏内题字、结局书法 |
+| `#/books` | 书札：22 册，搜索，一册一卡 |
+| `#/books/:id` | 册详情：真实书页配图、逐页释文与横排阅读 |
+| `#/places` | 题壁：地域与拓印进度 |
+| `#/places/:id` | 地域详情：对联、匾额、石刻条目与出处 |
+| `#/hands` | 字迹：8 种人物字迹的释文示意 |
+| `#/about` | 考据与版权（页脚入口） |
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `data/books/` | 22 册，一册一个 JSON；`index.json` 只放索引与统计 |
+| `data/places/` | 题壁，一个地域一个 JSON；`index.json` 只放索引 |
+| `data/titles.json` | 题字页的 19 帧题字与结局目录；章节、匾额字段留作后续素材 |
+| `data/cover-map.json` | 22 册封面：游戏内标记名、拼音名、文件名 |
+| `src/` | Vite + TypeScript 源码，无框架、无后端 |
+| `public/assets/game/` | 分类后的低清游戏素材与 `credits.json`，目录见 [`public/assets/game/README.md`](public/assets/game/README.md) |
+| `data/inbox/` | 待标记截图与 [`page-inventory.csv`](data/inbox/page-inventory.csv) |
+| `src/assets/fonts/` | 开源字体（OFL） |
+| `scripts/` | 数据导入、正文补全、贴图处理、截图验证 |
+| `tools/PbzExtract/` | C# 提取工具：`.locres` 替代表与 UI 贴图 |
+
+## 数据与图像
+
+- 正文取自游戏本地化表 `DT_LocTable`，键为 `Reading_*` / `ReadingDes_*`。
+- 书页图取自 `UI/UINew/Items/Reading_*_w`；书册图标取自 `UI/UINew/Items/T_Book_*`。
+- 主标题用 `UI/UINew/TestPlaceholder/T_Logo_V2_CN` 的 512 原生贴图，不做放大；19 帧题字用 1024px 源重建为 900px；22 册封面用 2048px 源重建为 900px。
+- 书页图只有 60 页有，其中「绝望血书」「借据」「玉儿的药方」3 页有 1024px 高清源；其余 57 页原包上限 256px，已统一放大锐化作过渡，但不算真高清。
+- 章节徽记取自 `UI/InGame/Literature/T_Chapter_*`。
+- 原始导出留在 `data/raw/`，不进版本库；`public/assets/game/` 只放低清 WebP 与 `credits.json`。
+- 重新处理贴图后，按顺序跑 `scripts/process-textures.py`、`scripts/organize-pages.py`、`scripts/import-marked-covers.py`、`scripts/rebuild-hi-res.py`，再跑 `node scripts/subset-font.mjs`；否则封面映射与 `credits.json` 会被覆盖。
+- 游戏素材版权归灵游坊；只用于非商业考据展示，收到通知即下架。字体为 OFL。
+
+## 提取工具
+
+`tools/PbzExtract` 需要 .NET 10、UE5.7 映射文件和游戏 AES key。命令形状：
+
+```powershell
+dotnet run --project tools/PbzExtract -- loc `
+  --paks <游戏 Paks 目录> --mapping <usmap> --key <hex> --out data/raw/loc-table.json
+
+dotnet run --project tools/PbzExtract -- textures `
+  --paks <游戏 Paks 目录> --mapping <usmap> --key <hex> `
+  --filter "ui/uinew/items/reading_" --out data/raw/textures/readings
+```
+
+AES key 与映射文件不写进仓库，按公开来源自取。
+
+## 已知缺口
+
+- 书札尚有 2 页正文未匹配到键：`水行帮拾遗`第 2 页、`正道联盟拾遗`第 16 页。
+- 题壁 44 条中 41 条已有释文，但全部缺游戏内图像；3 条仍待拓。
+- 书札 218 页中 158 页没有页图，不是漏拷；这 158 页只能靠游戏内截图补。
+- 结局题字是低清贴图提亮后的版本，仍受原始 1400×1024 像素限制。
+- 主字体 `MaShanZheng` 已按站点用字做子集，首次加载约 1.5 MB；新增大量文案后重跑 `node scripts/subset-font.mjs`。
+
+## 文档
+
+- 可行性与资产位置：[`docs/00-feasibility.md`](docs/00-feasibility.md)
+- 部署与上线检查：[`docs/02-deploy.md`](docs/02-deploy.md)
+- 题壁补录模板：[`data/place-template.json`](data/place-template.json)
+- 立项方案：[`../docs/inkblade/plans/feature/PLAN-2026-12-03-书法档案站立项.md`](../docs/inkblade/plans/feature/PLAN-2026-12-03-书法档案站立项.md)
+- 数据字段：[`data/README.md`](data/README.md)
+- 素材目录：[`public/assets/game/README.md`](public/assets/game/README.md)
+- 标记入口：[`data/inbox/README.md`](data/inbox/README.md)
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,180 @@
+{
+  "id": "people-of-pangzhen",
+  "title": "庞镇众生相",
+  "seal": "众生",
+  "category": "市井文书",
+  "hand": "庞镇居民，多人",
+  "handStatus": "documented",
+  "script": "纤细与潦草并陈",
+  "carrier": "纸",
+  "summary": "诉状、契据、账簿、日记与词稿，庞镇市井里各色人等的笔迹。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 17,
+  "regions": [
+    "庞镇",
+    "狱山",
+    "梅谷湖"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "无人理会的诉状",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "夫庞三，为得银两，前去试行“心脏移换法”，自此未归……小儿前去寻人，却被……",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_005"
+    },
+    {
+      "no": 2,
+      "title": "画押的契据",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "立契人，庞平，自愿试心脏移换，换取银钱二十两。特此立据。\n\n（名字和红色指印已斑驳不清）",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_006"
+    },
+    {
+      "no": 3,
+      "title": "仓促写就的血书",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "……将我爹抓进……山庄……\n\n救他……报官……\n\n庞肃",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_008"
+    },
+    {
+      "no": 4,
+      "title": "未能寄出的书信",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "大哥速阅：\n\n后街……闹时疫……神魂颠倒，梦话连篇……江湖人……惊动………后街封了。\n\n可……那些关外人……堂而皇之……听说……挖人心……\n\n大哥你……外头避避……",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_009"
+    },
+    {
+      "no": 5,
+      "title": "酒馆账簿",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "二月\n入酒曲八斤。\n出冰镇酒六十坛、杂酒三十九坛。\n\n三月，\n入酒曲五斤。\n出冰镇酒三十二坛、杂酒十八坛。\n\n四月\n出冰镇酒十一坛，杂酒四坛。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_011"
+    },
+    {
+      "no": 6,
+      "title": "致驿驿长青",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "爹爹：\n\n我学会写字了！先生夸我写得很好！\n\n奶奶总问我，长青是谁。我就说，长青是爹爹，是家里的英雄。可奶奶总是忘记。\n\n爹爹，你什么时候回来？我天天都坐在门口等你！我不想奶奶忘记你！\n\n佳佳",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_014"
+    },
+    {
+      "no": 7,
+      "title": "故人的绝笔信",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "顺子：\n\n我这条命是要交代给怪面了。如今最放不下的，就是阿妙、阿心和阿茹。\n\n她们娘死得早，但都是好孩子。阿妙会持家，阿心烧得一手好菜，唯阿茹顽劣些，但最可人疼……\n\n兄弟一场，她们仨，我便托付给你了！\n\n愚兄 庞辙 绝笔\n\n（一行新写的字迹。）\n辙哥安息，我定不负所托！",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_015"
+    },
+    {
+      "no": 8,
+      "title": "镇民的日记·残页",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "廿八 夜\n\n打更人在唱童谣……分明是老汉的嗓子，调子却是女童才有的。我从窗缝往外看，就见他脊梁反弓着正在爬墙，脖子还拧了半圈冲我笑说：“来陪囡囡呀！”\n\n这庞镇，已经待不得了！",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_016"
+    },
+    {
+      "no": 9,
+      "title": "签字的契据",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "立契人李氏，自愿变卖庞镇祖宅一间、后街薄田三亩，及陪嫁红柳木箱、银钗一对、缠丝玉镯一只，折银二百七十两整，悉数供予独子李祥拜入正道修习武艺。\n\n此契即立，钱货两讫，永不反悔，立此存照。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_017"
+    },
+    {
+      "no": 10,
+      "title": "给弟弟的道歉信",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "阿弟： \n\n哥那日说的都是气话，你怎的真往心里去，大半年都没个信儿？\n\n年关就快到了，尽早回来就是！这些年，哥也攒了些钱，总该够你娶媳妇用了。\n\n兄  庞阿福",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_018"
+    },
+    {
+      "no": 11,
+      "title": "问诊簿",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "患者素来身体康健。饮井水后身患怪疾，神志日渐昏沉，已历三月有余。\n\n初时精神萎靡不振。\n\n第二月，言语颠倒，不识亲朋，时而木讷。\n\n第三月，长睡不醒，四肢僵直。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_021"
+    },
+    {
+      "no": 12,
+      "title": "武生词",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "昔日同侪共正道，庞镇诛邪骤生变。\n戏台幻术红颜醉，欲焚道牒换戏缘。\n\n我虽不解幻法意，仍助红颜得所愿。\n正道责我道不辨，厮杀怪面遣阵前。\n\n惊闻红颜芳容改，急往故地心如焚。\n不言重逢只相劝，莫让歧途误此身！\n\n尊者老儿名声诡，恐是邪法害红颜。\n才女妹妹莫深陷，此乃旁门左道焉！",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_029"
+    },
+    {
+      "no": 13,
+      "title": "青衣词",
+      "region": "庞镇",
+      "regionGroup": "庞镇",
+      "hasLocationShot": false,
+      "body": "看他那，五彩霞光冲霄汉，变幻莫测引人叹。\n叹一声，此等绝学世间稀，愿拜隐士高人前。\n\n绝学之路本艰辛，舍身求法我甘愿。\n但知郎君一片意，仍赴庞镇来相见。",
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_030"
+    },
+    {
+      "no": 14,
+      "title": "字迹纤细的日记",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "初五 小雨\n\n徐二哥来找我，被爹撞见了。我只是想拦住爹……可爹倒在地上，浑身是血……我的锄头上，也沾着好多血……一定是圣母娘娘显灵了！终于可以和徐二哥浪迹天涯了！徐二哥，一定会对我好的……",
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_017"
+    },
+    {
+      "no": 15,
+      "title": "潦草的日记",
+      "region": "狱山",
+      "regionGroup": "狱山",
+      "hasLocationShot": false,
+      "body": "……王家的小美娘着实漂亮，可惜不够上道，还是张家的好糊弄，随便编些什么江湖故事，便对我情根深种，要与我浪迹天涯，哈哈！就是这人长得差点意思，难卖上个好价……",
+      "bodySource": "DT_LocTable:ReadingDes_DDSD_Letter_020"
+    },
+    {
+      "no": 16,
+      "title": "华美的请帖",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "谨以此帖恭请大人移玉梅谷乐坊：\n\n席设【天字第一号 · 妙音阁】\n\n盼与大人共赏梅韵雅乐，一洗尘嚣。",
+      "bodySource": "DT_LocTable:ReadingDes_MGC_Letter_001"
+    },
+    {
+      "no": 17,
+      "title": "给明掌门人的信",
+      "region": "梅谷湖",
+      "regionGroup": "梅谷湖",
+      "hasLocationShot": false,
+      "body": "明大人尊鉴：\n\n久闻大人公务繁忙，不知近来可有闲暇？\n\n如今梅谷湖上新起了一处乐坊，特延请京城名伶乐师。往来京畿贵胄、武林豪杰，无不赞其为极妙所在。想来大人或有雅兴，到此品鉴一二。\n\n草草数言，难尽心意，恭请驾临。\n\n治下愚弟 李子茂 顿首再拜",
+      "bodySource": "DT_LocTable:ReadingDes_MGC_Letter_003"
+    }
+  ],
+  "gameDescription": "仿佛还是昨日的事。街上车马不歇，商贩的吆喝伴着戏台的唱腔，又一并没入锣鼓与鞭炮的轰响。\n\n喧嚣把角落里的哀声冲得极淡，淡到似乎来不及传出巷子，便断在了风中。",
+  "gameCode": "PangZhen",
+  "coverImage": "game/books/covers/book-pangzhenzhongsheng.webp",
+  "coverKind": "book",
+  "coverLabel": "庞镇众生"
+}

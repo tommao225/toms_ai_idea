@@ -1,0 +1,81 @@
+{
+  "id": "meiguhu",
+  "name": "梅谷湖",
+  "order": 9,
+  "summary": "水行帮与渔家、船帮并存的湖域，民居、水行与商号联语都能从本地化表里校出。",
+  "sourceNote": "文字取自游戏本地化表；位置按资源键归入当前地域，截图与现场校字待补。",
+  "works": [
+    {
+      "id": "mgh-minzhai-1",
+      "kind": "couplet",
+      "title": "民居对联（一）",
+      "location": "梅谷湖·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "顺风顺水平安归\n满舱满篓富贵来\n年年有余",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "渔家联，横批“年年有余”。",
+      "evidence": [
+        "loc: Dlg_Meiguhu_DuiLian_MinZhai1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "mgh-minzhai-2",
+      "kind": "couplet",
+      "title": "民居对联（二）",
+      "location": "梅谷湖·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "鱼水千年合\n芝兰百世馨\n喜结良缘",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "婚联，横批“喜结良缘”。",
+      "evidence": [
+        "loc: Dlg_Meiguhu_DuiLian_MinZhai2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "mgh-minzhai-3",
+      "kind": "couplet",
+      "title": "民居对联（三）",
+      "location": "梅谷湖·民居",
+      "carrier": "木",
+      "script": null,
+      "transcription": "浪平舟稳人安康\n花结梦引鱼满舱\n慈光普照",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "横批“慈光普照”，圣母信仰与湖上生活并用。",
+      "evidence": [
+        "loc: Dlg_Meiguhu_DuiLian_MinZhai3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "mgh-shuixing-couplet",
+      "kind": "couplet",
+      "title": "水行帮对联",
+      "location": "梅谷湖·水行帮",
+      "carrier": "木",
+      "script": null,
+      "transcription": "生死与共风浪里\n英名长在碧波间\n情义千古",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "横批“情义千古”，水行帮主题。",
+      "evidence": [
+        "loc: Dlg_Meiguhu_DuiLian_ShuiXing1"
+      ],
+      "sources": []
+    }
+  ]
+}

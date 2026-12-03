@@ -1,0 +1,205 @@
+{
+  "main": {
+    "text": "影之刃零",
+    "by": "刘辉",
+    "role": "品牌与字体设计师",
+    "note": "主标题与游戏内大量章节、结局标题字出自其手。公开访谈提到，“零”字里融入了刀剑划破空间的波动，笔画刻意拉长、起收锋锐利。"
+  },
+  "chapters": [
+    {
+      "id": "xuzhang",
+      "name": "序章",
+      "note": "入影境。"
+    },
+    {
+      "id": "beiqixigu",
+      "name": "悲泣溪谷",
+      "note": "驿站、杀气塔与龙柱。"
+    },
+    {
+      "id": "xuesesenlin",
+      "name": "血色森林",
+      "note": "正道与怪面的旧战场。"
+    },
+    {
+      "id": "jialongshan",
+      "name": "枷笼山",
+      "note": "宗祠与山道。"
+    },
+    {
+      "id": "lujiacun",
+      "name": "陆家村",
+      "note": "水井、宗祠与河道院子。"
+    },
+    {
+      "id": "pangzhen",
+      "name": "庞镇",
+      "note": "商铺、戏楼与后街。"
+    },
+    {
+      "id": "duanhunshan",
+      "name": "断魂山",
+      "note": "断魂崖与山道。"
+    },
+    {
+      "id": "meiguhu",
+      "name": "梅谷湖",
+      "note": "水行帮与湖上杀气。"
+    },
+    {
+      "id": "ximengshanzhuang",
+      "name": "戏梦山庄",
+      "note": "戏梦山庄的旧日体面。"
+    },
+    {
+      "id": "zhengdaodaying",
+      "name": "正道大营",
+      "note": "联盟最后的营寨。"
+    }
+  ],
+  "endings": [
+    {
+      "id": "juezhan",
+      "name": "决战",
+      "note": "完成湖心秘密与五处龙柱试炼。"
+    },
+    {
+      "id": "longyin",
+      "name": "龙吟",
+      "note": "对应“龙之咆哮”结局。"
+    },
+    {
+      "id": "yanmie",
+      "name": "湮灭",
+      "note": "未完成湖心秘密。"
+    },
+    {
+      "id": "yinhen",
+      "name": "隐恨",
+      "note": "结局字之一。"
+    }
+  ],
+  "plaques": [
+    {
+      "id": "pz-lifengge-plaque",
+      "place": "庞镇",
+      "name": "砺锋阁",
+      "note": "荒行子住所，专门设计。"
+    },
+    {
+      "id": "pz-xilou-plaque",
+      "place": "庞镇",
+      "name": "戏楼匾",
+      "note": "红绿配色，颜体变体，匾文待录。"
+    },
+    {
+      "id": "pz-dade-liufang",
+      "place": "庞镇",
+      "name": "大德流芳",
+      "note": "通用匾，多处复用。"
+    },
+    {
+      "id": "pz-guangfeng-jiyue",
+      "place": "庞镇",
+      "name": "光风霁月",
+      "note": "店铺通用匾。"
+    }
+  ],
+  "works": [
+    {
+      "id": "baihecunhongfangzi",
+      "name": "白河村，红房子",
+      "note": "地点题字，白河村与红房子。"
+    },
+    {
+      "id": "diexuezhilu",
+      "name": "喋血之路",
+      "note": "以血走过的路。"
+    },
+    {
+      "id": "duanhun",
+      "name": "断魂",
+      "note": "断魂山一线。"
+    },
+    {
+      "id": "fuhuayin",
+      "name": "浮华引",
+      "note": "戏梦山庄的旧曲。"
+    },
+    {
+      "id": "houshou",
+      "name": "后手",
+      "note": "棋局里的下一步。"
+    },
+    {
+      "id": "humian",
+      "name": "浮华引、红房子",
+      "note": "怪面的称呼之一。"
+    },
+    {
+      "id": "hunzhan",
+      "name": "混战",
+      "note": "多方混战。"
+    },
+    {
+      "id": "linzhongshaji",
+      "name": "林中杀机",
+      "note": "将死之时的反扑。"
+    },
+    {
+      "id": "longyuzhuo",
+      "name": "龙与浊",
+      "note": "与龙氏有关的器物。"
+    },
+    {
+      "id": "men",
+      "name": "门",
+      "note": "一字题。"
+    },
+    {
+      "id": "niliuershang",
+      "name": "逆流而上",
+      "note": "逆水行舟。"
+    },
+    {
+      "id": "poju",
+      "name": "破局",
+      "note": "棋局被打破。"
+    },
+    {
+      "id": "rongqi",
+      "name": "容器",
+      "note": "圣躯与容器。"
+    },
+    {
+      "id": "shenbujiandi",
+      "name": "深不见底",
+      "note": "深不见底。"
+    },
+    {
+      "id": "shixincun",
+      "name": "失心村",
+      "note": "陆家村的另一面。"
+    },
+    {
+      "id": "sizhen",
+      "name": "死镇",
+      "note": "庞镇。"
+    },
+    {
+      "id": "wan",
+      "name": "完",
+      "note": "一字收束。"
+    },
+    {
+      "id": "xumu",
+      "name": "序幕",
+      "note": "开场。"
+    },
+    {
+      "id": "yingxiongzuiren",
+      "name": "英雄？罪人？",
+      "note": "问句题字。"
+    }
+  ]
+}

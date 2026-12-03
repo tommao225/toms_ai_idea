@@ -1,0 +1,80 @@
+{
+  "id": "mojis-final-letter",
+  "title": "墨玑子绝笔",
+  "seal": "绝笔",
+  "category": "绝笔",
+  "hand": "墨玑子",
+  "handStatus": "documented",
+  "script": "行草",
+  "carrier": "纸",
+  "summary": "六页绝笔信与一张潦草地图，是全书法档案里情绪最重的一册。",
+  "featured": true,
+  "source": "https://www.phantombladezero.space/zh/books",
+  "sourceNote": "册名、页名、区域来自玩家攻略站；页内正文取自游戏内 DT_LocTable。",
+  "pageCount": 6,
+  "regions": [
+    "正道大营"
+  ],
+  "pages": [
+    {
+      "no": 1,
+      "title": "【墨玑子绝笔信】其一",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "今怪面之属，何其猖獗。我等麾下亦不乏弟子，或甘堕邪法，或受杀气所惑，改造己身，倒戈相向，实乃莫大之哀。再观正道联盟，援军迟迟未至、音讯杳然，此中缘由，我至今不得其解。\n\n所幸兄长结识了“组织”中人，使我等与之议定了联合对敌之策。据闻，此番偕行的三位俊杰，皆各怀绝技，身手不凡。能得此等豪杰鼎力襄助，无异雪中送炭。",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_001"
+    },
+    {
+      "no": 2,
+      "title": "【墨玑子绝笔信】其二",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "是兄长带回了弦者的消息。她竟与白赤练……同归于尽了。\n\n师姐亦匆促离开，未明去向，只交托左殇代她转达我等……此事突然，但师姐行事素有分寸，想来自有缘由……待此间事了，再向她问明便是……",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_002"
+    },
+    {
+      "no": 3,
+      "title": "【墨玑子绝笔信】其三",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "左殇虽言，那日行动后师姐神色如常，只道有事先行……但一连数日音信全无，追寻无果……\n\n师姐……到底遭遇了何事？",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_003"
+    },
+    {
+      "no": 4,
+      "title": "【墨玑子绝笔信】其四",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "师姐在时，我三人如鼎足而立，相互砥砺，今一足已缺，我与兄长间，便不免摇摇欲坠，渐生嫌隙……\n\n昨日，他会晤了一名唤作“公子”的神秘人物，二人往来诡秘，似有所谋。而今日，荒行子便密令亲信者，进行那所谓的“龙体改造”之术！\n\n什么此术可保神志清明，什么唯有此道，方可对抗怪面之祸……践行正道，岂可以恶制恶？若我辈亦行杀气改造之术，又与怪面何异！",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_004"
+    },
+    {
+      "no": 5,
+      "title": "【墨玑子绝笔信】其五",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "今我二人势同水火，再无转圜余地。兄长一向行事果决，加之进行了那“龙体改造”，是否已几欲将我除之后快？无论如何，我已有决一死战之心。只要能制止那“龙体改造”的推行，弥合今大营中的分裂之势。\n\n倘我不幸败于其手，他必定会动身前往北脉顶峰的圣母娘娘庙，会晤那位神秘的“公子”……若至斯境，万望后世有缘之人，详查其间隐曲，还武林清平安宁。\n\n昆仑  墨玑子",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_005"
+    },
+    {
+      "no": 6,
+      "title": "【墨玑子绝笔信】潦草标记的地图",
+      "region": "正道大营",
+      "regionGroup": "正道大营",
+      "hasLocationShot": false,
+      "body": "（一张以湖为中心的地图，笔墨简略而意韵传神。北边登顶山道的位置被打了一个红圈。）",
+      "bodySource": "DT_LocTable:ReadingDes_MJZ_Page_006"
+    }
+  ],
+  "gameDescription": "临行前夜，墨玑子将旧日笔录逐页整理，合撰成册。记述一年前与“组织”联手行动的来龙去脉，以及后来接踵而来的诸多变故。\n\n字里行间，他未曾着墨太多己见，所有是非功过，皆留待翻阅之人评说。",
+  "gameCode": "MoJiZi",
+  "coverImage": "game/books/covers/book-baopushouji.webp",
+  "coverKind": "book",
+  "coverLabel": "抱朴手记",
+  "gameTitle": "抱朴手记"
+}

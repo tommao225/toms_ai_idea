@@ -1,0 +1,25 @@
+{
+  "id": "example-place",
+  "name": "地域名",
+  "order": 99,
+  "summary": "一句话说明这处地域在题壁里的位置。",
+  "sourceNote": "位置从哪来、哪些条目有公开考据、哪些待补。",
+  "works": [
+    {
+      "id": "example-couplet",
+      "kind": "couplet",
+      "title": "某处对联",
+      "location": "地域·具体建筑或场景",
+      "carrier": "木",
+      "script": null,
+      "transcription": null,
+      "transcriptionStatus": "pending",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "located",
+      "note": "为什么收这一条，缺释文还是缺图，下一步补什么。",
+      "evidence": [],
+      "sources": []
+    }
+  ]
+}
