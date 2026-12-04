@@ -75,9 +75,9 @@
 
 .titles-logo img {
   display: block;
-  width: min(100%, 512px);
+  width: min(100%, 640px);
   height: auto;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+  mix-blend-mode: screen;
 }
 
 .titles-gallery {
@@ -86,8 +86,12 @@
 
 .calligraphy-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+}
+
+.calligraphy-card:last-child:nth-child(3n + 1) {
+  grid-column: 2;
 }
 
 .calligraphy-card {
@@ -267,5 +271,14 @@
     min-height: 220px;
   }
 }
+
+
+
+
+.calligraphy-card,
+.ending-card {
+  cursor: zoom-in;
+}
+
 
 

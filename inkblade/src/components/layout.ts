@@ -48,18 +48,8 @@ export function footer(): string {
   return `
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="seal" aria-hidden="true">影墨</span>
-          <p>一部关于书写的田野档案。收题字、书札与题壁，逐条注明出处与存疑。</p>
-        </div>
-        <div class="footer-links">
-          <a href="#/books">书札</a>
-          <a href="#/places">题壁</a>
-          <a href="#/hands">字迹</a>
-          <a href="#/about">考据与版权</a>
-        </div>
         <div class="footer-note">
-          <p>非官方粉丝项目，非商业用途。游戏素材版权归灵游坊所有，本站只使用低清局部，收到通知即下架。</p>
+          <p>非官方粉丝项目，非商业用途；详见<a class="text-link" href="#/about">考据与版权</a>。游戏素材版权归灵游坊所有，本站只使用低清局部，收到通知即下架。</p>
           <p>《影之刃零》Phantom Blade Zero © S-GAME. 本站与灵游坊无关联。</p>
         </div>
       </div>

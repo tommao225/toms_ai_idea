@@ -86,6 +86,13 @@ export function bookPage(id: string): PageResult {
           </nav>
         </article>
       </div>
+
+      <div class="image-viewer" id="image-viewer" hidden>
+        <div class="image-viewer-scrim" data-viewer-close></div>
+        <figure class="image-viewer-panel" role="dialog" aria-modal="true" aria-label="图片预览">
+          <img id="image-viewer-img" alt="" />
+        </figure>
+      </div>
     `,
     after: () => {
       const reader = document.querySelector<HTMLElement>('#reader');
@@ -96,9 +103,24 @@ export function bookPage(id: string): PageResult {
       const pageLabel = document.querySelector<HTMLElement>('#reader-page');
       const imageWrap = document.querySelector<HTMLElement>('#reader-image-wrap');
       const image = document.querySelector<HTMLImageElement>('#reader-image');
-      if (!reader || !title || !text || !region || !count || !pageLabel || !imageWrap || !image) {
+      const viewer = document.querySelector<HTMLElement>('#image-viewer');
+      const viewerImage = document.querySelector<HTMLImageElement>('#image-viewer-img');
+      if (!reader || !title || !text || !region || !count || !pageLabel || !imageWrap || !image || !viewer || !viewerImage) {
         return;
       }
+
+      const openViewer = (source: string, alt: string) => {
+        viewerImage.src = source;
+        viewerImage.alt = alt;
+        viewer.hidden = false;
+        document.body.classList.add('viewer-open');
+      };
+
+      const closeViewer = () => {
+        viewer.hidden = true;
+        viewerImage.removeAttribute('src');
+        document.body.classList.remove('viewer-open');
+      };
 
       let current = 0;
       let body = '';
@@ -136,6 +158,7 @@ export function bookPage(id: string): PageResult {
       const close = () => {
         reader.hidden = true;
         document.body.classList.remove('reader-open');
+        closeViewer();
       };
 
       document.querySelectorAll<HTMLButtonElement>('.page-row').forEach((button) => {
@@ -144,11 +167,30 @@ export function bookPage(id: string): PageResult {
       document.querySelectorAll<HTMLElement>('[data-close]').forEach((element) => {
         element.addEventListener('click', close);
       });
+      document.querySelectorAll<HTMLElement>('[data-viewer-close]').forEach((element) => {
+        element.addEventListener('click', closeViewer);
+      });
+      document.querySelectorAll<HTMLImageElement>('.book-hero-page, .page-thumb').forEach((thumb) => {
+        thumb.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const source = thumb.currentSrc || thumb.src;
+          if (source) openViewer(source, thumb.alt || '书页大图');
+        });
+      });
+      image.addEventListener('click', () => {
+        const source = image.currentSrc || image.src;
+        if (source) openViewer(source, image.alt || '书页大图');
+      });
       document.querySelector('#reader-prev')?.addEventListener('click', () => open(current - 1));
       document.querySelector('#reader-next')?.addEventListener('click', () => open(current + 1));
       document.addEventListener(
         'keydown',
         (event) => {
+          if (!viewer.hidden && event.key === 'Escape') {
+            closeViewer();
+            return;
+          }
           if (reader.hidden) return;
           if (event.key === 'Escape') close();
           if (event.key === 'ArrowLeft') open(current - 1);

@@ -23,7 +23,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "倩倩师妹：\n\n见信速离！墨大人必会安然归来，万望师妹多加珍重，切莫一时意气用事，以身犯险！一切保重！\n\n赵 魏 诸葛 联笔",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_004"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_004",
+      "image": "game/books/pages/墨玑子的弟子们/01-给倩倩的密信.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 2,
@@ -32,7 +34,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "恩师安启：\n\n前日见师父以茶枝演练，叶落三寸未沾青衫，令弟子醍醐灌顶，惊觉自己误以蛮力催劲，故难得要领。\n\n无奈今日又遇到一处疑难，恳请师父于闲暇之时，再为弟子点拨一二。\n\n弟子 严华 敬上",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_012"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_012",
+      "image": "game/books/pages/墨玑子的弟子们/02-武学答疑.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 3,
@@ -41,7 +45,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "恩师敬启：\n\n恩师近来可好？弟子犹记，恩师昔日曾慷慨许诺，约定若弟子得子，定来亲赐嘉名！\n\n今犬子满月之期将至，已备薄酒诗茶，只待恩师光临寒舍！\n\n弟子怀舟 携稚子敬邀",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_013"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_013",
+      "image": "game/books/pages/墨玑子的弟子们/03-满月请帖.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 4,
@@ -50,7 +56,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "墨大人敬启：\n\n承蒙墨大人赐阅诗集，弟子读至《南麓观云》一篇中“雪映松岚，剑挑松涛”一句，揣摩三日，终得“月照剑眉迎雪立，松鸣琴胆望云生”之句。今呈拙作《鹤鸣十三札》，恳请墨大人品鉴一二。\n\n邵寒潭 谨上",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_014"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_014",
+      "image": "game/books/pages/墨玑子的弟子们/04-诗歌切磋函.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 5,
@@ -59,7 +67,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "执剑之本意，乃止戈也。佩剑当如悬镜，习武须同临渊。武学之道，当先立心而后立技。\n\n骄傲自满，急躁冒进，为习武之大敌。修养心性，乃武艺精进之伊始，而后\n\n（此论仅书至此，并未作完。）",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_015"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_015",
+      "image": "game/books/pages/墨玑子的弟子们/05-未完成的论剑.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 6,
@@ -68,7 +78,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "玉音子大人在那场与“组织”的联合行动中失踪，荒行子和墨大人共同统率大营，可我发现，荒行子在暗中会晤一个被称为“公子”的人。\n\n他们交往密切，似已达成了什么协议，而墨大人坚决反对。\n\n我虽愚钝，不知那“公子”究竟是何方神圣，荒行子所图为何，但墨大人的忧虑与坚决，自是有目共睹。\n\n……本想探查荒行子与那“公子”的会晤，但他那亲信\n（纸上的字句骤然中断，只留下一片殷红的血渍。）",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_017"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_017",
+      "image": "game/books/pages/墨玑子的弟子们/06-爱管闲事弟子的遗书.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 7,
@@ -77,7 +89,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "孟兄：\n\n自墨大人骤然失踪，大营内上下震动，都道是荒行子暗下死手。\n\n无奈我等连日搜寻，遗骸证物一无所获。\n\n恳请孟兄即刻率众驰援，共商对策，彻查真相！\n\n赵笛",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_018"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_018",
+      "image": "game/books/pages/墨玑子的弟子们/07-赵笛的来信.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 8,
@@ -86,7 +100,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "荒行子，托名三杰之一，实为正道叛徒！\n\n借“龙体之术”，行杀气改造邪法，蛊惑同道，其心可诛！\n\n凡敢于反对者，其皆反诬为贼，赶尽杀绝，不择手段！更罔顾道义戕害同门师弟，吾等恩师墨玑子大人！此仇不共戴天！\n\n赵笛 诸葛锋 魏三船 泣血",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_020"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_020",
+      "image": "game/books/pages/墨玑子的弟子们/08-赵笛三人的抵抗檄文.webp",
+      "imageQuality": "hi"
     }
   ],
   "gameDescription": "他们中，有人感念救命之恩，结草衔环；有人蒙受教化，迷途知返；有人慕名求学，终得真传；也有人悟其大道，看淡执念。\n\n如今，或许力微，或许已晚，但他们仍愿报师恩，扶正道，倾尽此身。",

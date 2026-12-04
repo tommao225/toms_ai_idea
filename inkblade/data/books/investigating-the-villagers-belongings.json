@@ -37,7 +37,8 @@
       "hasLocationShot": true,
       "body": "立契人，卖方，吴光耀，系溪谷农户。怪面凶残，毁我家室，致我一门九口仅存三人，屋舍倾颓难以为继，田亩荒芜无力稼穑。故变卖祖遗良田一段……",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_016",
-      "image": "game/books/pages/村民遗物调查/02-废弃田契.webp"
+      "image": "game/books/pages/村民遗物调查/02-废弃田契.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 3,
@@ -58,7 +59,8 @@
       "hasLocationShot": true,
       "body": "诸溪谷父老乡亲：\n\n乡亲们勿要慌张，只管全力布设防护、轮值守夜。\n\n等到武林正道联盟的高手们抵达，定能斩除怪面，还咱们村庄安宁！\n\n里长 吴守业",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_011",
-      "image": "game/books/pages/村民遗物调查/04-山村布告.webp"
+      "image": "game/books/pages/村民遗物调查/04-山村布告.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 5,
@@ -68,7 +70,8 @@
       "hasLocationShot": true,
       "body": "急寻幼子，愿以粮米五石酬谢！\n\n吴小满，男，六岁，圆脸，四月廿五黄昏随乡迁往北部农户避难时走失。最爱笑，呼名即应。\n\n恳请知情者，速至北部农户找吴庆、阿兰夫妇。",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_013",
-      "image": "game/books/pages/村民遗物调查/05-寻子启事.webp"
+      "image": "game/books/pages/村民遗物调查/05-寻子启事.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 6,
@@ -78,7 +81,8 @@
       "hasLocationShot": true,
       "body": "伯父敬启：\n\n近日庞镇突发一种嗜睡怪病，家父家母似也受了影响，日渐精神不济，令人心忧。\n\n侄儿念及您在镇南的田庄清静，故斗胆修书，恳请暂借栖身，避此时疫。叨扰之处，侄儿先行谢罪。\n\n侄 明远 敬上",
       "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_007",
-      "image": "game/books/pages/村民遗物调查/06-与伯父的联络信.webp"
+      "image": "game/books/pages/村民遗物调查/06-与伯父的联络信.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 7,
@@ -88,7 +92,8 @@
       "hasLocationShot": true,
       "body": "林锋吾士：\n\n与许氏联姻，事关我范氏颜面与小女终身。\n\n现命你率精锐十人，暗中随行护卫。务必确保送嫁车队如期抵达。\n\n范氏家主  示",
       "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_010",
-      "image": "game/books/pages/村民遗物调查/07-保护小姐的嘱托.webp"
+      "image": "game/books/pages/村民遗物调查/07-保护小姐的嘱托.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 8,
@@ -98,7 +103,8 @@
       "hasLocationShot": true,
       "body": "告全村父老乡亲：\n\n凡惊扰井中邪祟者，不单祸及乡里，更背弃圣母神恩，罪大恶极！\n\n昨夜丑时，樵夫陆阿四违禁触井，今晨其意识已附于人偶中哀哭不止。望诸公引以为戒！",
       "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_001",
-      "image": "game/books/pages/村民遗物调查/08-水井封锁告示.webp"
+      "image": "game/books/pages/村民遗物调查/08-水井封锁告示.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 9,
@@ -107,7 +113,9 @@
       "regionGroup": "陆家村",
       "hasLocationShot": true,
       "body": "没人有心思赏月了，都在盼着失踪的人能回来。\n\n老久倒是回来了，可又好像不是他了，像没了魂，不理人。小桂今日也病了，突然就睡倒在田里头，怎么喊都不醒。\n\n井水，味儿好像真的变了……",
-      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_011"
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_011",
+      "image": "game/books/pages/村民遗物调查/09-【坚守村民的日志】中秋.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 10,
@@ -116,7 +124,9 @@
       "regionGroup": "陆家村",
       "hasLocationShot": true,
       "body": "那木头人又在敲门，一直用娘的声音问我：“孩儿，病好了没有。”我想出去打水，可一开门，它就会突然扑上来，像人偶，被线拽了过来。\n\n怕是真让老烟鬼说对了，那些木头疙瘩里，是人的魂儿……",
-      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_012"
+      "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_012",
+      "image": "game/books/pages/村民遗物调查/10-【坚守村民的日志】霜降.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 11,
@@ -126,7 +136,8 @@
       "hasLocationShot": true,
       "body": "逝者陆三进，村中长者，素有名望。\n\n停灵第三日夜，忽现一队木人孩童，前拥后簇，前来吊唁。焚香叩拜后飘然离去，似有形无实。唯落一纸名簿，为近年病重昏睡之孩童姓名。\n\n众人惊叹，此乃陆氏子孙感念先辈恩德，前来告别也。\n\n名簿所录：\n明轩之子 志远\n明德之女 慧心\n福生之子 念恩\n……",
       "bodySource": "DT_LocTable:ReadingDes_LJC_Letter_010",
-      "image": "game/books/pages/村民遗物调查/11-治丧簿.webp"
+      "image": "game/books/pages/村民遗物调查/11-治丧簿.webp",
+      "imageQuality": "hi"
     }
   ],
   "gameDescription": "散落在村野间的几页皱纸，记着他们咬牙熬过的日子，记着他们也曾在这世上，用力活过。",

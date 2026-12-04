@@ -7,7 +7,7 @@
 站点已经可以构建和浏览：
 
 - **22 册书札、218 页目录**，其中 **216 页**已从游戏内 `DT_LocTable` 取到正文。
-- **60 页**有游戏内书页贴图；22 册封面均用项目所有者标记过的书册图，按拼音命名为 `book-<pinyin>.webp`，映射见 [`data/cover-map.json`](data/cover-map.json)。
+- **78 页**有书页图，其中 **37 页**为高清；22 册封面均用项目所有者标记过的书册图，按拼音命名为 `book-<pinyin>.webp`，映射见 [`data/cover-map.json`](data/cover-map.json)。
 - 真实主标题书法、**19 帧**游戏内题字贴图、4 个结局题字已落到「题字」页。
 - 题壁已录 4 处地域、44 条记录：庞镇、陆家村、梅谷湖、悲泣溪谷；41 条有释文，3 条待拓。
 - 顶部导航 5 项：卷首、题字、书札、题壁、字迹；考据页保留在页脚，不占导航。
@@ -57,7 +57,7 @@ pnpm check    # TypeScript 检查
 - 正文取自游戏本地化表 `DT_LocTable`，键为 `Reading_*` / `ReadingDes_*`。
 - 书页图取自 `UI/UINew/Items/Reading_*_w`；书册图标取自 `UI/UINew/Items/T_Book_*`。
 - 主标题用 `UI/UINew/TestPlaceholder/T_Logo_V2_CN` 的 512 原生贴图，不做放大；19 帧题字用 1024px 源重建为 900px；22 册封面用 2048px 源重建为 900px。
-- 书页图只有 60 页有，其中「绝望血书」「借据」「玉儿的药方」3 页有 1024px 高清源；其余 57 页原包上限 256px，已统一放大锐化作过渡，但不算真高清。
+- 书页图 78 页：3 页来自游戏包 1024 源，34 页来自游戏内截图裁剪；其余有图页仍为 256px 过渡图。
 - 章节徽记取自 `UI/InGame/Literature/T_Chapter_*`。
 - 原始导出留在 `data/raw/`，不进版本库；`public/assets/game/` 只放低清 WebP 与 `credits.json`。
 - 重新处理贴图后，按顺序跑 `scripts/process-textures.py`、`scripts/organize-pages.py`、`scripts/import-marked-covers.py`、`scripts/rebuild-hi-res.py`，再跑 `node scripts/subset-font.mjs`；否则封面映射与 `credits.json` 会被覆盖。
@@ -82,7 +82,7 @@ AES key 与映射文件不写进仓库，按公开来源自取。
 
 - 书札尚有 2 页正文未匹配到键：`水行帮拾遗`第 2 页、`正道联盟拾遗`第 16 页。
 - 题壁 44 条中 41 条已有释文，但全部缺游戏内图像；3 条仍待拓。
-- 书札 218 页中 158 页没有页图，不是漏拷；这 158 页只能靠游戏内截图补。
+- 书札 218 页中 140 页没有页图，不是漏拷；补图继续靠游戏内截图。
 - 结局题字是低清贴图提亮后的版本，仍受原始 1400×1024 像素限制。
 - 主字体 `MaShanZheng` 已按站点用字做子集，首次加载约 1.5 MB；新增大量文案后重跑 `node scripts/subset-font.mjs`。
 

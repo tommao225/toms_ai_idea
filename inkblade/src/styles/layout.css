@@ -223,8 +223,8 @@ main {
 
 .footer-note {
   grid-column: 1 / -1;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  padding-top: 0;
+  border-top: 0;
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -234,7 +234,14 @@ main {
 }
 
 .footer-note p {
-  max-width: 560px;
+  max-width: 900px;
+}
+
+@media (max-width: 1100px) {
+  .footer-note {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 860px) {

@@ -1,4 +1,4 @@
-import { getPlace, kindLabels, statusLabels } from '../data';
+﻿import { getPlace, kindLabels } from '../data';
 import { asset, escapeHtml, seal } from '../lib/html';
 import type { PlaceWork } from '../types';
 import type { PageResult } from '../router';
@@ -73,6 +73,7 @@ export function placePage(id: string): PageResult {
           for (const card of list.querySelectorAll<HTMLElement>('.work-card')) {
             const matches = kind === '全部' || card.dataset.kind === kind;
             card.hidden = !matches;
+            card.classList.toggle('is-filtered', !matches);
             if (matches) visible += 1;
           }
           count.textContent = `${visible} 条`;
@@ -84,7 +85,6 @@ export function placePage(id: string): PageResult {
 }
 
 function workCard(work: PlaceWork): string {
-  const status = statusLabels[work.transcriptionStatus] ?? work.transcriptionStatus;
   const kind = kindLabels[work.kind] ?? work.kind;
   const lines = (work.transcription ?? '').split('\n').filter(Boolean);
   const longest = Math.max(0, ...lines.map((line) => [...line.trim()].length));
@@ -97,7 +97,7 @@ function workCard(work: PlaceWork): string {
           : ''
       }
       <div class="work-copy">
-        <p class="eyebrow">${escapeHtml(kind)} · ${escapeHtml(status)}</p>
+        <p class="eyebrow">${escapeHtml(kind)}</p>
         <h2>${escapeHtml(work.title)}</h2>
         <p class="work-location">${escapeHtml(work.location)} · ${escapeHtml(work.carrier)}${
           work.instances ? ` · 同文 ${work.instances} 处` : ''
@@ -109,8 +109,9 @@ function workCard(work: PlaceWork): string {
               ? '联文待录。'
               : '释文待补。'
         }</blockquote>
-        <p class="work-note">${escapeHtml(work.note)}</p>
       </div>
     </article>
   `;
 }
+
+

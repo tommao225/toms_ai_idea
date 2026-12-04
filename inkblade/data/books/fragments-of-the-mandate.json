@@ -30,7 +30,8 @@
       "hasLocationShot": true,
       "body": "蒙健\n左臂遭斧刃劈砍，骨裂严重，出血不止。\n\n聂常安\n神情呆滞，言语错乱，为惊吓过度所致。\n\n广巧心\n受斧面重击，立时昏厥，醒后头痛欲裂。\n……",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_012",
-      "image": "game/books/pages/正道联盟拾遗/01-正道弟子伤病录簿.webp"
+      "image": "game/books/pages/正道联盟拾遗/01-正道弟子伤病录簿.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 2,
@@ -40,7 +41,8 @@
       "hasLocationShot": true,
       "body": "干粮仅余三日之量，上月所申粮草至今未到。如今队中饥疲之声不绝于耳。\n\n查库房西墙有新凿痕迹，失灵芝十株、人参十五根。难知是匪贼所为，还是家贼难防……",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_031",
-      "image": "game/books/pages/正道联盟拾遗/02-物资清点记录.webp"
+      "image": "game/books/pages/正道联盟拾遗/02-物资清点记录.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 3,
@@ -50,7 +52,8 @@
       "hasLocationShot": true,
       "body": "南口传报：\n\n昆仑三杰连战连捷。今森林以北，怪面几近清剿殆尽，武林安宁，指日可待！",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_025",
-      "image": "game/books/pages/正道联盟拾遗/03-战报.webp"
+      "image": "game/books/pages/正道联盟拾遗/03-战报.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 4,
@@ -60,7 +63,8 @@
       "hasLocationShot": true,
       "body": "【第三百四十二日】\n大勇的右臂……保不住了。他跪下来苦求，要我等容他一试那杀气改造之术……弟兄们都不忍见他这般，全点了头……往后，纵是有罪，我们共担。",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_029",
-      "image": "game/books/pages/正道联盟拾遗/04-驻守簿录.webp"
+      "image": "game/books/pages/正道联盟拾遗/04-驻守簿录.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 5,
@@ -70,7 +74,8 @@
       "hasLocationShot": true,
       "body": "大哥：\n\n俺都听说了，昆仑那三位好汉，领你们把那些怪面揍得挺狠！\n\n这十年，俺刀也不是白练的！俺要投奔你那儿，跟你们一块儿干！\n\n虎子",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_026",
-      "image": "game/books/pages/正道联盟拾遗/05-江湖客的投奔书信.webp"
+      "image": "game/books/pages/正道联盟拾遗/05-江湖客的投奔书信.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 6,
@@ -80,7 +85,8 @@
       "hasLocationShot": true,
       "body": "白山派毕掌门台鉴：\n\n素闻白山派底蕴深厚、人才济济，哪知竟会遭此危难？顾某亦倍感忧心！\n\n然毕掌门既有此余裕修书求援，想来已另有妙计！不似敝处，连日深陷苦战，虽有心支援，只怕不足为计，反是再添麻烦……伏望贵派体恤！\n\n凌然 谨复",
       "bodySource": "DT_LocTable:ReadingDes_Xigu_Letter_032",
-      "image": "game/books/pages/正道联盟拾遗/06-求援回信.webp"
+      "image": "game/books/pages/正道联盟拾遗/06-求援回信.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 7,
@@ -90,7 +96,8 @@
       "hasLocationShot": true,
       "body": "诸位正道同仁：\n\n务必坚守正道，勠力同心，以雷霆之势，行替天行道之义举！\n\n所有怪面，格杀勿论，绝不姑息！\n\n正道联盟 （印）",
       "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_004",
-      "image": "game/books/pages/正道联盟拾遗/07-正道榜文.webp"
+      "image": "game/books/pages/正道联盟拾遗/07-正道榜文.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 8,
@@ -100,7 +107,8 @@
       "hasLocationShot": true,
       "body": "胡承泽：\n烨城义士。率众突围，力战而亡。\n\n柴大瑞：（名字被划去了，标注着：已成怪面。）\n\n叶……：（名字与功绩皆被划去，只能勉强认出姓氏。）",
       "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_005",
-      "image": "game/books/pages/正道联盟拾遗/08-阵亡名簿.webp"
+      "image": "game/books/pages/正道联盟拾遗/08-阵亡名簿.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 9,
@@ -110,7 +118,8 @@
       "hasLocationShot": true,
       "body": "吾等谨以正道之名立誓：严守西段官道，不教一人遇险。\n\n若有闪失，甘受门规严惩，死而无怨。天地共鉴！\n\n（大量画押的指印）",
       "bodySource": "DT_LocTable:ReadingDes_FJZL_Letter_009",
-      "image": "game/books/pages/正道联盟拾遗/09-正道联盟军令状.webp"
+      "image": "game/books/pages/正道联盟拾遗/09-正道联盟军令状.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 10,
@@ -119,7 +128,9 @@
       "regionGroup": "庞镇",
       "hasLocationShot": false,
       "body": "恩师谢回春，是谢家武学传人，但于他而言，救死扶伤，远比以武艺和力量叱咤武林更有意义。\n\n他提炼家传武学中的运气之法，自成一套医术法门，多年间救人无数。更在“怪面之乱”中散尽家财，聚各方能人，共同破解“杀气改造”之法，也助误入歧途的怪面压制杀戮欲望，找回尊严与本心。\n\n可他没能救下的那个人……他的家人，那些村民们冲进来，叫喊着“庸医”，绑住师父，砍断了……师父的手……那是双救了无数人的手啊……",
-      "bodySource": "DT_LocTable:ReadingDes_XieYuan_Page_001"
+      "bodySource": "DT_LocTable:ReadingDes_XieYuan_Page_001",
+      "image": "game/books/pages/正道联盟拾遗/10-【谢园往事】其一.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 11,
@@ -128,7 +139,9 @@
       "regionGroup": "庞镇",
       "hasLocationShot": false,
       "body": "诛邪真人真的救了师父吗……师父再也不同了……那些村民，师父没杀他们，而是将他们做成……\n\n他们的悔恨、愤怒、哀求，全成了师父的力量和补给。师父还说：“原来，这种感觉那么好啊。”\n\n是……我们这双手……本该救人……为何救不了这个溃烂的武林……也拦不下几个村民……留着何用？",
-      "bodySource": "DT_LocTable:ReadingDes_XieYuan_Page_002"
+      "bodySource": "DT_LocTable:ReadingDes_XieYuan_Page_002",
+      "image": "game/books/pages/正道联盟拾遗/11-【谢园往事】其二.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 12,
@@ -137,7 +150,9 @@
       "regionGroup": "庞镇",
       "hasLocationShot": false,
       "body": "昔日引狼入室，致苍生涂炭，此乃吾之罪也。\n\n今身中“龙体之术”，苦压胸中嗜血杀意。然残烛风中，鼓声将绝。\n\n闻阁下入局以来，搅动乾坤，如醒狮破雾，步步惊雷。老朽于黑暗中苦撑至今，所候者，或许正是阁下这位真正的“采青人”。\n\n要事相托，持此钥，启吾舞狮馆之门。",
-      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_031"
+      "bodySource": "DT_LocTable:ReadingDes_Pangzhen_Letter_031",
+      "image": "game/books/pages/正道联盟拾遗/12-字迹潦草的信件.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 13,
@@ -146,7 +161,9 @@
       "regionGroup": "正道大营",
       "hasLocationShot": false,
       "body": "吾儿：\n\n你这逆子，久不来信！\n\n近来昆仑三杰之侠名传遍乡里，赞誉不绝。为父这才明了，原来你追随三杰，是为行此铲除怪面、为民除害之义举！为父心中甚慰。\n\n望你切莫恃功自满。荒行子大侠乃当世宗师，你既有幸得其亲传，更当潜心向学，不负众望，匡扶正义！\n\n父字",
-      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_003"
+      "bodySource": "DT_LocTable:ReadingDes_ZDDY_Letter_003",
+      "image": "game/books/pages/正道联盟拾遗/13-弟子家书.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 14,
@@ -155,7 +172,9 @@
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "阿囡：\n\n此去死局，阿爹无悔，唯憾不能见你及笄。\n\n今世道险恶，邪祟多作慈悲相。若有温言许你捷径，诱你与我重逢，万不可信，万不可近！\n\n所谓正道，唯此而已，切记切记。\n\n父 绝笔",
-      "bodySource": "DT_LocTable:ReadingDes_MGC_Letter_002"
+      "bodySource": "DT_LocTable:ReadingDes_MGC_Letter_002",
+      "image": "game/books/pages/正道联盟拾遗/14-独眼弓客的留书.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 15,
@@ -164,23 +183,29 @@
       "regionGroup": "狱山",
       "hasLocationShot": false,
       "body": "那洞窟防守严密，若无增援，只怕难以解救被俘同道……\n\n虽偶得敌人书信，岂料并非机要，而是杀人赎罪之语，字字荒谬可笑……\n\n（书信遍布血迹，后面文字模糊难辨。）",
-      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_003"
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_003",
+      "image": "game/books/pages/正道联盟拾遗/15-沾血的日记.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 16,
-      "title": "夹着鸟羽的急信",
+      "title": "鸡毛文书",
       "region": "狱山",
       "regionGroup": "狱山",
-      "hasLocationShot": false
+      "hasLocationShot": false,
+      "image": "game/books/pages/正道联盟拾遗/16-鸡毛文书.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 17,
-      "title": "升降梯开关遭劫",
+      "title": "升降机开关遭劫",
       "region": "狱山",
       "regionGroup": "狱山",
       "hasLocationShot": false,
       "body": "荒行子亲卫来夺升降机开关，忽又杀出一疯妇奎艳艳。此怪面惯在山道架锅煮人，凶癫至极。\n\n混乱中，开关已流落那疯妇手中。望众弟兄暂候，待我等引荒行子亲卫与之相杀，坐收渔利！",
-      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_019"
+      "bodySource": "DT_LocTable:ReadingDes_01-DDSD_Letter_019",
+      "image": "game/books/pages/正道联盟拾遗/17-升降机开关遭劫.webp",
+      "imageQuality": "hi"
     },
     {
       "no": 18,
