@@ -8,14 +8,13 @@
 game/
 ├─ README.md
 ├─ credits.json              # 素材出处与权利说明
-├─ ui/                       # 读物界面底图、纸张、翻页控件
+├─ ui/                       # 读物界面底图与纸张
 ├─ books/
 │  ├─ covers/                # 22 册封面 + 四凶斧卷轴
-│  ├─ icons/                 # 早期书册图标，封面改用 covers/ 后留档
 │  └─ pages/                 # 书页图，按书札名分目录：<册名>/<NN-页名>.webp
 ├─ titles/
 │  ├─ logo/                  # 主标题「影之刃零」
-│  ├─ calligraphy/           # 19 帧游戏内题字
+│  ├─ calligraphy/           # 18 帧游戏内题字
 │  ├─ chapters/              # 10 个章节徽记
 │  └─ endings/               # 4 个结局题字
 └─ inscriptions/
@@ -30,7 +29,7 @@ game/
 |---|---|---|
 | `books/covers/` | `book-<pinyin>.webp` | 册名拼音，需与 `data/cover-map.json` 一致 |
 | `books/pages/<册名>/` | `<NN-页名>.webp` | 00 起的册内页码，册名见 `data/books/*.json` |
-| `titles/logo/` | `logo-yingzhirenling.webp` | 主标题 |
+| `titles/logo/` | `logo-yingzhirenling-hi.webp` | 主标题（2048 源图） |
 | `titles/calligraphy/` | `chaptername-<slug>.webp` | 游戏内题字 |
 | `titles/chapters/` | `chapter-<region>.webp` | 章节徽记 |
 | `titles/endings/` | `ending-<id>.webp` | 结局题字 |
@@ -44,7 +43,7 @@ game/
 |---|---:|---|
 | 书札封面 | 23 | 齐；22 册 + 卷轴 |
 | 书页图 | 78 | 78 页有图，其中 37 页为高清 |
-| 题字 | 19 | 齐 |
+| 题字 | 18 | 齐 |
 | 章节徽记 | 10 | 齐 |
 | 结局题字 | 4 | 齐 |
 | 主标题 | 1 | 齐 |
@@ -59,3 +58,4 @@ game/
 3. 处理成低清 WebP 后放到本目录对应分类，再改 `data/books/*.json` 的 `image` 或 `data/places/*.json` 的 `image`。
 
 收到权利人通知时，删除对应文件与 `credits.json` 条目，重新构建即可。
+

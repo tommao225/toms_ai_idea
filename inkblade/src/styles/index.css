@@ -1,9 +1,10 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
-@import "./home.css";
-@import "./catalog.css";
-@import "./titles.css";
+@import "./components/image-viewer.css";
+@import "./pages/home.css";
+@import "./pages/catalog.css";
+@import "./pages/titles.css";
 
 @media (prefers-reduced-motion: reduce) {
   *,

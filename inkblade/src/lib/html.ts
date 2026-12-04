@@ -40,11 +40,3 @@ export function verticalChars(text: string): string {
 export function stat(value: number | string, label: string): string {
   return `<span class="stat"><strong>${escapeHtml(String(value))}</strong><span>${escapeHtml(label)}</span></span>`;
 }
-
-export function kindClass(kind: string): string {
-  return `kind-${kind}`;
-}
-
-export function roman(index: number): string {
-  return ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][index - 1] ?? String(index);
-}

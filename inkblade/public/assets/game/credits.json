@@ -51,22 +51,6 @@
       "note": "章节徽记，裁切并降采样"
     },
     {
-      "output": "ui/bookpage-active.webp",
-      "note": "读物界面控件"
-    },
-    {
-      "output": "ui/bookpage-inactive.webp",
-      "note": "读物界面控件"
-    },
-    {
-      "output": "ui/arrow-left.webp",
-      "note": "读物界面控件"
-    },
-    {
-      "output": "ui/arrow-right.webp",
-      "note": "读物界面控件"
-    },
-    {
       "output": "titles/calligraphy/chaptername-baihecunhongfangzi.webp",
       "note": "游戏内题字贴图，裁切并降采样"
     },
@@ -131,104 +115,12 @@
       "note": "游戏内题字贴图，裁切并降采样"
     },
     {
-      "output": "titles/calligraphy/chaptername-wan.webp",
-      "note": "游戏内题字贴图，裁切并降采样"
-    },
-    {
       "output": "titles/calligraphy/chaptername-xumu.webp",
       "note": "游戏内题字贴图，裁切并降采样"
     },
     {
       "output": "titles/calligraphy/chaptername-yingxiongzuiren.webp",
       "note": "游戏内题字贴图，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-03.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-04.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-05.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-06.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-08.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-09.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-10.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-11.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-12.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-14.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-15.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-16.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-17.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-19.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-20.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-21.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-22.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-cs_01.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-mengchai.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-mojizi.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-xc_01.webp",
-      "note": "书册图标，裁切并降采样"
-    },
-    {
-      "output": "books/icons/bookicon-xiongfu.webp",
-      "note": "书册图标，裁切并降采样"
     },
     {
       "output": "titles/endings/ending-juezhan.webp",

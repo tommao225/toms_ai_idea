@@ -5,9 +5,10 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "tsc --noEmit && vite build",
+        "build": "tsc --noEmit && node scripts/qa/complexity.mjs && vite build",
         "preview": "vite preview",
-        "check": "tsc --noEmit"
+        "check": "tsc --noEmit && node scripts/qa/complexity.mjs",
+        "check:complexity": "node scripts/qa/complexity.mjs"
     },
     "devDependencies": {
         "puppeteer-core": "^26.0.0",

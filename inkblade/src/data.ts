@@ -62,30 +62,6 @@ export const stats = {
   ),
 };
 
-export const regionOrder = [
-  '序章',
-  '悲泣溪谷',
-  '血色森林',
-  '陆家村',
-  '庞镇',
-  '正道大营',
-  '断魂山',
-  '狱山',
-  '梅谷湖',
-  '戏梦山庄',
-  '跨区域',
-];
-
-export const categories = [...new Set(books.map((book) => book.category))].sort((a, b) =>
-  a.localeCompare(b, 'zh-Hans'),
-);
-
-export const handLabels: Record<string, string> = {
-  documented: '有据',
-  inferred: '待考',
-  unknown: '阙疑',
-};
-
 export const kindLabels: Record<string, string> = {
   couplet: '对联',
   plaque: '匾额',
@@ -94,8 +70,3 @@ export const kindLabels: Record<string, string> = {
   sign: '招牌',
 };
 
-export const statusLabels: Record<string, string> = {
-  verified: '已释读',
-  reported: '仅存目',
-  pending: '待拓',
-};

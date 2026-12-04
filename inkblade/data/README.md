@@ -54,7 +54,7 @@
 新增一处地域时，复制 [`place-template.json`](place-template.json) 为 `places/<id>.json`，填完再跑：
 
 ```bash
-python scripts/build-places-index.py
+python scripts/data/build-places-index.py
 ```
 
 模板里所有字段都是必填项；没有的内容用 `null`，不要删字段。`image` 只写处理后的低清图相对路径（如 `game/books/pages/沉思杂记/01-影境武林.webp`），原图留在 `data/raw/`。缺图就写 `null`，页面会显示“待拓”。

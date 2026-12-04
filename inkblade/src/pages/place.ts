@@ -1,5 +1,7 @@
-﻿import { getPlace, kindLabels } from '../data';
-import { asset, escapeHtml, seal } from '../lib/html';
+import { getPlace, kindLabels } from '../data';
+import { setupChipFilter } from '../components/chip-filter';
+import { asset, escapeHtml } from '../lib/html';
+import { fitTextSize } from '../lib/text';
 import type { PlaceWork } from '../types';
 import type { PageResult } from '../router';
 
@@ -13,6 +15,7 @@ export function placePage(id: string): PageResult {
     };
   }
 
+  const controller = new AbortController();
   const kinds = [...new Set(place.works.map((work) => work.kind))];
 
   return {
@@ -60,35 +63,24 @@ export function placePage(id: string): PageResult {
       </section>
     `,
     after: () => {
-      const list = document.querySelector<HTMLElement>('#work-list');
-      const count = document.querySelector<HTMLElement>('#work-count');
-      const empty = document.querySelector<HTMLElement>('#work-empty');
-      const chips = [...document.querySelectorAll<HTMLButtonElement>('#work-filter .chip')];
-      if (!list || !count || !empty) return;
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const kind = chip.dataset.kind ?? '全部';
-          chips.forEach((item) => item.classList.toggle('is-active', item === chip));
-          let visible = 0;
-          for (const card of list.querySelectorAll<HTMLElement>('.work-card')) {
-            const matches = kind === '全部' || card.dataset.kind === kind;
-            card.hidden = !matches;
-            card.classList.toggle('is-filtered', !matches);
-            if (matches) visible += 1;
-          }
-          count.textContent = `${visible} 条`;
-          empty.hidden = visible !== 0;
-        });
-      });
+      setupChipFilter(
+        {
+          chipsSelector: '#work-filter .chip',
+          itemsSelector: '.work-card',
+          countSelector: '#work-count',
+          emptySelector: '#work-empty',
+          itemNoun: '条',
+        },
+        controller.signal,
+      );
     },
+    cleanup: () => controller.abort(),
   };
 }
 
 function workCard(work: PlaceWork): string {
   const kind = kindLabels[work.kind] ?? work.kind;
-  const lines = (work.transcription ?? '').split('\n').filter(Boolean);
-  const longest = Math.max(0, ...lines.map((line) => [...line.trim()].length));
-  const textSize = longest ? Math.max(13, Math.min(19, Math.floor(500 / longest))) : 19;
+  const textSize = fitTextSize(work.transcription);
   return `
     <article class="work-card ${work.image ? 'has-image' : 'is-text-only'}" data-kind="${escapeHtml(work.kind)}">
       ${
