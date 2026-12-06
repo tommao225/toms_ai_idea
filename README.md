@@ -33,7 +33,21 @@ mkdir -p ~/VSCodeProjects/新项目
 | `crucible/` | 2D 侧视剖面物质沙盘游戏（规划中，先做 itch 网页 demo） | `crucible/README.md` |
 | `inkblade/` | 书法档案站（站点 MVP 已跑通） | `inkblade/README.md` |
 
-专题目录里的代码与数据只在各自目录内增长；根目录只放通用工具（`scripts/`、`templates/`）与规则（`AGENTS.md`、`.dsh/`）。
+专题目录里的代码与数据只在各自目录内增长；根目录只放通用工具（`scripts/`、`templates/`、`serve.cmd`）与规则（`AGENTS.md`、`.dsh/`）。
+
+## 本地起站
+
+专题项目是 Node + vite 站点时，用根下的 `serve.cmd` 在后台起站，不必进项目目录，也不用常驻终端：
+
+```powershell
+serve.cmd                       # 列出可启动的项目与运行状态
+serve.cmd <项目>                # 后台启动，默认 preview
+serve.cmd <项目> -Mode dev      # 开发服务器；端口冲突时自动往后找
+serve.cmd <项目> -Port 5180 -Open
+serve.cmd <项目> stop           # 也可以 status / logs / restart
+```
+
+`serve.cmd` 只负责拉起和健康检查，几秒内退出；站点进程隐藏运行，日志在 `<项目>/.run/logs/`，状态在 `<项目>/.run/serve.json`，都不进版本库。
 
 ## 公共文档
 
@@ -95,6 +109,8 @@ templates/                新项目入口骨架，含占位符
 scripts/install.sh        铺库到目标项目
 scripts/check.sh          禁用词、交叉引用、行数预算（含 docs）
 docs/                     公共变更文档：仓库级 + 各项目子目录
+serve.cmd                 后台启动某个专题项目的本地服务，几秒后自身退出
+serve.ps1                 上面那个 cmd 的实现：start / stop / status / logs / restart
 ```
 
 ## 来源

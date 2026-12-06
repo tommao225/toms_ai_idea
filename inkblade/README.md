@@ -1,4 +1,4 @@
-﻿# 影墨（inkblade）
+# 影墨（inkblade）
 
 《影之刃零》书法档案站。把游戏里的题字、书札、题壁收成一部可以翻阅的“墨迹志”，而不是做素材下载站。
 
@@ -23,6 +23,8 @@ pnpm check    # TypeScript 检查 + 圈复杂度机检
 ```
 
 需要 Node 20+；本项目用 Node 24 验证。`pnpm-workspace.yaml` 里放行了 `esbuild` 的安装脚本。
+
+想让它后台跑、不占终端：在仓库根执行 `serve.cmd inkblade`（默认 preview，端口 4173），关站 `serve.cmd inkblade stop`；启动器自身几秒就退出，日志在 `.run/logs/`。
 
 ## 页面
 
