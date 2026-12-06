@@ -149,10 +149,10 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 54px;
   padding: 0 26px;
   border: 1px solid var(--line-strong);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.12em;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
@@ -170,16 +170,6 @@ code {
 .button-primary:hover {
   background: var(--cinnabar-2);
   border-color: var(--cinnabar-2);
-}
-
-.button-ghost {
-  color: var(--paper);
-  background: rgba(8, 9, 10, 0.25);
-}
-
-.button-ghost:hover {
-  border-color: var(--paper);
-  background: rgba(233, 223, 200, 0.06);
 }
 
 .seal {

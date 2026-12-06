@@ -1,4 +1,4 @@
-﻿.page-head {
+.page-head {
   max-width: var(--max);
   margin: 0 auto;
   padding: 150px var(--gutter) 56px;
@@ -701,7 +701,7 @@
 .work-copy h2 {
   margin: 8px 0 6px;
   font-family: var(--brush);
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 400;
 }
 
@@ -767,7 +767,7 @@
 
 .hand-card {
   position: relative;
-  padding: clamp(24px, 3vw, 38px);
+  padding: clamp(14px, 1.6vw, 20px);
   border: 1px solid var(--line);
   background: linear-gradient(150deg, rgba(233, 223, 200, 0.05), rgba(233, 223, 200, 0.01));
 }
@@ -782,11 +782,11 @@
 
 .hand-index {
   position: absolute;
-  top: 20px;
-  right: 22px;
+  top: 10px;
+  right: 14px;
   color: var(--ash);
   font-family: var(--latin);
-  font-size: 14px;
+  font-size: 11px;
 }
 
 .hand-card:nth-child(4n + 2) .hand-index,
@@ -804,9 +804,9 @@
 }
 
 .hand-card blockquote {
-  margin: 26px 0 28px;
-  font-size: clamp(22px, 2.6vw, 32px);
-  line-height: 1.8;
+  margin: 12px 0 14px;
+  font-size: clamp(16px, 1.6vw, 21px);
+  line-height: 1.65;
 }
 
 .hand-brush {
@@ -815,7 +815,7 @@
 
 .hand-cursive {
   font-family: var(--cursive);
-  font-size: clamp(28px, 3.2vw, 40px) !important;
+  font-size: clamp(18px, 1.9vw, 24px) !important;
 }
 
 .hand-serif {
@@ -828,7 +828,7 @@
 
 .hand-card h2 {
   font-family: var(--brush);
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 400;
 }
 
@@ -845,10 +845,10 @@
 }
 
 .hand-note {
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--ash-2);
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 11px;
+  line-height: 1.7;
 }
 
 .hand-card:nth-child(4n + 2) .hand-note,
@@ -857,8 +857,8 @@
 }
 
 .hand-card .text-link {
-  margin-top: 18px;
-  font-size: 11px;
+  margin-top: 10px;
+  font-size: 10px;
 }
 
 .hand-card:nth-child(4n + 2) .text-link,
@@ -877,7 +877,7 @@
 }
 
 .about-block {
-  padding: clamp(24px, 3vw, 38px);
+  padding: clamp(14px, 1.6vw, 20px);
   border: 1px solid var(--line);
   background: linear-gradient(150deg, rgba(233, 223, 200, 0.04), transparent);
 }

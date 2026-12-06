@@ -24,10 +24,10 @@ export function homePage(): PageResult {
               ${stat(stats.works, '条拓片')}
             </div>
             <div class="hero-actions">
-              <a class="button button-primary" href="#/titles">看题字</a>
-              <a class="button button-primary" href="#/books">展卷 · 书札</a>
-              <a class="button button-ghost" href="#/places">访碑 · 题壁</a>
-              <a class="button button-ghost" href="#/hands">辨字迹</a>
+              <a class="button button-primary" href="#/titles">题字</a>
+              <a class="button button-primary" href="#/books">书札</a>
+              <a class="button button-primary" href="#/places">题壁</a>
+              <a class="button button-primary" href="#/hands">字迹</a>
             </div>
           </div>
         </div>

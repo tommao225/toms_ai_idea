@@ -1,4 +1,4 @@
-﻿.title-main {
+.title-main {
   position: relative;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -71,6 +71,7 @@
   display: flex;
   justify-content: center;
   padding: clamp(112px, 13vw, 150px) var(--gutter) clamp(24px, 4vw, 44px);
+  background: radial-gradient(ellipse 58% 52% at 50% 56%, rgba(233, 223, 200, 0.13), transparent 72%);
 }
 
 .titles-logo img {
