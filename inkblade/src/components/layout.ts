@@ -26,10 +26,10 @@ export function header(active: string): string {
 
   return `
     <header class="site-header">
-      <a class="brand" href="#/" aria-label="影墨，回到卷首">
-        <span class="seal brand-seal" aria-hidden="true">影墨</span>
+      <a class="brand" href="#/" aria-label="影之墨，回到卷首">
+        <span class="seal brand-seal" aria-hidden="true">影</span>
         <span class="brand-text">
-          <strong>影墨</strong>
+          <strong>影之墨</strong>
           <small>影之刃零 · 书法档案</small>
         </span>
       </a>

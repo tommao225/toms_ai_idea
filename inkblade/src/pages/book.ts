@@ -8,7 +8,7 @@ export function bookPage(id: string): PageResult {
   const book = getBook(id);
   if (!book) {
     return {
-      title: '找不到这册 · 影墨',
+      title: '找不到这册 · 影之墨',
       active: 'books',
       html: `<section class="page-head"><p class="eyebrow">阙</p><h1>找不到这册</h1><p class="page-lede">可能链接有误。回到 <a class="text-link" href="#/books">书札总览</a>。</p></section>`,
     };
@@ -18,7 +18,7 @@ export function bookPage(id: string): PageResult {
   const controller = new AbortController();
 
   return {
-    title: `${book.title} · 影墨`,
+    title: `${book.title} · 影之墨`,
     active: 'books',
     html: `
       <section class="book-hero">

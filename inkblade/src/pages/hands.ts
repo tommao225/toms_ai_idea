@@ -11,7 +11,7 @@ const FONT_CLASS: Record<string, string> = {
 
 export function handsPage(): PageResult {
   return {
-    title: '字迹谱 · 影墨',
+    title: '字迹谱 · 影之墨',
     active: 'hands',
     html: `
       <section class="page-head page-head-hands">

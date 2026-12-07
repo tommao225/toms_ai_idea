@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --ink: #08090a;
   --ink-2: #0f1112;
@@ -15,7 +15,8 @@
   --line: rgba(233, 223, 200, 0.14);
   --line-strong: rgba(233, 223, 200, 0.32);
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", serif;
-  --brush: "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", cursive;
+  --brush: "DuiJiuDangGeXingShu", "STKaiti", "KaiTi", "楷体", cursive;
+  --text: "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", serif;
   --cursive: "STKaiti", "KaiTi", "楷体", var(--brush);
   --latin: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --max: 1240px;

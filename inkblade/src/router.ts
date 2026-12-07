@@ -69,7 +69,7 @@ function route(path: string, query: URLSearchParams): PageResult {
 
 function notFound(): PageResult {
   return {
-    title: '迷路 · 影墨',
+    title: '迷路 · 影之墨',
     active: '',
     html: `
       <section class="page-head not-found">

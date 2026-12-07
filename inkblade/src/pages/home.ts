@@ -4,7 +4,7 @@ import type { PageResult } from '../router';
 
 export function homePage(): PageResult {
   return {
-    title: '影墨 · 影之刃零书法档案',
+    title: '影之墨 · 影之刃零书法档案',
     active: 'home',
     html: `
       <section class="hero">
@@ -12,7 +12,7 @@ export function homePage(): PageResult {
         <div class="hero-grain" aria-hidden="true"></div>
         <div class="hero-inner">
           <div class="hero-copy">
-            <h1 class="hero-title"><span>影</span><span>墨</span></h1>
+            <h1 class="hero-title"><span>影</span><span>之</span><span>墨</span></h1>
             <p class="hero-lede">
               从主标题的刀锋，到村中信札的墨痕；从匾额上的颜体，到石壁间的凿刻。<br />
               这里把散落在游戏里的书写收成一部可翻阅的档案。

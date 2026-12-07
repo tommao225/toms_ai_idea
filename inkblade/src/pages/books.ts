@@ -6,7 +6,7 @@ export function booksPage(query: URLSearchParams): PageResult {
   const initialQuery = query.get('q') ?? '';
 
   return {
-    title: '书札 · 影墨',
+    title: '书札 · 影之墨',
     active: 'books',
     html: `
       <section class="page-head page-head-books">

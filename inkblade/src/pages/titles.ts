@@ -6,7 +6,7 @@ import type { PageResult } from '../router';
 export function titlesPage(): PageResult {
   const controller = new AbortController();
   return {
-    title: '题字 · 影墨',
+    title: '题字 · 影之墨',
     active: 'titles',
     html: `
       <section class="titles-logo">

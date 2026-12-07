@@ -24,7 +24,7 @@
 .brand-seal {
   width: 42px;
   height: 42px;
-  font-size: 15px;
+  font-size: 19px;
 }
 
 .brand-text {
@@ -245,6 +245,20 @@ main {
 }
 
 @media (max-width: 860px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .brand-text strong {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
   .site-nav {
     position: fixed;
     inset: 76px 0 auto;

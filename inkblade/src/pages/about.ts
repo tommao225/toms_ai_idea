@@ -26,7 +26,7 @@ const SOURCES = [
 
 export function aboutPage(): PageResult {
   return {
-    title: '版权与参考 · 影墨',
+    title: '版权与参考 · 影之墨',
     active: 'about',
     html: `
       <section class="page-head page-head-about">

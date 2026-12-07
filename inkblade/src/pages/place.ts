@@ -9,7 +9,7 @@ export function placePage(id: string): PageResult {
   const place = getPlace(id);
   if (!place) {
     return {
-      title: '找不到这处 · 影墨',
+      title: '找不到这处 · 影之墨',
       active: 'places',
       html: `<section class="page-head"><p class="eyebrow">阙</p><h1>找不到这处</h1><p class="page-lede">回到 <a class="text-link" href="#/places">题壁总览</a>。</p></section>`,
     };
@@ -19,7 +19,7 @@ export function placePage(id: string): PageResult {
   const kinds = [...new Set(place.works.map((work) => work.kind))];
 
   return {
-    title: `${place.name} · 题壁 · 影墨`,
+    title: `${place.name} · 题壁 · 影之墨`,
     active: 'places',
     html: `
       <section class="place-hero">

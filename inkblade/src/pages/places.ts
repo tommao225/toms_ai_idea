@@ -4,7 +4,7 @@ import type { PageResult } from '../router';
 
 export function placesPage(): PageResult {
   return {
-    title: '题壁 · 影墨',
+    title: '题壁 · 影之墨',
     active: 'places',
     html: `
       <section class="page-head page-head-places">
