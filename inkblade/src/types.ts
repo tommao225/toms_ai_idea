@@ -86,14 +86,27 @@ export interface PlaceSummary {
   kinds: Record<string, number>;
 }
 
+export type HandFont =
+  | 'songfu'
+  | 'ahui'
+  | 'matchmaker'
+  | 'pengmeng'
+  | 'mojizi'
+  | 'qixiao'
+  | 'chenhutou'
+  | 'pangzhen-a'
+  | 'pangzhen-b';
+
 export interface Hand {
   id: string;
   name: string;
   role: string;
   script: string;
-  font: 'brush' | 'cursive' | 'serif' | 'kai';
+  font: HandFont | HandFont[];
   sample: string;
   note: string;
   bookId: string;
+  /** 样例出自这册的第几页，进书册后定位并闪烁提示。 */
+  page: number;
   confidence: 'documented' | 'inferred';
 }

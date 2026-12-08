@@ -350,6 +350,23 @@
   background: rgba(233, 223, 200, 0.04);
 }
 
+/* 从字迹页带着页码跳进来时，闪两下提示停在这一行。 */
+@keyframes page-flash {
+  0%,
+  100% {
+    background: transparent;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+  40% {
+    background: rgba(233, 223, 200, 0.22);
+    box-shadow: inset 3px 0 0 var(--cinnabar);
+  }
+}
+
+.page-row.is-flash {
+  animation: page-flash 0.9s ease-in-out 2;
+}
+
 .page-no {
   color: var(--gold);
   font-family: var(--latin);
@@ -700,7 +717,7 @@
 
 .work-copy h2 {
   margin: 8px 0 6px;
-  font-family: var(--brush);
+  font-family: var(--stele);
   font-size: 20px;
   font-weight: 400;
 }
@@ -716,7 +733,7 @@
   padding-left: 14px;
   border-left: 2px solid var(--cinnabar);
   color: var(--paper);
-  font-family: var(--brush);
+  font-family: var(--stele);
   font-size: 19px;
   line-height: 1.8;
   white-space: pre-line;
@@ -805,25 +822,19 @@
 
 .hand-card blockquote {
   margin: 12px 0 14px;
-  font-size: clamp(16px, 1.6vw, 21px);
-  line-height: 1.65;
+  font-family: var(--hand, var(--text));
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.7;
 }
 
-.hand-brush {
-  font-family: var(--brush);
+.hand-card blockquote span {
+  font-family: var(--hand);
 }
 
-.hand-cursive {
-  font-family: var(--cursive);
-  font-size: clamp(18px, 1.9vw, 24px) !important;
-}
-
-.hand-serif {
-  font-family: var(--serif);
-}
-
-.hand-kai {
-  font-family: "KaiTi", "STKaiti", var(--serif);
+.hand-card blockquote[data-hand="pengmeng"],
+.hand-card blockquote[data-hand="mojizi"] {
+  font-size: clamp(17px, 1.7vw, 22px);
+  line-height: 1.45;
 }
 
 .hand-card h2 {

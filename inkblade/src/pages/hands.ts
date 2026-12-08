@@ -1,13 +1,22 @@
 import { hands } from '../data';
 import { escapeHtml } from '../lib/html';
+import type { Hand } from '../types';
 import type { PageResult } from '../router';
 
-const FONT_CLASS: Record<string, string> = {
-  brush: 'hand-brush',
-  cursive: 'hand-cursive',
-  serif: 'hand-serif',
-  kai: 'hand-kai',
-};
+// 一张卡一套字体；庞镇那张给了两套，按句交替，用来表现「同一册里几个人各写各的」。
+function sampleHtml(hand: Hand): string {
+  const keys = Array.isArray(hand.font) ? hand.font : [hand.font];
+
+  if (keys.length === 1) {
+    return `<blockquote data-hand="${keys[0]}" style="--hand:'Hand-${keys[0]}'">${escapeHtml(hand.sample)}</blockquote>`;
+  }
+
+  const parts = hand.sample.match(/[^。！？]*[。！？]?/g)?.filter((part) => part.trim()) ?? [hand.sample];
+  const spans = parts
+    .map((part, index) => `<span style="--hand:'Hand-${keys[index % keys.length]}'">${escapeHtml(part)}</span>`)
+    .join('');
+  return `<blockquote data-hand="${keys.join(' ')}">${spans}</blockquote>`;
+}
 
 export function handsPage(): PageResult {
   return {
@@ -29,10 +38,10 @@ export function handsPage(): PageResult {
           <article class="hand-card">
             <span class="hand-index">${String(index + 1).padStart(2, '0')}</span>
             <p class="eyebrow">${escapeHtml(hand.script)}</p>
-            <blockquote class="${FONT_CLASS[hand.font] ?? 'hand-serif'}">${escapeHtml(hand.sample)}</blockquote>
+            ${sampleHtml(hand)}
             <h2>${escapeHtml(hand.name)}</h2>
             <p class="hand-role">${escapeHtml(hand.role)}</p>
-            <a class="text-link" href="#/books/${hand.bookId}">看所属书册 →</a>
+            <a class="text-link" href="#/books/${hand.bookId}?p=${hand.page}">看所属书册</a>
           </article>
         `,
           )

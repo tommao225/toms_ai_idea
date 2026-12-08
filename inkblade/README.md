@@ -50,7 +50,7 @@ pnpm check    # TypeScript 检查 + 圈复杂度机检
 | `src/` | Vite + TypeScript 源码，无框架、无后端 |
 | `public/assets/game/` | 分类后的低清游戏素材与 `credits.json`，目录见 [`public/assets/game/README.md`](public/assets/game/README.md) |
 | `data/inbox/` | 待标记截图与 [`page-inventory.csv`](data/inbox/page-inventory.csv) |
-| `src/assets/fonts/` | 字体子集：标题「对酒当歌行书」、小字「马善政毛笔楷书」（OFL）、志莽行书（OFL） |
+| `src/assets/fonts/` | 字体：标题「对酒当歌行书」、小字「马善政毛笔楷书」（OFL）、题壁卡片「汉仪行楷简」、字迹卡片九套单卡字体 |
 | `scripts/` | 按 `data/`、`assets/`、`qa/`、`fonts/` 分目录 |
 | `tools/PbzExtract/` | C# 提取工具：`.locres` 替代表与 UI 贴图 |
 | `.dsh/skills/` | 项目技能：`frontend-page-editing` 前端模糊需求转确定操作 |
@@ -64,7 +64,7 @@ pnpm check    # TypeScript 检查 + 圈复杂度机检
 - 章节徽记取自 `UI/InGame/Literature/T_Chapter_*`。
 - 原始导出留在 `data/raw/`，不进版本库；`public/assets/game/` 只放低清 WebP 与 `credits.json`。
 - 重新处理贴图后，按顺序跑 `scripts/assets/process-textures.py`、`scripts/assets/organize-pages.py`、`scripts/assets/import-marked-covers.py`、`scripts/assets/rebuild-hi-res.py`，再跑 `node scripts/fonts/subset-font.mjs`；否则封面映射与 `credits.json` 会被覆盖。
-- 游戏素材版权归灵游坊；只用于非商业考据展示，收到通知即下架。标题字体「对酒当歌行书」由项目所有者提供，授权范围以那份授权为准；小字马善政与志莽行书为 OFL。
+- 游戏素材版权归灵游坊；只用于非商业考据展示，收到通知即下架。标题「对酒当歌行书」与题壁「汉仪行楷简」由项目所有者提供，授权范围以那两份授权为准；小字马善政与志莽行书为 OFL。
 
 ## 提取工具
 
@@ -87,7 +87,7 @@ AES key 与映射文件不写进仓库，按公开来源自取。
 - 题壁 44 条中 41 条已有释文，但全部缺游戏内图像；3 条仍待拓。
 - 书札 218 页中 140 页没有页图，不是漏拷；补图继续靠游戏内截图。
 - 结局题字是低清贴图提亮后的版本，仍受原始 1400×1024 像素限制。
-- 两套字体都按站点用字做过子集：标题「对酒当歌行书」约 1.6 MB、小字「马善政」约 1.5 MB；新增大量文案后重跑 `node scripts/fonts/subset-font.mjs`。源文件放 `data/raw/fonts/`，不进版本库。
+- 标题「对酒当歌行书」约 1.6 MB、小字「马善政」约 1.5 MB，已按站点用字子集化；题壁的「汉仪行楷简」暂用完整 ttf（约 8.9 MB），待子集化。字迹页一张卡一套字体，只保留该卡样例用字，九个子集合计约 90 KB。新增大量文案后重跑 `node scripts/fonts/subset-font.mjs`。源文件放 `data/raw/fonts/`，不进版本库。
 
 ## 文档
 

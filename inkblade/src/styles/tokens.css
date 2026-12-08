@@ -17,6 +17,7 @@
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", serif;
   --brush: "DuiJiuDangGeXingShu", "STKaiti", "KaiTi", "楷体", cursive;
   --text: "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", serif;
+  --stele: "HYXingKaiJian", "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", cursive;
   --cursive: "STKaiti", "KaiTi", "楷体", var(--brush);
   --latin: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --max: 1240px;

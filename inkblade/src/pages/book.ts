@@ -4,7 +4,24 @@ import { bindImageTriggers, createImageViewer, imageViewerHtml } from '../compon
 import { asset, escapeHtml, excerpt } from '../lib/html';
 import type { PageResult } from '../router';
 
-export function bookPage(id: string): PageResult {
+// 从字迹页点进来时带 ?p=<页号>，滚到那一行并闪两下。
+function highlightPage(focusPage?: string | null): void {
+  if (!focusPage) return;
+  const no = Number.parseInt(focusPage, 10);
+  if (Number.isNaN(no)) return;
+
+  const row = document.querySelector<HTMLElement>(`.page-row[data-no="${no}"]`);
+  if (!row) return;
+
+  requestAnimationFrame(() => {
+    const top = row.getBoundingClientRect().top + window.scrollY - 140;
+    window.scrollTo({ top, behavior: 'smooth' });
+    row.classList.add('is-flash');
+    row.addEventListener('animationend', () => row.classList.remove('is-flash'), { once: true });
+  });
+}
+
+export function bookPage(id: string, focusPage?: string | null): PageResult {
   const book = getBook(id);
   if (!book) {
     return {
@@ -44,7 +61,7 @@ export function bookPage(id: string): PageResult {
             .map(
               (page, pageIndex) => `
             <li>
-              <button type="button" class="page-row" data-index="${pageIndex}">
+              <button type="button" class="page-row" data-index="${pageIndex}" data-no="${page.no}">
                 <span class="page-no">${String(page.no).padStart(2, '0')}</span>
                 <span class="page-main">
                   ${page.image ? `<img class="page-thumb" src="${asset(page.image)}" alt="" loading="lazy" />` : ''}
@@ -70,9 +87,8 @@ export function bookPage(id: string): PageResult {
       if (!viewer) return;
       bindImageTriggers(viewer, '.book-hero-page, .page-thumb', controller.signal);
       createBookReader(book, viewer, controller.signal);
+      highlightPage(focusPage);
     },
     cleanup: () => controller.abort(),
   };
 }
-
-

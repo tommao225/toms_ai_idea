@@ -59,7 +59,7 @@ function route(path: string, query: URLSearchParams): PageResult {
   if (path === '/about') return aboutPage();
 
   const book = path.match(/^\/books\/([^/]+)$/);
-  if (book) return bookPage(decodeURIComponent(book[1]));
+  if (book) return bookPage(decodeURIComponent(book[1]), query.get('p'));
 
   const place = path.match(/^\/places\/([^/]+)$/);
   if (place) return placePage(decodeURIComponent(place[1]));
