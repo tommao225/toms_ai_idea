@@ -1,5 +1,6 @@
-import { hands } from '../data';
-import { escapeHtml } from '../lib/html';
+import { getBook, hands } from '../data';
+import { bindImageTriggers, createImageViewer, imageViewerHtml } from '../components/image-viewer';
+import { asset, escapeHtml } from '../lib/html';
 import type { Hand } from '../types';
 import type { PageResult } from '../router';
 
@@ -18,7 +19,15 @@ function sampleHtml(hand: Hand): string {
   return `<blockquote data-hand="${keys.join(' ')}">${spans}</blockquote>`;
 }
 
+/** 字迹样本对应的游戏内书页；找不到时退回文字卡。 */
+function handImage(hand: Hand): string | undefined {
+  const page = getBook(hand.bookId)?.pages.find((item) => item.no === hand.page);
+  return page?.image;
+}
+
 export function handsPage(): PageResult {
+  const controller = new AbortController();
+
   return {
     title: '字迹谱 · 影之墨',
     active: 'hands',
@@ -33,20 +42,37 @@ export function handsPage(): PageResult {
 
       <section class="hands-grid">
         ${hands
-          .map(
-            (hand, index) => `
+          .map((hand, index) => {
+            const image = handImage(hand);
+            return `
           <article class="hand-card">
-            <span class="hand-index">${String(index + 1).padStart(2, '0')}</span>
-            <p class="eyebrow">${escapeHtml(hand.script)}</p>
-            ${sampleHtml(hand)}
-            <h2>${escapeHtml(hand.name)}</h2>
-            <p class="hand-role">${escapeHtml(hand.role)}</p>
-            <a class="text-link" href="#/books/${hand.bookId}?p=${hand.page}">看所属书册</a>
-          </article>
-        `,
-          )
+            ${
+              image
+                ? `<figure class="hand-visual">
+                     <img src="${asset(image)}" alt="${escapeHtml(hand.name)}的字迹" loading="lazy" />
+                   </figure>`
+                : ''
+            }
+            <div class="hand-copy">
+              <span class="hand-index">${String(index + 1).padStart(2, '0')}</span>
+              <p class="eyebrow">${escapeHtml(hand.script)}</p>
+              ${sampleHtml(hand)}
+              <h2>${escapeHtml(hand.name)}</h2>
+              <p class="hand-role">${escapeHtml(hand.role)}</p>
+              <a class="text-link" href="#/books/${hand.bookId}?p=${hand.page}">看所属书册</a>
+            </div>
+          </article>`;
+          })
           .join('')}
       </section>
+
+      ${imageViewerHtml}
     `,
+    after: () => {
+      const viewer = createImageViewer(controller.signal);
+      if (!viewer) return;
+      bindImageTriggers(viewer, '.hand-visual', controller.signal);
+    },
+    cleanup: () => controller.abort(),
   };
 }
