@@ -1,0 +1,117 @@
+{
+  "id": "zhengdaodaying",
+  "name": "正道大营",
+  "order": 6,
+  "summary": "正道联盟驻营之地，山门、衣冠冢与议事亭留有石刻和楹联，几位高人的门前各有对联。",
+  "sourceNote": "补自游戏内本地化表 Dlg_ZDDY_ShiKe_* 与 Dlg_ZDDY_YingLian_*；营内具体位置待现场复核。",
+  "works": [
+    {
+      "id": "zddy-shike-damen",
+      "kind": "carving",
+      "title": "山门石刻",
+      "location": "正道大营·山门",
+      "carrier": "石",
+      "script": null,
+      "transcription": "持身以正，护道以诚",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "山门两侧的八字石刻。",
+      "evidence": [
+        "loc: Dlg_ZDDY_ShiKe_DaMen1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "zddy-shike-yiguanzhong",
+      "kind": "carving",
+      "title": "衣冠冢石刻",
+      "location": "正道大营·衣冠冢",
+      "carrier": "石",
+      "script": null,
+      "transcription": "剑阁倾覆正纲沦，衣冠空余故人尘。\n侠气曾开千里暮，道心今作九泉魂。\n苍天不佑真君子，乱世偏容伪圣人。\n纵使浮名身后定，难平我辈血中恨。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "衣冠冢前四句七言刻诗。",
+      "evidence": [
+        "loc: Dlg_ZDDY_ShiKe_YiGuanZhong1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "zddy-couplet-yuyinzi",
+      "kind": "couplet",
+      "title": "玉音子楹联",
+      "location": "正道大营·玉音子",
+      "carrier": "木",
+      "script": null,
+      "transcription": "极静虚以通明\n荡群魔而照影\n涉渊流以求极\n除妄障而存真",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "玉音子门前两副四句楹联。",
+      "evidence": [
+        "loc: Dlg_ZDDY_YingLian_YuYinZi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "zddy-couplet-huangxingzi",
+      "kind": "couplet",
+      "title": "荒行子楹联",
+      "location": "正道大营·荒行子",
+      "carrier": "木",
+      "script": null,
+      "transcription": "淬心砺器但求武道穷极\n仗剑横戈誓扫乱世妖邪\n昆仑极处天地渺\n武境臻时风云轻",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "荒行子门前两副四句楹联。",
+      "evidence": [
+        "loc: Dlg_ZDDY_YingLian_HuangXingZi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "zddy-couplet-mojizi",
+      "kind": "couplet",
+      "title": "墨玑子楹联",
+      "location": "正道大营·墨玑子",
+      "carrier": "木",
+      "script": null,
+      "transcription": "蓬门满座皆知己\n关山何惧夜无明\n得遇高山同赏月\n何惧沧海起狂波",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "墨玑子门前两副四句楹联。",
+      "evidence": [
+        "loc: Dlg_ZDDY_YingLian_MoJiZi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "zddy-couplet-yishiting",
+      "kind": "couplet",
+      "title": "议事亭楹联",
+      "location": "正道大营·议事亭",
+      "carrier": "木",
+      "script": null,
+      "transcription": "百派凝心匡正道\n千秋并剑安武林",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "议事亭的七言楹联。",
+      "evidence": [
+        "loc: Dlg_ZDDY_YingLian_YiShiTing1"
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "placeCount": 4,
-  "workCount": 44,
+  "placeCount": 6,
+  "workCount": 62,
   "places": [
     {
       "id": "beiqixigu",
@@ -10,6 +10,27 @@
       "workCount": 14,
       "kinds": {
         "carving": 14
+      }
+    },
+    {
+      "id": "xuesesenlin",
+      "name": "血色森林",
+      "order": 3,
+      "summary": "血色山林、洞窟、牢房与山舍之间，散落着正道弟子、飞贼和怪面留下的题刻与血书。",
+      "workCount": 11,
+      "kinds": {
+        "carving": 11
+      }
+    },
+    {
+      "id": "zhengdaodaying",
+      "name": "正道大营",
+      "order": 6,
+      "summary": "正道联盟驻营之地，山门、衣冠冢与议事亭留有石刻和楹联，几位高人的门前各有对联。",
+      "workCount": 6,
+      "kinds": {
+        "carving": 2,
+        "couplet": 4
       }
     },
     {
@@ -27,10 +48,10 @@
       "name": "庞镇",
       "order": 8,
       "summary": "商铺、戏楼、宗祠与民居挤在一处，匾额也挤在一处。通用的与特意写的混挂在同一个镇上，有三块还没录下文。",
-      "workCount": 20,
+      "workCount": 21,
       "kinds": {
         "couplet": 15,
-        "plaque": 5
+        "plaque": 6
       }
     },
     {

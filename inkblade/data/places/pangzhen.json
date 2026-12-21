@@ -382,6 +382,24 @@
         "loc: Dlg_PZ_DuiLian_YouShen_1"
       ],
       "sources": []
+    },
+    {
+      "id": "pz-xingshitang-plaque",
+      "kind": "plaque",
+      "title": "醒狮堂",
+      "location": "庞镇·醒狮堂",
+      "carrier": "木",
+      "script": null,
+      "transcription": "醒狮堂",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "匾额题字；仅见文字，位置与实物图待补。",
+      "evidence": [
+        "loc: Dlg_PZ_EBian_WuShi1"
+      ],
+      "sources": []
     }
   ]
 }

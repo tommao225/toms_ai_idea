@@ -1,0 +1,207 @@
+{
+  "id": "xuesesenlin",
+  "name": "血色森林",
+  "order": 3,
+  "summary": "血色山林、洞窟、牢房与山舍之间，散落着正道弟子、飞贼和怪面留下的题刻与血书。",
+  "sourceNote": "补自游戏内本地化表 Dlg_FJZL_ShiKe_*；位置按 key 中的山洞、牢房、山舍、怪面归类，现场位置与图像待核。",
+  "works": [
+    {
+      "id": "xsl-shike-shandong-1",
+      "kind": "carving",
+      "title": "山洞题刻·阻路",
+      "location": "血色森林·山洞",
+      "carrier": "石",
+      "script": null,
+      "transcription": "前路妖邪盘踞，凡夫莫近，速离为上……",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "山洞外壁题刻，警告来人前路有妖邪盘踞。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanDong1_XueZi1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shandong-2",
+      "kind": "carving",
+      "title": "山洞题刻·祈法",
+      "location": "血色森林·山洞",
+      "carrier": "石",
+      "script": null,
+      "transcription": "恳祈圣母赐法，护正道，靖妖邪",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "向圣母祈法、求护正道的题字。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanDong1_XueZi2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shandong-3",
+      "kind": "carving",
+      "title": "山洞题刻·师殁",
+      "location": "血色森林·山洞",
+      "carrier": "石",
+      "script": null,
+      "transcription": "师殁，友殁，兄殁，吾殁。\n后人过此，勿哀。请战。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "正道弟子绝笔：师友皆殁，留下请战之语。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanDong1_XueZi3"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shandong-4",
+      "kind": "carving",
+      "title": "山洞题刻·飞贼",
+      "location": "血色森林·山洞",
+      "carrier": "石",
+      "script": null,
+      "transcription": "干掉两个……我杨成死得……不难看……",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "飞贼杨成临死前留下的字句。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanDong2_FeiZei1_"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-laofang",
+      "kind": "carving",
+      "title": "牢房题刻",
+      "location": "血色森林·牢房",
+      "carrier": "石",
+      "script": null,
+      "transcription": "剑折志不折，人亡道不亡",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "女弟子在牢房中留下的刻字，剑折而志不改。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_LaoFang_NvDiZi1_"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shanshe-1",
+      "kind": "carving",
+      "title": "山舍题刻·苦修",
+      "location": "血色森林·山舍",
+      "carrier": "石",
+      "script": null,
+      "transcription": "苦修二十载，竟不敌，一夕龙体……",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "女弟子龙体改造失败后的绝笔。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanShe_NvDiZi1_"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shanshe-2",
+      "kind": "carving",
+      "title": "山舍题刻·断头酒",
+      "location": "血色森林·山舍",
+      "carrier": "石",
+      "script": null,
+      "transcription": "笑饮断头酒，怒斩妖邪臣。\n黄泉行路鬼，犹是正道人。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "女弟子赴死前留下的两句。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanShe_NvDiZi2_"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-shanshe-3",
+      "kind": "carving",
+      "title": "山舍题刻·陈规",
+      "location": "血色森林·山舍",
+      "carrier": "石",
+      "script": null,
+      "transcription": "陈规已朽，新法当传。\n纵有污名漫天，不做腐鞘中剑。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "女弟子对旧规与新法的诀别。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_ShanShe_NvDiZi3_"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-guaimian-1",
+      "kind": "carving",
+      "title": "怪面题刻·旧武",
+      "location": "血色森林·怪面处",
+      "carrier": "石",
+      "script": null,
+      "transcription": "旧武痴愚，空耗春秋练虚招\n筋骨重塑，方知天地有绝学",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "怪面自述旧武无用、龙体重塑的刻字。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_GuaiMian1"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-guaimian-2",
+      "kind": "carving",
+      "title": "怪面题刻·龙体",
+      "location": "血色森林·怪面处",
+      "carrier": "石",
+      "script": null,
+      "transcription": "凡胎顽抗不过以卵击石\n龙体之术方得武功盖世",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "怪面夸耀龙体之术的两句。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_GuaiMian2"
+      ],
+      "sources": []
+    },
+    {
+      "id": "xsl-shike-guaimian-3",
+      "kind": "carving",
+      "title": "怪面题刻·新生",
+      "location": "血色森林·怪面处",
+      "carrier": "石",
+      "script": null,
+      "transcription": "世道已末，苍生何辜。\n若得新生，仍斩怪面。",
+      "transcriptionStatus": "verified",
+      "image": null,
+      "imageStatus": "pending",
+      "certainty": "reported",
+      "note": "怪面临死前仍以斩怪面为志的刻字。",
+      "evidence": [
+        "loc: Dlg_FJZL_ShiKe_GuaiMian3"
+      ],
+      "sources": []
+    }
+  ]
+}
