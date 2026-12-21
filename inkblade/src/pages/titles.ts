@@ -29,6 +29,22 @@ export function titlesPage(): PageResult {
         </div>
       </section>
 
+      <section class="section titles-moments">
+        <div class="section-head">
+          <h2>一瞬</h2>
+        </div>
+        <div class="moment-row">
+          ${titles.moments
+            .map(
+              (moment) => `
+            <figure class="calligraphy-card">
+              <img src="${asset(`game/titles/moments/moment-${moment.id}.webp`)}" alt="${escapeHtml(moment.name)}" loading="lazy" />
+            </figure>`,
+            )
+            .join('')}
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
           <h2>落笔即定局</h2>

@@ -15,6 +15,7 @@ game/
 ├─ titles/
 │  ├─ logo/                  # 主标题「影之刃零」
 │  ├─ calligraphy/           # 18 帧游戏内题字
+│  ├─ moments/               # 2 张生死题字：殒命、斩
 │  ├─ chapters/              # 10 个章节徽记
 │  └─ endings/               # 4 个结局题字
 └─ inscriptions/
@@ -31,6 +32,7 @@ game/
 | `books/pages/<册名>/` | `<NN-页名>.webp` | 00 起的册内页码，册名见 `data/books/*.json` |
 | `titles/logo/` | `logo-yingzhirenling-hi.webp` | 主标题（2048 源图） |
 | `titles/calligraphy/` | `chaptername-<slug>.webp` | 游戏内题字 |
+| `titles/moments/` | `moment-<id>.webp` | 生死题字：殒命、斩 |
 | `titles/chapters/` | `chapter-<region>.webp` | 章节徽记 |
 | `titles/endings/` | `ending-<id>.webp` | 结局题字 |
 | `inscriptions/couplets/` | `<place>-<slug>.webp` | 对联图 |
@@ -44,6 +46,7 @@ game/
 | 书札封面 | 23 | 齐；22 册 + 卷轴 |
 | 书页图 | 211 | 210 页来自游戏内整页截图，1 页旧图 |
 | 题字 | 18 | 齐 |
+| 生死题字 | 2 | 齐 |
 | 章节徽记 | 10 | 齐 |
 | 结局题字 | 4 | 齐 |
 | 主标题 | 1 | 齐 |

@@ -1077,6 +1077,14 @@
     {
       "output": "books/pages/左殇棋局/07-“无限煌心“的设计图样.webp",
       "note": "游戏内「读物」整页截图，矩形裁切后转为 WebP：左殇棋局第 7 页。"
+    },
+    {
+      "output": "titles/moments/moment-yunming.webp",
+      "note": "游戏内死亡界面题字「殒命」，透明底裁切、降采样为 WebP。"
+    },
+    {
+      "output": "titles/moments/moment-zhan.webp",
+      "note": "游戏内击杀题字「斩」，透明底裁切、降采样为 WebP。"
     }
   ]
 }

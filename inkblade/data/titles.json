@@ -1,4 +1,16 @@
 {
+  "moments": [
+    {
+      "id": "yunming",
+      "name": "殒命",
+      "note": "角色殒命时浮现的朱红题字。"
+    },
+    {
+      "id": "zhan",
+      "name": "斩",
+      "note": "斩杀敌人时闪现的白墨题字。"
+    }
+  ],
   "endings": [
     {
       "id": "juezhan",

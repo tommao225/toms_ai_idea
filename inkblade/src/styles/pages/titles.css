@@ -95,6 +95,20 @@
   grid-column: 2;
 }
 
+.moment-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.moment-row .calligraphy-card {
+  min-height: 340px;
+}
+
+.moment-row .calligraphy-card img {
+  height: 280px;
+}
+
 .calligraphy-card {
   display: flex;
   flex-direction: column;
@@ -282,4 +296,12 @@
 }
 
 
+
+
+
+@media (max-width: 760px) {
+  .moment-row {
+    grid-template-columns: 1fr;
+  }
+}
 
