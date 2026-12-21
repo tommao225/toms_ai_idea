@@ -75,7 +75,7 @@ function notFound(): PageResult {
       <section class="page-head not-found">
         <p class="eyebrow">404</p>
         <h1>这一页没有字</h1>
-        <p class="page-lede">可能是链接旧了，或者这一册还没收进来。</p>
+        <p class="page-lede">也许是链接旧了，也许这一册还没轮到被收进来。</p>
         <p><a class="button button-primary" href="#/">回到卷首</a></p>
       </section>
     `,

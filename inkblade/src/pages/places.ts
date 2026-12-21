@@ -9,6 +9,10 @@ export function placesPage(): PageResult {
     html: `
       <section class="page-head page-head-places">
         <h1>题壁</h1>
+        <p class="page-lede">
+          门楣上、戏台前、山道旁的石壁上，字比人待得久。<br />
+          有些已经释出，有些还空着一方位置。
+        </p>
         <div class="page-stats">
           <span><strong>${stats.places}</strong> 处地域</span>
           <span><strong>${stats.works}</strong> 条记录</span>

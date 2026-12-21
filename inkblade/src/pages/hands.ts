@@ -35,8 +35,8 @@ export function handsPage(): PageResult {
       <section class="page-head page-head-hands">
         <h1>字里见人</h1>
         <p class="page-lede">
-          同是提笔，文人收锋，武人重墨；媒婆用俗体，药典抄手用隶书。
-          字样按释文重排，看的是人与人之间的差异。
+          同是提笔：文人收锋，武人重墨，媒婆写得圆熟，药典抄手一笔不肯苟且。<br />
+          字样按释文重排，看的是字背后各人的脾气。
         </p>
       </section>
 

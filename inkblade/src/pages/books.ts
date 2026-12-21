@@ -12,7 +12,8 @@ export function booksPage(query: URLSearchParams): PageResult {
       <section class="page-head page-head-books">
         <h1>江湖故事</h1>
         <p class="page-lede">
-          信、案卷、药典、发愿文、日记与清单。每一册都有它的书写者，也都有它不该被磨平的语气。
+          信、案卷、药典、发愿文，都是有人一笔一笔写下的。<br />
+          字迹各不一样，说话的口气也不肯统一；这里按册收着，缺的页先空着。
         </p>
         <div class="page-stats">
           <span><strong>${stats.translated}</strong> 页已释文</span>
