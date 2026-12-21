@@ -18,13 +18,13 @@
   "pages": [
     {
       "no": 1,
-      "title": "Proclamation Against Enemies（中文名待核）",
+      "title": "讨贼告示",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "怪面犯我梅谷村，\n\n豪侠集结讨贼人。\n\n扫尽邪祟清天地，\n\n匡扶武林正乾坤！",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_001",
-      "image": "game/books/pages/水行帮拾遗/01-Proclamation Against Enemies（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/01-讨贼告示.webp",
       "imageQuality": "hi"
     },
     {
@@ -36,35 +36,35 @@
     },
     {
       "no": 3,
-      "title": "[Memoirs of Tingshui] II: Glimpse of Hope（中文名待核）",
+      "title": "【停水忆录】其二：盼头",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "江湖同道，四海英豪！今我水行帮主游龙寿辰！\n\n哪怕不为寿辰，只为水战知音，更当设此水擂，邀各路好汉，以武会友，一展绝技！\n\n水行帮帮主 游龙",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_003",
-      "image": "game/books/pages/水行帮拾遗/03-[Memoirs of Tingshui] II_ Glimpse of Hope（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/03-【停水忆录】其二：盼头.webp",
       "imageQuality": "hi"
     },
     {
       "no": 4,
-      "title": "[Memoirs of Tingshui] III: Winning and Losing（中文名待核）",
+      "title": "【停水忆录】其三：输赢",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "【帮会资产】\n梅谷东段三水里……不对！是整片梅谷湖！！！\n渔船十八艘（大小不等）、各式渔网\n游龙叉\n帮会大院一座、陈年老酒十八坛\n欠老王家酒钱三十二文（已付清！）\n\n【帮主】\n第十二代帮主，游龙。\n功绩：豪夺码头，义救落水童子，智斗商会……一杆游龙叉，连贯十八条黑背大鲢！",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_004",
-      "image": "game/books/pages/水行帮拾遗/04-[Memoirs of Tingshui] III_ Winning and Losing（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/04-【停水忆录】其三：输赢.webp",
       "imageQuality": "hi"
     },
     {
       "no": 5,
-      "title": "Blackwater Crew Martial Invitation（中文名待核）",
+      "title": "水行帮武帖",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "……这里村人皆是凫水的好手，就连黄毛小儿，尚不善跑，却已精通潜游闭气……\n\n今日日头已落，四处瘴气，不见故人，不如先在树下将就一夜……",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_005",
-      "image": "game/books/pages/水行帮拾遗/05-Blackwater Crew Martial Invitation（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/05-水行帮武帖.webp",
       "imageQuality": "hi"
     },
     {
@@ -78,13 +78,13 @@
     },
     {
       "no": 7,
-      "title": "Fragment of a Travel Journal（中文名待核）",
+      "title": "琐碎的游记残页",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "（将纸船展开，是几行歪歪扭扭的字迹，似是尚在学字的孩童所写。）\n\n水里有好多鱼怪，伤了好多人，夜里还有东西在豪叫。\n\n阿姐和我朵在屋里，干良快吃完了……救救我们……",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_007",
-      "image": "game/books/pages/水行帮拾遗/07-Fragment of a Travel Journal（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/07-琐碎的游记残页.webp",
       "imageQuality": "hi"
     },
     {
@@ -98,13 +98,13 @@
     },
     {
       "no": 9,
-      "title": "Stranded Paper Boat（中文名待核）",
+      "title": "搁浅的纸船",
       "region": "梅谷湖",
       "regionGroup": "梅谷湖",
       "hasLocationShot": false,
       "body": "我酒醉落水，又被人网了上来。那七八个吵闹的打渔汉。有的看笑话，有的埋怨我搅了打好的鱼窝，还有人琢磨我算不算是水产。\n\n有的说话太不中听，我便与他们动起手来，我还想动剑，就被一青衣汉子按住了。他有种不容置疑的气势：“都住手，这个小兄弟，跟我来。”\n\n他没问我的来历，只是请我吃酒。第二日，他带我到河边，教我叉鱼。",
       "bodySource": "DT_LocTable:ReadingDes_BHC_Letter_009",
-      "image": "game/books/pages/水行帮拾遗/09-Stranded Paper Boat（中文名待核）.webp",
+      "image": "game/books/pages/水行帮拾遗/09-搁浅的纸船.webp",
       "imageQuality": "hi"
     }
   ],

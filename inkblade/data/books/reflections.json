@@ -46,13 +46,13 @@
     },
     {
       "no": 3,
-      "title": "Pangzhen（中文名待核）",
+      "title": "庞镇",
       "region": "跨区域",
       "regionGroup": "跨区域",
       "hasLocationShot": false,
       "body": "庞镇，本是因冰镇酒而兴盛的东方小镇。镇上酒楼众多，风物宜人。\n\n富商巨贾纷纷于此置业安居，更有十二位本地富商，合建商会小筑，后又扩建为演出百戏的戏梦山庄。",
       "bodySource": "DT_LocTable:ReadingDes_ChenSi_Page_012",
-      "image": "game/books/pages/沉思杂记/03-Pangzhen（中文名待核）.webp",
+      "image": "game/books/pages/沉思杂记/03-庞镇.webp",
       "imageQuality": "hi"
     },
     {
