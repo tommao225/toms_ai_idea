@@ -1,5 +1,8 @@
 {
-  "logicalSize": { "width": 17280, "height": 9720 },
+  "logicalSize": {
+    "width": 17280,
+    "height": 9720
+  },
   "display": {
     "referenceOutput": "3840x2160",
     "scaleMode": "nearest",
@@ -12,35 +15,61 @@
     "x": 2700,
     "outerFaceX": 5400,
     "width": 2700,
-    "height": 8640,
-    "topY": 864,
+    "height": 7200,
+    "topY": 2304,
     "style": "wire-fence",
     "weaponSide": "inside",
-    "platformLevels": 3,
+    "platformLevels": 4,
     "brickSize": 288,
     "meshSize": 144
   },
-  "shelter": { "x": 360, "width": 2160, "height": 3780 },
-  "spawn": { "x": 17136, "y": 9504 },
-  "zombie": { "width": 180, "height": 324, "walkFrames": 4 },
+  "shelter": {
+    "x": 360,
+    "width": 2160,
+    "height": 3780
+  },
+  "spawn": {
+    "x": 17136,
+    "y": 9504
+  },
+  "zombie": {
+    "width": 180,
+    "height": 324,
+    "walkFrames": 4
+  },
   "corpsePile": {
     "angleDegrees": 45,
     "cellWidth": 180,
     "cellHeight": 180,
-    "maxColumns": 48,
-    "maxHeightCells": 48,
-    "maxZombies": 1176,
+    "maxColumns": 40,
+    "maxHeightCells": 40,
+    "maxZombies": 820,
     "residueHeight": 108,
     "residueSeconds": 6
   },
-  "weaponSprite": { "width": 720, "height": 576 },
-  "heavySprite": { "width": 1008, "height": 720 },
-  "bossSprite": { "width": 648, "height": 936 },
+  "weaponSprite": {
+    "width": 864,
+    "height": 648
+  },
+  "heavySprite": {
+    "width": 1152,
+    "height": 864
+  },
+  "bossSprite": {
+    "width": 648,
+    "height": 936
+  },
   "slots": [
-    { "tier": "low", "count": 2, "reach": 1620 },
-    { "tier": "mid", "count": 2, "reach": 3420 },
-    { "tier": "top", "count": 2, "reach": 5940 },
-    { "tier": "heavy", "count": 2, "reach": 8640 }
+    {
+      "tier": "normal",
+      "count": 12,
+      "mount": "wallDecks"
+    },
+    {
+      "tier": "special",
+      "count": 2,
+      "mount": "shelterRoof"
+    }
   ],
   "breach": {
     "zombieCount": 8,
@@ -49,5 +78,13 @@
     "overflowBandPx": 720,
     "overflowPerSecond": 1.5,
     "climberInsideCounts": true
+  },
+  "ranges": {
+    "normal": 6840,
+    "special": "fullscreen",
+    "mortarMin": 2340,
+    "shape": "sector",
+    "specialShape": "fullscreen",
+    "mortarShape": "ring"
   }
 }

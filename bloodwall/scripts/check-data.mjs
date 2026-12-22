@@ -18,26 +18,35 @@ const must = (cond, msg) => { if (!cond) errors.push(msg); };
 const { width, height } = layout.logicalSize;
 const pile = layout.corpsePile;
 const pileCells = (pile.maxColumns * (pile.maxColumns + 1)) / 2;
+must(pile.maxColumns === 40 && pile.maxHeightCells === 40, '尸山应为 40 列 × 40 层');
 
 must(width === 17280 && height === 9720, '逻辑分辨率应为 17280×9720');
 must(layout.display.integerScaleOnly === false && layout.display.scaleMode === 'nearest', '像素缩放应为最近邻等比（非整数倍）');
 must(layout.display.renderMode === 'viewport-direct' && layout.display.fullFrameBuffer === false, '超分辨率画布应只按视口直接绘制，不建全幅缓冲');
 must(layout.groundY - layout.wall.height === layout.wall.topY, '墙顶 y 应等于地面 y 减墙高');
 must(layout.wall.outerFaceX - layout.wall.x === layout.wall.width, '墙宽与内外面坐标不一致');
-must(layout.wall.width === 2700 && layout.wall.height === 8640, '墙应厚 2700、高 8640');
+must(layout.wall.width === 2700 && layout.wall.height === 7200, '墙应厚 2700、高 7200');
+must(layout.wall.platformLevels === 4, '可放置武器的平台应为 4 层');
 must(pile.angleDegrees === 45, '尸山默认角应为 45°');
 must(pile.maxHeightCells * pile.cellHeight === layout.wall.height, '尸山最大高度应等于墙高');
 must(pile.maxColumns * pile.cellWidth === layout.wall.height, '45° 尸山最大底边应等于墙高');
-must(pile.maxZombies === pileCells && pileCells === 1176, `尸山格数应为 ${pileCells}`);
+must(pile.maxZombies === pileCells && pileCells === 820, `尸山格数应为 ${pileCells}`);
 must(pile.cellWidth === 180 && pile.cellHeight === 180 && pile.residueHeight === 108, '尸山格应为 180×180、残骸带高 108');
 must(layout.zombie.width === 180 && layout.zombie.height === 324, '站立僵尸应为 180×324');
-must(layout.weaponSprite.width === 720 && layout.weaponSprite.height === 576, '持续武器精灵应为 720×576');
-must(layout.heavySprite.width === 1008 && layout.heavySprite.height === 720, '重武器精灵应为 1008×720');
+must(layout.weaponSprite.width === 864 && layout.weaponSprite.height === 648, '持续武器精灵应为 864×648');
+must(layout.heavySprite.width === 1152 && layout.heavySprite.height === 864, '重武器精灵应为 1152×864');
 must(layout.bossSprite.width === 648 && layout.bossSprite.height === 936, '首领精灵上限应为 648×936');
+const slotByTier = Object.fromEntries(layout.slots.map((s) => [s.tier, s]));
 const slotTotal = layout.slots.reduce((n, s) => n + s.count, 0);
-must(slotTotal === 8, `槽位总数应为 8，实际 ${slotTotal}`);
-const reach = Object.fromEntries(layout.slots.map((s) => [s.tier, s.reach]));
-must(reach.low === 1620 && reach.mid === 3420 && reach.top === 5940 && reach.heavy === 8640, '槽位射程应为 1620/3420/5940/8640');
+must(slotByTier.normal && slotByTier.normal.count === 12, '普通武器位应为 12 个');
+must(slotByTier.special && slotByTier.special.count === 2, '特殊武器位应为 2 个');
+must(slotByTier.normal.mount === 'wallDecks' && slotByTier.special.mount === 'shelterRoof', '普通武器在墙内甲板，特殊武器在庇护所屋顶');
+must(slotTotal === 14, `槽位总数应为 14，实际 ${slotTotal}`);
+const rg = layout.ranges;
+must(rg.shape === 'sector' && rg.mortarShape === 'ring', '普通武器射程应为扇形，迫击炮为环形');
+must(rg.normal === 6840 && rg.mortarMin === 2340, '普通射程应为 6840、迫击炮内径 2340');
+must(rg.special === 'fullscreen' && rg.specialShape === 'fullscreen', '特殊武器（大杀器）的射程（可攻击范围）应为全屏');
+must(rg.mortarMin < rg.normal, '迫击炮最小射程应小于普通武器射程');
 must(layout.breach.zombieCount === 8 && layout.breach.holdSeconds === 5, '失守阈值应为 8 只 / 5 秒');
 must(layout.breach.overflowBandPx === 720 && layout.breach.overflowPerSecond === 1.5, '越墙带与溢出速度参数缺失');
 
@@ -62,14 +71,21 @@ for (const id of weapons.clear.mods) {
   must(Boolean(mod) && mod.for === 'clear', `清算插件 ${id} 缺失或归属错误`);
 }
 const clr = weapons.clear;
-must(clr.gaugeMax === 300 && clr.startingGauge === 0 && clr.gainPerPileCell === 1, '清算蓄压应为上限 300、开局 0、每格尸山 +1');
-must(!('gainPerKill' in clr) && !('gainPerSecond' in clr), '清算蓄压不应再由击杀或时间充能');
+must(clr.chargeSource === 'weaponKills', '清算应由武器击杀充能');
+must(clr.killsPerCharge === 180 && clr.maxCharges === 2 && clr.startingCharges === 0, '清算应为每 180 击杀 +1 次、最多存 2 次、开局 0 次');
+must(!('gainPerPileCell' in clr) && !('gainPerKill' in clr) && !('gainPerSecond' in clr) && !('gaugeMax' in clr), '清算不应再由尸山堆积、击杀或时间自动蓄压');
 must(weapons.targeting.sustain === 'auto' && weapons.targeting.heavy === 'manual', '持续武器自动、重武器手动');
 
 const enemyIds = enemies.types.map((e) => e.id);
-must(new Set(enemyIds).size === 8 && enemyIds.length === 8, '应有 8 种敌人');
+must(new Set(enemyIds).size === 10 && enemyIds.length === 10, '应有 10 种敌人');
 must(enemies.types.filter((e) => e.tier === 'boss').length === 3, '应有 3 个首领');
+const eById = Object.fromEntries(enemies.types.map((e) => [e.id, e]));
+must(eById.runner.speed === 486 && eById.sprinter.speed === 864, '疾行者应为 486、狂奔者应为 864 像素/秒');
+must(eById.stout.sprite.width > eById.walker.sprite.width && eById.stout.hp > eById.walker.hp, '悍尸应比行尸更大更厚');
+must(eById.brute.sprite.width === 360 && eById.brute.speed < eById.walker.speed && eById.brute.hp > eById.stout.hp, '壮尸应明显更大更慢更厚');
+must(eById.brute.clearDamage < 1 && eById.butcher.clearDamage < 1, '壮尸与屠夫应减免清算伤害');
 for (const e of enemies.types) {
+  must(typeof e.clearDamage === 'number' && e.clearDamage > 0 && e.clearDamage <= 1, `${e.name} 的 clearDamage 非法`);
   must(e.sprite && e.sprite.width >= 180 && e.sprite.height >= 324, `${e.name} 的精灵尺寸应不小于 180×324`);
   must(typeof e.clearDamage === 'number' && e.clearDamage > 0 && e.clearDamage <= 1, `${e.name} 的 clearDamage 非法`);
   must(typeof e.scrap === 'number' && e.scrap > 0, `${e.name} 的废料掉落非法`);
@@ -79,6 +95,37 @@ must(enemies.types.find((e) => e.id === 'climber').climbSpeed === 324, '攀墙�
 must(enemies.types.find((e) => e.id === 'spitter').stopDistancePx === 4320, '喷吐者停步距离应为 4320 像素');
 
 const weaponById = Object.fromEntries(weapons.weapons.map((w) => [w.id, w]));
+// 每把武器都必须显式声明杀伤形状：单体 / 范围 / 穿透
+const killSpec = {
+  mg: ['single', 'point'],
+  shotgun: ['area', 'cone'],
+  ciws: ['single', 'point'],
+  flamer: ['area', 'cone'],
+  mortar: ['area', 'circle'],
+  laser: ['pierce', 'line'],
+  missile: ['area', 'circle'],
+  metalstorm: ['area', 'band'],
+  lasercannon: ['pierce', 'line'],
+};
+for (const w of weapons.weapons) {
+  const spec = killSpec[w.id];
+  must(Boolean(spec), `${w.name} 缺少杀伤形状定义`);
+  must(w.kill && w.kill.type === spec[0], `${w.name} 的杀伤类型应为 ${spec[0]}`);
+  if (w.kill && w.kill.shape) must(w.kill.shape === spec[1], `${w.name} 的杀伤形状应为 ${spec[1]}`);
+  must(!('killRadius' in w), `${w.name} 不应再用 killRadius 描述杀伤范围`);
+  if (w.kill && w.kill.type === 'area' && w.kill.shape === 'circle') {
+    must(typeof w.kill.radius === 'number' && w.kill.radius > 0, `${w.name} 的范围攻击必须给出有限半径`);
+    must(w.kill.radius * 1 < rg.normal, `${w.name} 的杀伤半径应远小于全屏（局部爆炸）`);
+  }
+}
+for (const id of heavyIds) {
+  const w = weaponById[id];
+  must(w.kill && w.kill.type !== 'single', `大杀器 ${w.name} 应为范围或穿透攻击`);
+  must(w.layer === 'heavy', `${w.name} 应为大杀器`);
+}
+must(weaponById.missile.salvo === 6, '导弹应为六联装（齐射 6 枚）');
+must(weaponById.metalstorm.burstSeconds === 3 && weaponById.lasercannon.duration === 3, '金属风暴与激光炮的持续时间应一致（3 秒）');
+must(weaponById.missile.kill.radius <= 3000, '导弹单枚杀伤半径不应接近全屏');
 for (const id of economy.startingLoadout) must(id in weaponById, `初始武器 ${id} 不存在`);
 for (const id of economy.basePool.weapons) {
   must(id in weaponById, `基础池武器 ${id} 不存在`);
@@ -102,7 +149,7 @@ for (const x of economy.meta.systemMods) {
 }
 must(economy.upgrade.costs.length === 2 && economy.upgrade.costs[0] === 30 && economy.upgrade.costs[1] === 70, '升级费用应为 2 级（30 / 70）');
 must(economy.shop.price && economy.shop.price.weapon > 0 && economy.shop.price.mod > 0 && economy.shop.price.charge > 0, '商店价格缺失');
-must(economy.shop.chargeGainPct === 25 && Math.round(clr.gaugeMax * economy.shop.chargeGainPct / 100) === 75, '充能应为 +25% 蓄压（75 格）');
+must(economy.shop.chargeGainPct === 25, '商店充能比例应为 25%');
 must(economy.draft.heavyEntryWave === 3 && economy.draft.maxHeavyOwned === 2, '重武器入场波次与持有上限缺失');
 
 const buffIds = economy.meta.buffs.map((b) => b.id);
@@ -183,9 +230,9 @@ if (errors.length) {
   for (const e of errors) console.error(`- ${e}`);
   process.exit(1);
 }
-console.log(`几何：${width}×${height}，墙高 ${layout.wall.height}（占高 ${Math.round((layout.wall.height / height) * 100)}%），尸山 ${pile.angleDegrees}° 最多 ${pile.maxZombies} 格（${pile.cellWidth}×${pile.cellHeight}），槽位 ${slotTotal}`);
-console.log(`武器：${weaponIds.length} 种（持续 6 / 大杀器 3：${blueprints.map((x) => x.name).join(' → ')}），插件 ${modIds.length} 条，槽位射程 ${reach.low}/${reach.mid}/${reach.top}/${reach.heavy}`);
-console.log(`清算：蓄压上限 ${clr.gaugeMax} 格、开局 ${clr.startingGauge}、每格尸山 +${clr.gainPerPileCell}；充能 +${economy.shop.chargeGainPct}% = ${Math.round(clr.gaugeMax * economy.shop.chargeGainPct / 100)} 格`);
+console.log(`几何：${width}×${height}，墙高 ${layout.wall.height}（占高 ${Math.round((layout.wall.height / height) * 100)}%），尸山 ${pile.angleDegrees}° 最多 ${pile.maxZombies} 格（${pile.cellWidth}×${pile.cellHeight}），槽位 普通 ${slotByTier.normal.count} / 特殊 ${slotByTier.special.count}`);
+console.log(`武器：${weaponIds.length} 种（持续 6 / 大杀器 3：${blueprints.map((x) => x.name).join(' → ')}），插件 ${modIds.length} 条，射程 普通扇形 ${rg.normal} / 大杀器射程全屏（导弹六联装 ${weaponById.missile.salvo} 枚、单枚爆炸半径 ${weaponById.missile.kill.radius}）/ 迫击炮环形内径 ${rg.mortarMin}`);
+console.log(`清算：每 ${clr.killsPerCharge} 武器击杀 +${1} 次，最多存 ${clr.maxCharges} 次，开局 ${clr.startingCharges} 次`);
 console.log(`敌人：${enemyIds.length} 种（首领 3），12 波共 ${totalSpawn} 只，纯出怪 ${totalSeconds} 秒`);
 console.log(`预算：清 500 只废料 ${clear500Scrap.toFixed(0)}（上限倍率 ${combo.maxMultiplier}×）；通关结算示例 ${winCrystal} 血晶；局外 ${metaItems} 项共 ${metaTotal} 血晶（蓝图 ${blueprintTotal} / 插件 ${modTotal} / 增益 ${buffTotal} / 便利 ${perkTotal}）`);
 console.log('数据校验通过');
