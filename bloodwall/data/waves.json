@@ -1,0 +1,37 @@
+{
+  "actCount": 3,
+  "wavesPerAct": 4,
+  "targetMinutes": [15, 20],
+  "acts": [
+    {
+      "act": 1,
+      "name": "第一幕·街垒",
+      "waves": [
+        { "wave": 1, "label": "试探", "spawnCount": 120, "durationSec": 45, "mix": { "walker": 120 } },
+        { "wave": 2, "label": "疾行", "spawnCount": 170, "durationSec": 45, "mix": { "walker": 127, "runner": 43 } },
+        { "wave": 3, "label": "攀墙", "spawnCount": 210, "durationSec": 50, "mix": { "walker": 137, "runner": 42, "climber": 31 } },
+        { "wave": 4, "label": "屠夫", "spawnCount": 190, "durationSec": 55, "mix": { "walker": 124, "runner": 30, "climber": 35, "butcher": 1 } }
+      ]
+    },
+    {
+      "act": 2,
+      "name": "第二幕·酸雨",
+      "waves": [
+        { "wave": 5, "label": "混流", "spawnCount": 260, "durationSec": 50, "mix": { "walker": 170, "runner": 50, "climber": 40 } },
+        { "wave": 6, "label": "喷吐者", "spawnCount": 280, "durationSec": 50, "mix": { "walker": 170, "runner": 50, "climber": 36, "spitter": 24 } },
+        { "wave": 7, "label": "壮尸", "spawnCount": 300, "durationSec": 55, "mix": { "walker": 180, "runner": 50, "climber": 40, "spitter": 10, "brute": 20 } },
+        { "wave": 8, "label": "母巢", "spawnCount": 310, "durationSec": 60, "mix": { "walker": 185, "runner": 55, "climber": 35, "spitter": 20, "brute": 14, "hive": 1 } }
+      ]
+    },
+    {
+      "act": 3,
+      "name": "第三幕·母巢",
+      "waves": [
+        { "wave": 9, "label": "潮涌", "spawnCount": 340, "durationSec": 55, "mix": { "walker": 200, "runner": 70, "climber": 50, "spitter": 20 } },
+        { "wave": 10, "label": "壮尸潮", "spawnCount": 380, "durationSec": 60, "mix": { "walker": 200, "runner": 70, "climber": 50, "spitter": 35, "brute": 25 } },
+        { "wave": 11, "label": "围城", "spawnCount": 420, "durationSec": 60, "mix": { "walker": 225, "runner": 80, "climber": 55, "spitter": 30, "brute": 30 } },
+        { "wave": 12, "label": "攻墙巨像", "spawnCount": 460, "durationSec": 70, "mix": { "walker": 258, "runner": 80, "climber": 60, "spitter": 30, "brute": 30, "hive": 1, "colossus": 1 } }
+      ]
+    }
+  ]
+}

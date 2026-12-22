@@ -1,0 +1,102 @@
+{
+  "types": [
+    {
+      "id": "walker",
+      "name": "行尸",
+      "tier": "regular",
+      "hp": 12,
+      "speed": 360,
+      "mass": 1,
+      "scrap": 1,
+      "clearDamage": 1.0,
+      "sprite": { "width": 180, "height": 324 },
+      "ability": "基础单位，填充尸山"
+    },
+    {
+      "id": "runner",
+      "name": "疾行者",
+      "tier": "regular",
+      "hp": 8,
+      "speed": 828,
+      "mass": 1,
+      "scrap": 1,
+      "clearDamage": 1.0,
+      "sprite": { "width": 180, "height": 324 },
+      "ability": "奔跑前进，攀爬速度 ×1.5"
+    },
+    {
+      "id": "climber",
+      "name": "攀墙者",
+      "tier": "regular",
+      "hp": 16,
+      "speed": 468,
+      "climbSpeed": 324,
+      "mass": 1,
+      "scrap": 2,
+      "clearDamage": 1.0,
+      "sprite": { "width": 180, "height": 324 },
+      "ability": "不进尸山，直接沿铁丝网翻墙（108 像素/秒），落入墙内计入失守"
+    },
+    {
+      "id": "spitter",
+      "name": "喷吐者",
+      "tier": "regular",
+      "hp": 24,
+      "speed": 252,
+      "stopDistancePx": 4320,
+      "mass": 2,
+      "scrap": 3,
+      "clearDamage": 1.0,
+      "sprite": { "width": 180, "height": 324 },
+      "ability": "停在距墙 1440 像素处，每 3.5 秒使 1 个随机武器位停用 3 秒；不进尸山"
+    },
+    {
+      "id": "brute",
+      "name": "壮尸",
+      "tier": "regular",
+      "hp": 160,
+      "speed": 216,
+      "mass": 4,
+      "scrap": 6,
+      "clearDamage": 0.5,
+      "sprite": { "width": 288, "height": 468 },
+      "ability": "清算只打掉 50% 最大生命；倒下时原地补 4 格尸山"
+    },
+    {
+      "id": "butcher",
+      "name": "屠夫",
+      "tier": "boss",
+      "hp": 450,
+      "speed": 252,
+      "mass": 8,
+      "scrap": 30,
+      "clearDamage": 0.35,
+      "sprite": { "width": 504, "height": 720 },
+      "ability": "第一幕首领；免疫击退，清算只打掉 35% 最大生命"
+    },
+    {
+      "id": "hive",
+      "name": "母巢",
+      "tier": "boss",
+      "hp": 900,
+      "speed": 180,
+      "mass": 12,
+      "scrap": 45,
+      "clearDamage": 0.25,
+      "sprite": { "width": 540, "height": 792 },
+      "ability": "第二幕首领；每 5 秒产 2 只行尸，死亡时释放 6 只疾行者"
+    },
+    {
+      "id": "colossus",
+      "name": "攻墙巨像",
+      "tier": "boss",
+      "hp": 1600,
+      "speed": 144,
+      "mass": 20,
+      "scrap": 80,
+      "clearDamage": 0.2,
+      "sprite": { "width": 648, "height": 936 },
+      "ability": "第三幕首领；抵墙后每 6 秒砸墙一次，强制 2 只行尸翻入墙内"
+    }
+  ]
+}

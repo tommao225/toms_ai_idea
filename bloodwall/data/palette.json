@@ -1,0 +1,44 @@
+{
+  "background": ["#121411", "#1c1f1a", "#2a2e27", "#3a3e35"],
+  "zombie": ["#4a5444", "#616d58", "#7c876a", "#999f82"],
+  "structure": ["#3d3f3b", "#585b55", "#7c8077"],
+  "weapon": ["#46552a", "#647538", "#85984a", "#a9b96c"],
+  "gunmetal": ["#2f302e", "#4a4c48", "#6a6d68", "#959892"],
+  "brass": ["#8a6a32", "#c49446", "#e8c98a"],
+  "items": {
+    "medkit": ["#f2eee4", "#c8323f"],
+    "shield": ["#3f6f8f", "#e8e4d8", "#c49446"]
+  },
+  "blood": {
+    "dark": "#5a1420",
+    "mid": "#8f1d2b",
+    "bright": "#c8323f",
+    "mist": "#e06068"
+  },
+  "ui": {
+    "text": "#dedcd0",
+    "muted": "#8b897c",
+    "panel": "#121310",
+    "accent": "#c49446",
+    "gauge": "#c8322f",
+    "gaugeDim": "#6a1a1d",
+    "gaugeTrack": "#231a18"
+  },
+  "flash": "#fff4de",
+  "bloodFx": {
+    "flashFrames": 2,
+    "mistFrames": 8,
+    "sprayFrames": 20,
+    "mistPerKill": 2,
+    "sprayPerKill": 1,
+    "particleCap": 2400,
+    "stainRetainWaves": 2,
+    "maxStainCoverage": 0.35,
+    "readableAfterFrames": 8,
+    "particlePx": {
+      "mist": [18, 36],
+      "spray": [18, 54],
+      "stain": [18, 72]
+    }
+  }
+}
