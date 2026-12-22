@@ -34,7 +34,12 @@ docs/
 │  │  ├─ feature/
 │  │  └─ refactor/
 │  └─ reviews/
-└─ inkblade/
+├─ inkblade/
+└─ bloodwall/
+   ├─ README.md
+   ├─ adr/
+   └─ plans/
+      └─ feature/
 ```
 
 - 根目录放仓库级文档，文件名前加类型；项目文档放 `docs/<项目>/`，里面再按类型分目录。
@@ -135,3 +140,4 @@ related: [ADR-0001]
 |---|---|---|
 | films | [docs/films](films/README.md) | 原型转生产（进行中） |
 | inkblade | [docs/inkblade](inkblade/README.md) | 书法档案站立项（进行中，MVP 已跑通） |
+| bloodwall | [docs/bloodwall](bloodwall/README.md) | 立项与首个可玩版本（已确认，待 W0 开工） |

@@ -31,6 +31,7 @@ mkdir -p ~/VSCodeProjects/新项目
 |---|---|---|
 | `films/` | 电影榜单导航站（按口径的前 100 部 + 打卡 + 奖项维度） | `films/README.md` |
 | `inkblade/` | 书法档案站（站点 MVP 已跑通） | `inkblade/README.md` |
+| `bloodwall/` | 2D 侧视剖面、细粒度像素的现代军事肉鸽塔防（设计完成，待 W0 开工） | `bloodwall/README.md` |
 
 专题目录里的代码与数据只在各自目录内增长；根目录只放通用工具（`scripts/`、`templates/`、`serve.cmd`）与规则（`AGENTS.md`、`.dsh/`）。
 
@@ -50,7 +51,7 @@ serve.cmd <项目> stop           # 也可以 status / logs / restart
 
 ## 公共文档
 
-一次改动怎么发生、为什么这么选，放 `docs/`：仓库级在根下，项目级在 `docs/<项目>/`；项目现在的事实与使用说明仍留在项目自己的文档目录。规则和索引见 `docs/README.md`，各项目索引见 `docs/films/README.md` 与 `docs/inkblade/README.md`。
+一次改动怎么发生、为什么这么选，放 `docs/`：仓库级在根下，项目级在 `docs/<项目>/`；项目现在的事实与使用说明仍留在项目自己的文档目录。规则和索引见 `docs/README.md`，各项目索引见 `docs/films/README.md`、`docs/inkblade/README.md` 与 `docs/bloodwall/README.md`。
 
 ## 内容分级
 
