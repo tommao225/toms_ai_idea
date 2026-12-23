@@ -1,41 +1,247 @@
 {
   "currencies": {
-    "scrap": { "name": "废料", "scope": "run", "note": "局内货币，波次结束清空，不带出局外" },
-    "crystal": { "name": "血晶", "scope": "meta", "note": "局外货币，只在单局结算时发放" }
+    "scrap": {
+      "name": "废料",
+      "scope": "run",
+      "note": "局内货币，波次结束毁灭，不带出局外"
+    },
+    "crystal": {
+      "name": "血晶",
+      "scope": "meta",
+      "note": "局外货币，只在单局结算时发放"
+    }
   },
-  "startingLoadout": ["mg", "shotgun"],
+  "startingLoadout": [
+    "mg",
+    "shotgun"
+  ],
   "basePool": {
-    "weapons": ["mg", "shotgun", "ciws", "flamer", "mortar", "laser"],
+    "weapons": [
+      "mg",
+      "shotgun",
+      "ciws",
+      "flamer",
+      "mortar",
+      "laser"
+    ],
     "systemMods": []
   },
   "upgrade": {
     "currency": "scrap",
     "maxLevel": 3,
-    "costs": [30, 70]
+    "costs": [
+      30,
+      70
+    ]
   },
   "draft": {
     "options": 3,
+    "structure": [
+      "weapon",
+      "mod",
+      "supply"
+    ],
     "sources": [
-      "基础池内未拥有的武器",
-      "已解锁的重武器（第 3 波后的军需起进入池子）",
-      "已拥有武器的改装",
-      "已解锁的系统插件",
-      "补给（+40 废料 或 +25% 蓄压 = 75 格）"
+      "武器位：基础池内未拥有的武器（蓝）或已解锁且到入场时点的绝境武器（橙）",
+      "改装位：已拥有武器的改装 + 已解锁的毁灭协议（蓝/紫/橙）",
+      "补给位：+40 废料 或 +25% 毁灭充能进度（固定蓝）"
     ],
     "heavyEntryWave": 3,
-    "maxHeavyOwned": 2,
-    "reroll": { "base": 15, "step": 10, "firstFreePerk": "reroll_first_free", "discountPerk": "shop_discount_10" }
+    "maxHeavyOwned": 3,
+    "reroll": {
+      "base": 15,
+      "step": 10,
+      "firstFreePerk": "reroll_first_free",
+      "discountPerk": "shop_discount_10"
+    }
+  },
+  "carryItems": {
+    "sealedClear": {
+      "id": "sealed_clear",
+      "name": "封存毁灭",
+      "tier": "orange",
+      "unique": true,
+      "scope": "meta",
+      "consumable": true,
+      "inNormalPool": false,
+      "shopBuyable": false,
+      "crystalBuyable": false,
+      "inventoryCap": 1,
+      "acquire": {
+        "channel": "victorySettlement",
+        "atWave": 12,
+        "requireVictory": true,
+        "requireClearsUsed": 0,
+        "requireChargesFull": true,
+        "requireContractLevelMin": 5,
+        "forbidCarriedInRun": true,
+        "maxPerSettlement": 1,
+        "note": "只在第 12 波通关结算发放：本局未携带、整局 0 次毁灭、结算时毁灭充能满档、围城契约 ≥5 级；每次最多 1 张，库存已有 1 张则不再产出"
+      },
+      "use": {
+        "timing": "开局前选择携带，入场即消耗",
+        "startingCharges": 1,
+        "capIncrease": 0,
+        "capStillMaxCharges": true,
+        "cannotEarnNextSealThisRun": true,
+        "note": "带入的 1 次占本局上限（不提高 clearDef.maxCharges）；携带局使用毁灭（含带入的这次）计入 clearsUsed，且该局不再产出封存毁灭"
+      }
+    }
+  },
+  "rarity": {
+    "tiers": [
+      {
+        "id": "blue",
+        "order": 1,
+        "name": "制式",
+        "palette": "rarity.blue",
+        "frame": "single",
+        "note": "基础武器、功能型小改装、补给"
+      },
+      {
+        "id": "purple",
+        "order": 2,
+        "name": "特制",
+        "palette": "rarity.purple",
+        "frame": "double",
+        "note": "中坚改装与毁灭协议"
+      },
+      {
+        "id": "orange",
+        "order": 3,
+        "name": "原型",
+        "palette": "rarity.orange",
+        "frame": "notched",
+        "note": "绝境武器、质变改装、核心协议与全局 buff"
+      }
+    ],
+    "weaponSlot": {
+      "heavyByOwned": [
+        {
+          "owned": 0,
+          "orangePct": 100
+        },
+        {
+          "owned": 1,
+          "orangePct": 60
+        },
+        {
+          "owned": 2,
+          "orangePct": 10
+        },
+        {
+          "owned": 3,
+          "orangePct": 0
+        }
+      ],
+      "note": "武器位默认出蓝持续武器；绝境武器已解锁且已过第 3 波时按当前已拥有绝境武器数判定是否改为橙绝境武器：0 把 100% 必出（每局至少 1 把）、1 把 60% 出第二把（较高）、2 把 10% 出第三把（较小）、3 把后不再出；第三把不设保底"
+    },
+    "modSlot": {
+      "byAct": [
+        {
+          "act": 1,
+          "blue": 70,
+          "purple": 26,
+          "orange": 4
+        },
+        {
+          "act": 2,
+          "blue": 60,
+          "purple": 31,
+          "orange": 9
+        },
+        {
+          "act": 3,
+          "blue": 50,
+          "purple": 36,
+          "orange": 14
+        }
+      ],
+      "note": "从已拥有武器对应的改装 + 已解锁毁灭协议中按牌面稀有度抽取；目标档位池空则降一档"
+    },
+    "bossLoot": {
+      "waves": [
+        4,
+        8
+      ],
+      "slots": [
+        "mod",
+        "system",
+        "supplyPack"
+      ],
+      "weights": {
+        "purple": 65,
+        "orange": 35
+      },
+      "supplyPack": {
+        "tier": "blue",
+        "scrap": 60,
+        "chargePct": 25
+      },
+      "guarantee": "每次至少 1 张紫及以上，改装/毁灭协议格不出蓝（第 12 波后直接结算，不出战利品）"
+    },
+    "globalBuffs": {
+      "tier": "orange",
+      "inNormalPool": false,
+      "dropFrom": "bossLoot",
+      "chancePct": 10,
+      "secondChancePct": 20,
+      "maxPerRun": 1,
+      "note": "全局 buff 只在第 4、8 波首领战利品的橙位替换出现：第一次 10%，未出则第二次 20%；不进入三选一与商店，每局最多 1 张",
+      "items": []
+    },
+    "pity": {
+      "orange": {
+        "afterNonOrangeOffers": 6,
+        "note": "连续 6 张非橙（三选一与首领战利品都计）后，下一次三选一或首领战利品必含 1 张橙；只要出现橙即清零"
+      },
+      "purple": {
+        "afterAllBlueDrafts": 2,
+        "note": "连续 2 次三选一全是蓝（含补给），下一次三选一的改装位至少紫"
+      },
+      "noDuplicate": true,
+      "noDuplicateNote": "同一组三选一不出重复物品；已拥有的武器、改装、毁灭协议不再进入池"
+    }
   },
   "shop": {
     "offers": 3,
-    "price": { "weapon": 90, "mod": 50, "charge": 40 },
+    "slots": [
+      "weapon",
+      "mod",
+      "charge"
+    ],
+    "priceByTier": {
+      "weapon": {
+        "blue": 90,
+        "orange": 150
+      },
+      "mod": {
+        "blue": 50,
+        "purple": 70,
+        "orange": 110
+      },
+      "charge": {
+        "blue": 40
+      }
+    },
     "chargeGainPct": 25,
-    "discountPerk": "shop_discount_10"
+    "discountPerk": "shop_discount_10",
+    "weightsFrom": "rarity.modSlot.byAct",
+    "actEndFloor": "第 4、8 波后的商店改装格至少紫（第 12 波后直接结算，无商店）；商店不设独立保底"
   },
   "scrap": {
     "perKill": "见 enemies.json 的 scrap 字段，击杀后自动拾取",
-    "waveClear": { "base": 10, "perWave": 2, "formula": "10 + 2 × 已通过波数" },
-    "clearCombo": { "stepKills": 50, "stepBonus": 0.25, "maxMultiplier": 2.0, "appliesTo": "clear" }
+    "waveClear": {
+      "base": 10,
+      "perWave": 2,
+      "formula": "10 + 2 × 已通过波数"
+    },
+    "clearCombo": {
+      "stepKills": 50,
+      "stepBonus": 0.25,
+      "maxMultiplier": 2.0,
+      "appliesTo": "clear"
+    }
   },
   "crystal": {
     "name": "血晶",
@@ -47,71 +253,163 @@
       "perBossKill": 5,
       "victoryBonus": 30
     },
-    "formula": "floor(波次×2 + floor(击杀÷100)×1 + floor(单次最大清算÷100)×10 + 首领击杀×5 + 通关×30) × 威胁倍率 × (1 + 血晶亲和)",
+    "formula": "floor(波次×2 + floor(击杀÷100)×1 + floor(单次最大毁灭÷100)×10 + 首领击杀×5 + 通关×30) × 围城倍率 × (1 + 血晶提纯)",
     "gainBuff": "crystal_refine",
     "firstTimeMilestones": [
-      { "id": "first_act1", "name": "首次通过第一幕", "crystal": 20 },
-      { "id": "first_clear_300", "name": "首次单次清算 ≥300 只", "crystal": 20 },
-      { "id": "first_win", "name": "首次通关", "crystal": 50 }
+      {
+        "id": "first_act1",
+        "name": "首次通过第一幕",
+        "crystal": 20
+      },
+      {
+        "id": "first_clear_300",
+        "name": "首次单次毁灭 ≥300 只",
+        "crystal": 20
+      },
+      {
+        "id": "first_win",
+        "name": "首次通关",
+        "crystal": 50
+      }
     ]
   },
   "meta": {
     "currency": "crystal",
-    "note": "只解锁内容、起跑线、容错与收益类增益；武器等级、伤害、射速、清算伤害与血量永远只在局内成长",
+    "note": "只解锁内容、起跑线、容错与收益类增益；武器等级、伤害、射速、毁灭伤害与血量永远只在局内成长",
     "weaponBlueprints": [
-      { "id": "missile", "name": "导弹", "order": 1, "cost": 120 },
-      { "id": "metalstorm", "name": "金属风暴", "order": 2, "cost": 160 },
-      { "id": "lasercannon", "name": "激光炮", "order": 3, "cost": 200 }
+      {
+        "id": "missile",
+        "name": "导弹",
+        "order": 1,
+        "cost": 120
+      },
+      {
+        "id": "metalstorm",
+        "name": "金属风暴",
+        "order": 2,
+        "cost": 160
+      },
+      {
+        "id": "lasercannon",
+        "name": "激光炮",
+        "order": 3,
+        "cost": 200
+      }
     ],
     "systemMods": [
-      { "id": "sys_chain", "cost": 70 },
-      { "id": "sys_aftershock", "cost": 90 },
-      { "id": "sys_bloodtax", "cost": 80 },
-      { "id": "sys_frost", "cost": 80 },
-      { "id": "sys_fortify", "cost": 100 },
-      { "id": "sys_immolate", "cost": 120 }
+      {
+        "id": "sys_chain",
+        "cost": 70
+      },
+      {
+        "id": "sys_aftershock",
+        "cost": 90
+      },
+      {
+        "id": "sys_bloodtax",
+        "cost": 80
+      },
+      {
+        "id": "sys_frost",
+        "cost": 80
+      },
+      {
+        "id": "sys_fortify",
+        "cost": 100
+      },
+      {
+        "id": "sys_immolate",
+        "cost": 120
+      }
     ],
     "buffs": [
       {
         "id": "drill_manual",
         "name": "演练手册",
-        "stat": "startingGauge",
-        "levels": [40, 80, 120],
-        "costs": [40, 70, 110],
-        "effect": "开局蓄压 +40/80/120 格"
+        "stat": "startingChargeKills",
+        "levels": [
+          150,
+          300,
+          450
+        ],
+        "costs": [
+          40,
+          70,
+          110
+        ],
+        "effect": "开局毁灭充能进度 +150/300/450 击杀（不直接给毁灭次数）"
       },
       {
         "id": "scrap_workshop",
         "name": "拆解车间",
         "stat": "startingScrap",
-        "levels": [25, 50, 75],
-        "costs": [40, 70, 100],
+        "levels": [
+          25,
+          50,
+          75
+        ],
+        "costs": [
+          40,
+          70,
+          100
+        ],
         "effect": "开局废料 +25/50/75"
       },
       {
         "id": "breach_brace",
         "name": "应急加固",
         "stat": "breachHoldBonusSec",
-        "levels": [0.5, 1.0, 1.5],
-        "costs": [60, 100, 140],
+        "levels": [
+          0.5,
+          1.0,
+          1.5
+        ],
+        "costs": [
+          60,
+          100,
+          140
+        ],
         "effect": "失守计时 +0.5/1/1.5 秒"
       },
       {
         "id": "crystal_refine",
-        "name": "血晶亲和",
+        "name": "血晶提纯",
         "stat": "crystalGainPct",
-        "levels": [10, 20, 30],
-        "costs": [50, 80, 120],
+        "levels": [
+          10,
+          20,
+          30
+        ],
+        "costs": [
+          50,
+          80,
+          120
+        ],
         "effect": "结算血晶 +10%/20%/30%"
       }
     ],
     "perks": [
-      { "id": "reroll_first_free", "name": "军需官门路", "cost": 60, "effect": "每局第一次重抽免费" },
-      { "id": "shop_discount_10", "name": "内部渠道", "cost": 90, "effect": "军需商店与重抽价格 -10%" },
-      { "id": "emergency_seal", "name": "应急封堵", "cost": 180, "effect": "每局一次：失守判定时改为清空墙内僵尸，不判负" }
+      {
+        "id": "reroll_first_free",
+        "name": "军需官门路",
+        "cost": 60,
+        "effect": "每局第一次重抽免费"
+      },
+      {
+        "id": "shop_discount_10",
+        "name": "内部渠道",
+        "cost": 90,
+        "effect": "军需商店与重抽价格 -10%"
+      },
+      {
+        "id": "emergency_seal",
+        "name": "应急封堵",
+        "cost": 180,
+        "effect": "每局一次：失守判定时改为毁灭墙内僵尸，不判负"
+      }
     ],
     "contracts": {
-      "name": "威胁契约",
+      "name": "围城契约",
       "unlock": "首次通关后",
       "effect": "每级使出怪数 +10%、首领生命 +15%，血晶收益 ×(1 + 0.15×级)；最高 10 级"
     }

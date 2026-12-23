@@ -1,7 +1,8 @@
-import { geo, muzzleOffset, normalSlots, specialSlots, weaponDefs, weaponRadius } from './config';
+import { enemyDefs, geo, muzzleOffset, normalSlots, specialSlots, weaponDefs, weaponRadius } from './config';
 import { K } from './config';
 import type { Weapon, WeaponKind, Zombie } from './types';
 import type { World } from './world';
+import { applyWeaponStats } from './weaponStats';
 
 function def(id: string) {
   const d = weaponDefs[id];
@@ -9,10 +10,9 @@ function def(id: string) {
   return d;
 }
 
-function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean): Weapon {
+function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean, level = 1, mods: string[] = []): Weapon {
   const d = def(id);
-  const cdMax = heavy ? (d.cooldown ?? 10) : (d.cooldown ?? (d.fireRate ? 1 / d.fireRate : 0.1));
-  return {
+  const wp: Weapon = {
     id,
     name: d.name,
     kind,
@@ -23,7 +23,7 @@ function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean
     minRange: id === 'mortar' ? geo.range.mortarMin : 0,
     timer: 0.15 + Math.random() * 0.1,
     cd: 0,
-    cdMax,
+    cdMax: 1,
     flash: 0,
     aimX: 0,
     aimY: 0,
@@ -32,17 +32,34 @@ function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean
     yell: 0,
     disabled: 0,
     heat: 0,
+    level,
+    mods: [...mods],
+    dmg: 0,
+    dps: 0,
+    pierce: 1,
+    maxTargets: 1,
+    radius: 0,
+    salvo: 0,
+    rounds: 0,
+    burstDur: 0,
+    rampMax: 1,
+    rampSec: 3,
+    knock: 0,
+    burnDur: 0,
+    shots: 0,
   };
+  applyWeaponStats(wp);
+  return wp;
 }
 
 /**
- * 普通武器（最多 12 座，墙内四层甲板 × 3 槽）与特殊武器（最多 2 座，庇护所屋顶）分开放置。
- * demo 配置：
- * - 顶层：近防炮 / 激光塔 / 机枪塔
- * - 次层：机枪塔 / 霰弹枪塔 / 喷火塔
- * - 第三层：迫击炮塔 / 霰弹枪塔 / 空槽
- * - 底层：机枪塔 / 空槽 / 空槽
- * - 屋顶特殊位：导弹（另一座特殊位留空，只显示底座）
+ * 武器（最多 12 座，墙内四层甲板 × 3 槽）与重器（最多 3 座，庇护所屋顶）分开放置。
+ * demo 配置（四层从四楼到一楼都放武器）：
+ * - 四楼：近防炮 / 激光塔 / 机枪塔
+ * - 三楼：机枪塔 / 霰弹枪塔 / 喷火塔
+ * - 二楼：迫击炮塔 / 霰弹枪塔 / 空槽
+ * - 一楼：机枪塔 / 空槽 / 空槽
+ * - 屋顶重器位：激光炮 / 金属风暴 / 导弹（三把同时在场）
  */
 export function createWeapons(): Weapon[] {
   return [
@@ -57,13 +74,20 @@ export function createWeapons(): Weapon[] {
     make('mg', 'normal', normalSlots[9].x, normalSlots[9].y, false),
     createHeavy('lasercannon', 0),
     createHeavy('metalstorm', 1),
+    createHeavy('missile', 2),
   ];
 }
 
-/** 造一座大杀器放在指定屋顶特殊位（demo 切换展示用） */
-export function createHeavy(id: string, slotIndex = 0): Weapon {
+/** 造一座绝境武器放在指定屋顶重器位 */
+export function createHeavy(id: string, slotIndex = 0, level = 1, mods: string[] = []): Weapon {
   const slot = specialSlots[Math.max(0, Math.min(specialSlots.length - 1, slotIndex))];
-  return make(id, 'special', slot.x, slot.y, true);
+  return make(id, 'special', slot.x, slot.y, true, level, mods);
+}
+
+/** 造一座武器放在墙内指定武器位（按 normalSlots 顺序） */
+export function createNormal(id: string, slotIndex = 0, level = 1, mods: string[] = []): Weapon {
+  const slot = normalSlots[Math.max(0, Math.min(normalSlots.length - 1, slotIndex))];
+  return make(id, 'normal', slot.x, slot.y, false, level, mods);
 }
 
 export function muzzlePos(wp: Weapon): { x: number; y: number } {
@@ -71,16 +95,32 @@ export function muzzlePos(wp: Weapon): { x: number; y: number } {
   return { x: wp.x + off.dx, y: wp.y + off.dy };
 }
 
-/** 目标点是否落在武器的杀伤范围内：普通武器为右侧扇形，迫击炮扣掉内径；大杀器为全屏 */
+/** 目标点是否落在武器的攻击范围内：武器为以炮口为圆心的完整圆形，迫击炮扣掉内径成完整环形；绝境武器为全屏 */
 export function inWeaponRange(wp: Weapon, x: number, y: number): boolean {
   if (wp.kind === 'special') return x >= 0 && x <= geo.W && y >= 0 && y <= geo.H;
   const m = muzzlePos(wp);
-  const dx = x - m.x;
-  if (dx < 0) return false;
-  const d = Math.hypot(dx, y - m.y);
+  const d = Math.hypot(x - m.x, y - m.y);
   if (d > wp.reach) return false;
   if (d < wp.minRange) return false;
   return true;
+}
+
+/**
+ * 僵尸对关卡失守的威胁评分（越高越该先打）：
+ * - 移动速度：以行尸 360 为基准折算 30 分，速度越快分越高（疾行者 40.5、狂奔者 72、攀墙者 39）；
+ * - 可翻墙（攀墙者 kind=climber）：+90 分，优先清楚；
+ * - 正沿墙面上爬（state=wallclimb）：再 +150 分，马上翻入墙内；
+ * - 在尸山坡面向上爬（state=climb）：+20 分，更接近山顶溢出；
+ * - 已翻入墙内（state=inside）：+220 分，直接计入失守倒计时。
+ */
+export function threatScore(z: Zombie): number {
+  const base = enemyDefs.walker?.speed ?? 360;
+  let score = (z.speed / base) * 30;
+  if (z.kind === 'climber') score += 90;
+  if (z.state === 'wallclimb') score += 150;
+  else if (z.state === 'climb') score += 20;
+  if (z.state === 'inside') score += 220;
+  return score;
 }
 
 interface Target {
@@ -90,47 +130,30 @@ interface Target {
   z?: Zombie;
 }
 
-/** 各武器会顺手打行走僵尸的概率；其余时候都用来削尸山 */
-const WALKER_PROB: Record<string, number> = {
-  mg: 0.05,
-  laser: 0.05,
-  mortar: 0.08,
-  shotgun: 0.26,
-  ciws: 0.22,
-  flamer: 0.28,
-};
-
+/**
+ * 自动武器统一索敌：在自身完整圆形/环形射程内，优先锁定威胁评分最高的僵尸
+ * （已入墙 / 正在爬墙 / 可翻墙的攀墙者 / 移动速度更快者；同分取离炮口最近的一只，行走/攀墙/爬坡/墙内一视同仁）；
+ * 射程内一只僵尸都没有时，才退回去削射程内最高的几列尸山。
+ */
 export function pickTarget(w: World, wp: Weapon): Target | null {
-  // 1) 正在翻墙的攀墙者最优先处理；一旦落进墙内就不再是武器目标
-  let urgent: Zombie | null = null;
+  const m = muzzlePos(wp);
+  let best: Zombie | null = null;
+  let bestScore = -Infinity;
+  let bestD = Infinity;
   for (const z of w.zombies) {
-    if (z.state !== 'wallclimb') continue;
-    if (!inWeaponRange(wp, z.x, z.y - 18)) continue;
-    if (!urgent || z.y < urgent.y) urgent = z;
-  }
-  if (urgent) return { x: urgent.x, y: urgent.y - 18, z: urgent };
-
-  // 1.5) 近防炮优先清已经翻进墙内的僵尸（最靠近庇护所的那只）
-  if (wp.id === 'ciws') {
-    let inside: Zombie | null = null;
-    for (const z of w.zombies) {
-      if (z.state !== 'inside') continue;
-      if (!inWeaponRange(wp, z.x, z.y - 18)) continue;
-      if (!inside || z.x < inside.x) inside = z;
+    const py = z.y - 18;
+    if (!inWeaponRange(wp, z.x, py)) continue;
+    const score = threatScore(z);
+    const d = Math.hypot(z.x - m.x, py - m.y);
+    if (score > bestScore || (score === bestScore && d < bestD)) {
+      bestScore = score;
+      bestD = d;
+      best = z;
     }
-    if (inside) return { x: inside.x, y: inside.y - 18, z: inside };
   }
+  if (best) return { x: best.x, y: best.y - 18, z: best };
 
-  // 2) 扇形射程内的行走僵尸：随机挑一只，不集火墙脚那一只，保证总有人漏过去垒尸山
-  const walkers = w.zombies.filter(
-    (z) => z.state === 'walk' && z.x > geo.wallOuterX - 6 && inWeaponRange(wp, z.x, z.y - 18),
-  );
-  if (walkers.length > 0 && Math.random() < (WALKER_PROB[wp.id] ?? 0.4)) {
-    const z = walkers[Math.floor(Math.random() * walkers.length)];
-    return { x: z.x, y: z.y - 18, z };
-  }
-
-  // 3) 主目标：射程内最高的几列尸山表层（削顶）
+  // 射程内没有僵尸：削射程内最高的几列尸山表层（削顶）
   const cols: number[] = [];
   for (let i = 0; i < geo.maxCols; i++) {
     if (w.pile.heights[i] <= 0) continue;
@@ -245,7 +268,6 @@ function coneTargets(w: World, wp: Weapon, aimX: number, aimY: number, halfAngle
   };
   const hits: Hit[] = [];
   for (const z of w.zombies) {
-    if (z.state === 'inside') continue;
     const proj = projInCone(z.x, z.y - 18);
     if (proj >= 0) hits.push({ z, proj });
   }
@@ -284,44 +306,73 @@ function lineTargets(w: World, wp: Weapon, aimX: number, aimY: number, halfWidth
   return hits;
 }
 
+/** 射程内按威胁评分从高到低（同分取更近）的 n 只僵尸（可排除某只），供双联/穿甲等追加目标使用 */
+function nearestZombies(w: World, wp: Weapon, n: number, exclude?: Zombie): Zombie[] {
+  const m = muzzlePos(wp);
+  const list: { z: Zombie; d: number; score: number }[] = [];
+  for (const z of w.zombies) {
+    if (z === exclude) continue;
+    if (!inWeaponRange(wp, z.x, z.y - 18)) continue;
+    list.push({ z, d: Math.hypot(z.x - m.x, z.y - 18 - m.y), score: threatScore(z) });
+  }
+  list.sort((a, b) => b.score - a.score || a.d - b.d);
+  return list.slice(0, n).map((x) => x.z);
+}
+
+/** 射程内高度最高的 n 列（跳过 skip 列） */
+function highestCols(w: World, wp: Weapon, n: number, skip: number[] = []): number[] {
+  const cols: number[] = [];
+  for (let i = 0; i < geo.maxCols; i++) {
+    if (skip.includes(i) || w.pile.heights[i] <= 0) continue;
+    const cx = w.pile.columnX(i);
+    const cy = w.pile.topY(i) + 8;
+    if (!inWeaponRange(wp, cx, cy)) continue;
+    cols.push(i);
+  }
+  cols.sort((a, b) => w.pile.heights[b] - w.pile.heights[a]);
+  return cols.slice(0, n);
+}
+
 function updateLaser(w: World, wp: Weapon): void {
   wp.timer = 0.1;
-  const d = def('laser');
   const tgt = pickTarget(w, wp);
   if (!tgt) {
     wp.beamOn = false;
     wp.heat = Math.max(0, wp.heat - 0.04);
     return;
   }
+  const d = def('laser');
+  const kill = d.kill;
   wp.aimX = tgt.x;
   wp.aimY = tgt.y;
   wp.beamOn = true;
   wp.flash = 0.18;
-  // 持续照射同一目标时蓄热：伤害从 1 倍线性升到 rampMax 倍
-  const rampSec = Math.max(0.1, d.rampSeconds ?? 3);
-  const rampMax = d.rampMax ?? 2;
-  wp.heat = Math.min(1, wp.heat + 0.1 / rampSec);
-  const dmg = (d.dps ?? 14) * 0.1 * (1 + (rampMax - 1) * wp.heat);
-  // 穿透攻击·直线：沿光束方向命中带内目标（僵尸与尸山列混排），最多穿透 pierce 个
-  const kill = d.kill;
+  wp.heat = Math.min(1, wp.heat + 0.1 / Math.max(0.1, wp.rampSec));
+  const dmg = wp.dps * 0.1 * (1 + (wp.rampMax - 1) * wp.heat);
   const halfWidth = (kill.halfWidth ?? 162) * K;
   const hits = lineTargets(w, wp, tgt.x, tgt.y, halfWidth);
+  const pierce = wp.pierce;
+  const apply = (h: Hit, amount: number) => {
+    if (h.z) w.hitZombie(h.z, amount);
+    else if (h.col !== undefined) {
+      w.damagePile(h.col, amount);
+      if (wp.mods.includes('laser_split')) w.ignitePile(h.col, 1);
+    }
+  };
   if (hits.length > 0) {
-    const pierce = kill.pierceAll ? hits.length : Math.max(1, kill.pierce ?? 1);
-    for (const h of hits.slice(0, pierce)) {
-      if (h.z) w.hitZombie(h.z, dmg);
-      else if (h.col !== undefined) w.damagePile(h.col, dmg);
+    for (const h of hits.slice(0, pierce)) apply(h, dmg);
+    // 折射棱镜：同一光束再分给带内后两个目标，各 65% 伤害
+    if (wp.mods.includes('laser_split')) {
+      for (const h of hits.slice(pierce, pierce + 2)) apply(h, dmg * 0.65);
     }
   } else if (tgt.col !== undefined) {
-    // 兜底：目标列一定与光束带相交，正常不会走到这里
     w.damagePile(tgt.col, dmg);
   }
 }
 
 function updateFlamer(w: World, wp: Weapon): void {
   wp.timer = 0.1;
-  const d = def('flamer');
-  const kill = d.kill;
+  const kill = def('flamer').kill;
   const tgt = pickTarget(w, wp);
   if (!tgt) {
     wp.beamOn = false;
@@ -331,17 +382,131 @@ function updateFlamer(w: World, wp: Weapon): void {
   wp.aimY = tgt.y;
   wp.beamOn = true;
   wp.flash = 0.16;
-  const tick = (d.dps ?? 15) * 0.1;
-  const burn = kill.burnSeconds ?? 4;
-  // 范围攻击·扇形：锥形内最多 maxTargets 个目标（僵尸与尸山列同一套判定、同一份伤害与燃烧）
+  const tick = wp.dps * 0.1;
+  const burn = wp.burnDur;
+  const dragon = wp.mods.includes('shotgun_dragon') || wp.mods.includes('flamer_napalm');
+  const white = wp.mods.includes('flamer_white');
   const targets = coneTargets(w, wp, tgt.x, tgt.y, kill.angleDeg ?? 12);
-  for (const h of targets.slice(0, kill.maxTargets ?? 3)) {
+  for (const h of targets.slice(0, wp.maxTargets)) {
     if (h.z) {
       w.hitZombie(h.z, tick);
       h.z.burn = Math.max(h.z.burn, burn);
     } else if (h.col !== undefined) {
       w.damagePile(h.col, tick);
       w.ignitePile(h.col, burn);
+      if (dragon || white) w.ignitePile(h.col, burn);
+      if (white) {
+        if (h.col > 0) w.ignitePile(h.col - 1, burn * 0.5);
+        if (h.col + 1 < geo.maxCols) w.ignitePile(h.col + 1, burn * 0.5);
+      }
+    }
+  }
+}
+
+function fireShotgun(w: World, wp: Weapon, tgt: Target): void {
+  wp.flash = 0.14;
+  wp.yell = 0.1;
+  wp.shots++;
+  const kill = def('shotgun').kill;
+  const total = wp.dmg * wp.pellets;
+  const slug = wp.mods.includes('shotgun_slug') && wp.shots % 4 === 0;
+  const push = (z: Zombie, kb: number) => {
+    if (z.kind === 'butcher') return;
+    if (z.state === 'walk' || z.state === 'inside') {
+      z.x = Math.min(geo.spawnX + 30, z.x + kb / Math.max(1, z.mass));
+    }
+  };
+  if (slug) {
+    // 独头弹：穿透 3 只并击退 2 格，不溅射
+    const hits = lineTargets(w, wp, tgt.x, tgt.y, 30);
+    for (const h of hits.slice(0, 3)) {
+      if (h.z) {
+        w.hitZombie(h.z, total);
+        push(h.z, geo.cell * 2);
+      } else if (h.col !== undefined) {
+        w.damagePile(h.col, total);
+      }
+    }
+    return;
+  }
+  const targets = coneTargets(w, wp, tgt.x, tgt.y, kill.angleDeg ?? 14);
+  const splash = kill.splash ?? 0.4;
+  const dragon = wp.mods.includes('shotgun_dragon');
+  targets.slice(0, wp.maxTargets).forEach((h, idx) => {
+    const dmg = idx === 0 ? total : total * splash;
+    if (h.z) {
+      w.hitZombie(h.z, dmg);
+      push(h.z, wp.knock);
+    } else if (h.col !== undefined) {
+      w.damagePile(h.col, dmg);
+      if (dragon) w.ignitePile(h.col, 4);
+    }
+  });
+}
+
+function fireMg(w: World, wp: Weapon, tgt: Target): void {
+  wp.flash = 0.07;
+  wp.yell = 0.05;
+  const dmg = wp.dmg;
+  const hit = (t: Target, amount: number) => {
+    if (t.z) {
+      w.hitZombie(t.z, amount);
+      if (wp.mods.includes('mg_incendiary') && Math.random() < 0.3) t.z.burn = Math.max(t.z.burn, 4);
+    } else if (t.col !== undefined) {
+      w.damagePile(t.col, amount);
+      if (wp.mods.includes('mg_incendiary') && Math.random() < 0.3) w.ignitePile(t.col, 4);
+    }
+  };
+  hit(tgt, dmg);
+  if (wp.mods.includes('mg_twin')) {
+    if (tgt.z) {
+      const z2 = nearestZombies(w, wp, 1, tgt.z)[0];
+      if (z2) hit({ x: z2.x, y: z2.y - 18, z: z2 }, dmg);
+      else if (tgt.col !== undefined) {
+        const c = highestCols(w, wp, 1, [tgt.col])[0];
+        if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
+      }
+    } else if (tgt.col !== undefined) {
+      const c = highestCols(w, wp, 1, [tgt.col])[0];
+      if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
+    }
+  }
+  if (wp.mods.includes('mg_ap')) {
+    if (tgt.z) {
+      for (const z2 of nearestZombies(w, wp, 2, tgt.z)) hit({ x: z2.x, y: z2.y - 18, z: z2 }, dmg);
+    } else if (tgt.col !== undefined) {
+      for (const c of highestCols(w, wp, 2, [tgt.col])) {
+        hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
+      }
+    }
+  }
+}
+
+function fireCiws(w: World, wp: Weapon, tgt: Target): void {
+  wp.flash = 0.05;
+  wp.yell = 0.03;
+  const hit = (t: Target, amount: number) => {
+    if (t.z) {
+      let d = amount;
+      if (wp.level >= 3 && (t.z.kind === 'climber' || t.z.state === 'inside')) d *= 2;
+      if (wp.mods.includes('ciws_du') && (t.z.kind === 'brute' || t.z.kind === 'butcher' || t.z.kind === 'hive' || t.z.kind === 'colossus')) d *= 1.5;
+      w.hitZombie(t.z, d);
+    } else if (t.col !== undefined) {
+      w.damagePile(t.col, wp.level >= 3 ? amount * 2 : amount);
+    }
+  };
+  hit(tgt, wp.dmg);
+  if (wp.mods.includes('ciws_twin')) {
+    if (tgt.z) {
+      const z2 = nearestZombies(w, wp, 1, tgt.z)[0];
+      if (z2) hit({ x: z2.x, y: z2.y - 18, z: z2 }, wp.dmg);
+      else if (tgt.col !== undefined) {
+        const c = highestCols(w, wp, 1, [tgt.col])[0];
+        if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, wp.dmg);
+      }
+    } else if (tgt.col !== undefined) {
+      const c = highestCols(w, wp, 1, [tgt.col])[0];
+      if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, wp.dmg);
     }
   }
 }
@@ -382,46 +547,24 @@ export function updateWeapons(w: World, dt: number): void {
     wp.aimX = tgt.x;
     wp.aimY = tgt.y;
     wp.timer = wp.cdMax;
-    const d = def(wp.id);
 
     if (wp.id === 'mortar') {
       wp.flash = 0.16;
       const m = muzzlePos(wp);
-      w.shootMortar(m.x, m.y, tgt.x, tgt.y);
-    } else if (wp.id === 'shotgun') {
-      wp.flash = 0.14;
-      wp.yell = 0.1;
-      const kill = d.kill;
-      const total = (d.damage ?? 1.3) * (d.pellets ?? 8);
-      // 范围攻击·扇形：锥形内最近的最多 maxTargets 个目标（僵尸或尸山列），主目标满额、其余按 splash 衰减
-      const targets = coneTargets(w, wp, tgt.x, tgt.y, kill.angleDeg ?? 14);
-      const maxT = kill.maxTargets ?? 4;
-      const splash = kill.splash ?? 0.4;
-      const kbBase = (kill.knockback ?? 108) * K;
-      targets.slice(0, maxT).forEach((h, idx) => {
-        const dmg = idx === 0 ? total : total * splash;
-        if (h.z) {
-          w.hitZombie(h.z, dmg);
-          if (h.z.kind !== 'butcher' && h.z.state === 'walk') {
-            h.z.x = Math.min(geo.spawnX + 30, h.z.x + kbBase / Math.max(1, h.z.mass));
-          }
-        } else if (h.col !== undefined) {
-          w.damagePile(h.col, dmg);
-        }
+      const cluster = wp.mods.includes('mortar_cluster');
+      w.shootMortar(m.x, m.y, tgt.x, tgt.y, {
+        radius: wp.radius,
+        damage: wp.dmg,
+        white: wp.mods.includes('mortar_white'),
+        stun: wp.mods.includes('mortar_stun'),
+        cluster,
       });
+    } else if (wp.id === 'shotgun') {
+      fireShotgun(w, wp, tgt);
     } else if (wp.id === 'ciws') {
-      wp.flash = 0.05;
-      wp.yell = 0.03;
-      const dmg = d.damage ?? 0.6;
-      if (tgt.z) w.hitZombie(tgt.z, dmg);
-      else if (tgt.col !== undefined) w.damagePile(tgt.col, dmg);
+      fireCiws(w, wp, tgt);
     } else {
-      // mg
-      wp.flash = 0.07;
-      wp.yell = 0.05;
-      const dmg = d.damage ?? 1.8;
-      if (tgt.z) w.hitZombie(tgt.z, dmg);
-      else if (tgt.col !== undefined) w.damagePile(tgt.col, dmg);
+      fireMg(w, wp, tgt);
     }
   }
 }

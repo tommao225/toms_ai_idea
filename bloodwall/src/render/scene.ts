@@ -67,9 +67,9 @@ function drawWeaponFlame(ctx: CanvasRenderingContext2D, x: number, y: number, t:
 }
 
 /**
- * 射程（可攻击范围）：普通武器为以炮口为圆心、只覆盖右侧半圆的扇形；迫击炮是环形（扣掉内径最小射程）；
- * 大杀器的射程是全屏（任意点都能瞄准），整块战场铺一层低饱和黄 20% 透明；实际杀伤半径另按各武器的杀伤形状局部结算。
- * 填充统一低饱和黄 20% 透明，外沿描一圈。
+ * 射程（可攻击范围）：武器为以炮口为圆心、360° 全向的完整圆形；迫击炮是完整环形（扣掉内径最小射程）；
+ * 绝境武器的射程是全屏（任意点都能瞄准），整块战场铺一层低饱和黄 20% 透明；实际杀伤半径另按各武器的杀伤形状局部结算。
+ * 填充统一低饱和黄 20% 透明，外沿（与环形内沿）描一圈。
  */
 function drawRange(ctx: CanvasRenderingContext2D, wp: Weapon): void {
   if (wp.kind === 'special') {
@@ -86,42 +86,30 @@ function drawRange(ctx: CanvasRenderingContext2D, wp: Weapon): void {
   const r = wp.reach;
   ctx.fillStyle = RANGE_FILL;
   ctx.beginPath();
+  ctx.arc(m.x, m.y, r, 0, Math.PI * 2, false);
   if (wp.minRange > 0) {
-    ctx.arc(m.x, m.y, r, -Math.PI / 2, Math.PI / 2, false);
-    ctx.arc(m.x, m.y, wp.minRange, Math.PI / 2, -Math.PI / 2, true);
-    ctx.closePath();
-  } else {
-    ctx.moveTo(m.x, m.y);
-    ctx.arc(m.x, m.y, r, -Math.PI / 2, Math.PI / 2, false);
-    ctx.closePath();
+    // 反向绕行的内圆在 nonzero 规则下挖出环形孔
+    ctx.moveTo(m.x + wp.minRange, m.y);
+    ctx.arc(m.x, m.y, wp.minRange, 0, Math.PI * 2, true);
   }
+  ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = RANGE_EDGE;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.arc(m.x, m.y, r, -Math.PI / 2, Math.PI / 2, false);
+  ctx.arc(m.x, m.y, r, 0, Math.PI * 2, false);
   ctx.stroke();
   if (wp.minRange > 0) {
     ctx.beginPath();
-    ctx.arc(m.x, m.y, wp.minRange, -Math.PI / 2, Math.PI / 2, false);
-    ctx.stroke();
-  }
-  // 上下两条径向边
-  ctx.strokeStyle = 'rgba(228,208,128,0.30)';
-  ctx.lineWidth = 2;
-  const r0 = wp.minRange > 0 ? wp.minRange : 0;
-  for (const sy of [-1, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(m.x, m.y + sy * r0);
-    ctx.lineTo(m.x, m.y + sy * r);
+    ctx.arc(m.x, m.y, wp.minRange, 0, Math.PI * 2, false);
     ctx.stroke();
   }
 }
 
 /**
- * 大杀器自身的状态表现（不用文字）：
+ * 绝境武器自身的状态表现（不用文字）：
  * 未就绪整机保持深色；就绪后恢复亮态，六格灯与装填条常亮（静止，不闪烁）。
- * 每把大杀器在本体上留了 6 格进度灯与竖向装填条的位置。
+ * 每把绝境武器在本体上留了 6 格进度灯与竖向装填条的位置。
  */
 interface HeavyUi {
   /** 6 格进度灯在精灵内的左上角 */
@@ -398,7 +386,7 @@ function drawTracers(ctx: CanvasRenderingContext2D, world: World, t: number): vo
   }
 }
 
-/** 大杀器的持续打击表现：金属风暴的弹幕带曳光、激光炮的直线贯穿粗束 */
+/** 绝境武器的持续打击表现：金属风暴的弹幕带曳光、激光炮的直线贯穿粗束 */
 function drawHeavyFx(ctx: CanvasRenderingContext2D, world: World, t: number): void {
   if (world.heavyStrikes.length === 0 && world.heavyTracers.length === 0) return;
   // 金属风暴曳光

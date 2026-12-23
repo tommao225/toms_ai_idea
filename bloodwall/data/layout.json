@@ -12,8 +12,8 @@
   },
   "groundY": 9504,
   "wall": {
-    "x": 2700,
-    "outerFaceX": 5400,
+    "x": 3420,
+    "outerFaceX": 6120,
     "width": 2700,
     "height": 7200,
     "topY": 2304,
@@ -24,8 +24,8 @@
     "meshSize": 144
   },
   "shelter": {
-    "x": 360,
-    "width": 2160,
+    "x": 72,
+    "width": 3168,
     "height": 3780
   },
   "spawn": {
@@ -67,7 +67,7 @@
     },
     {
       "tier": "special",
-      "count": 2,
+      "count": 3,
       "mount": "shelterRoof"
     }
   ],
@@ -83,7 +83,7 @@
     "normal": 6840,
     "special": "fullscreen",
     "mortarMin": 2340,
-    "shape": "sector",
+    "shape": "circle",
     "specialShape": "fullscreen",
     "mortarShape": "ring"
   }

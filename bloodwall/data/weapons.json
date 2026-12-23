@@ -16,12 +16,12 @@
   },
   "clear": {
     "id": "clear",
-    "name": "城墙清算",
+    "name": "毁灭",
     "chargeSource": "weaponKills",
-    "killsPerCharge": 180,
+    "killsPerCharge": 1200,
     "maxCharges": 2,
     "startingCharges": 0,
-    "gainNote": "充能只来自武器击杀（击杀僵尸或削掉尸山格）：每 180 击杀 +1 次清算，最多存 2 次；尸山堆积、时间与清算本身都不充能",
+    "gainNote": "充能只来自武器击杀（击杀僵尸或削掉尸山格）：每 1200 击杀 +1 次毁灭，最多存 2 次；尸山堆积、时间与毁灭本身都不充能",
     "clearsInside": true,
     "resetsBreach": true,
     "killsNormal": true,
@@ -40,6 +40,7 @@
       "id": "mg",
       "name": "机枪塔",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
       "role": "廉价主力，削平尸山顶",
       "sprite": "turret_mg",
@@ -64,6 +65,7 @@
       "id": "shotgun",
       "name": "霰弹枪塔",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
       "role": "近距扇形击退，削表层",
       "sprite": "turret_shotgun",
@@ -93,16 +95,13 @@
       "id": "ciws",
       "name": "近防炮",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
-      "role": "极速点杀，优先攀墙者与墙内",
+      "role": "极速点杀，优先打威胁最高的目标",
       "sprite": "turret_ciws",
       "rangeFactor": 0.7,
       "damage": 0.6,
       "fireRate": 25,
-      "priority": [
-        "climber",
-        "inside"
-      ],
       "upgradeText": {
         "l2": "射速 +25%",
         "l3": "对攀墙者与墙内目标伤害 ×2"
@@ -121,6 +120,7 @@
       "id": "flamer",
       "name": "喷火塔",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
       "role": "锥形点燃尸山，靠燃烧扩散",
       "sprite": "turret_flamer",
@@ -147,6 +147,7 @@
       "id": "mortar",
       "name": "迫击炮塔",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
       "role": "曲射落点小范围爆破，整理尸山表层",
       "sprite": "turret_mortar",
@@ -172,6 +173,7 @@
       "id": "laser",
       "name": "激光塔",
       "layer": "sustain",
+      "tier": "blue",
       "slot": "general",
       "role": "细束直线贯穿，越照越痛",
       "sprite": "turret_laser",
@@ -199,6 +201,7 @@
       "id": "missile",
       "name": "导弹",
       "layer": "heavy",
+      "tier": "orange",
       "slot": "heavy",
       "role": "六联装齐射，瞄准全屏、落点范围爆破",
       "sprite": "turret_missile",
@@ -227,13 +230,14 @@
       "id": "metalstorm",
       "name": "金属风暴",
       "layer": "heavy",
+      "tier": "orange",
       "slot": "heavy",
       "role": "瞄准全屏，瞄准点周围倾泻弹幕带",
       "sprite": "turret_metalstorm",
       "rangeFactor": 1,
       "cooldown": 10,
-      "burstRounds": 900,
-      "burstSeconds": 3,
+      "burstRounds": 1200,
+      "burstSeconds": 4,
       "damage": 4,
       "upgradeText": {
         "l2": "弹数 +25%",
@@ -255,6 +259,7 @@
       "id": "lasercannon",
       "name": "激光炮",
       "layer": "heavy",
+      "tier": "orange",
       "slot": "heavy",
       "role": "瞄准全屏，粗束直线贯穿切割",
       "sprite": "turret_lasercannon",
@@ -284,199 +289,232 @@
       "id": "mg_incendiary",
       "name": "燃烧弹",
       "for": "mg",
+      "tier": "blue",
       "effect": "命中 30% 概率点燃所在尸山格（每秒 3 伤害，持续 4 秒）"
     },
     {
       "id": "mg_ap",
       "name": "穿甲弹",
       "for": "mg",
+      "tier": "purple",
       "effect": "每发子弹额外穿透 2 只僵尸"
     },
     {
       "id": "mg_twin",
       "name": "双联供弹",
       "for": "mg",
+      "tier": "purple",
       "effect": "同时攻击 2 个目标"
     },
     {
       "id": "shotgun_dragon",
       "name": "龙息弹",
       "for": "shotgun",
+      "tier": "purple",
       "effect": "锥形范围命中的尸山格被点燃"
     },
     {
       "id": "shotgun_slug",
       "name": "独头弹",
       "for": "shotgun",
+      "tier": "blue",
       "effect": "每第 4 发替换为独头弹：穿透 3 只并击退 2 格"
     },
     {
       "id": "shotgun_drum",
       "name": "扩容弹鼓",
       "for": "shotgun",
+      "tier": "blue",
       "effect": "每次喷射弹丸 +4，击退距离 +50%"
     },
     {
       "id": "ciws_radar",
       "name": "追踪雷达",
       "for": "ciws",
-      "effect": "射程 +25%，优先攻击攀墙者与墙内僵尸"
+      "tier": "blue",
+      "effect": "射程 +25%"
     },
     {
       "id": "ciws_du",
       "name": "贫铀弹",
       "for": "ciws",
+      "tier": "purple",
       "effect": "对壮尸与首领伤害 +50%"
     },
     {
       "id": "ciws_twin",
       "name": "双联炮管",
       "for": "ciws",
+      "tier": "purple",
       "effect": "同时攻击 2 个目标"
     },
     {
       "id": "flamer_pressure",
       "name": "高压燃料",
       "for": "flamer",
+      "tier": "blue",
       "effect": "火锥长度 +30%，燃烧层数 +1"
     },
     {
       "id": "flamer_white",
       "name": "白磷",
       "for": "flamer",
+      "tier": "purple",
       "effect": "被烧死的尸山格向相邻格扩散燃烧"
     },
     {
       "id": "flamer_napalm",
       "name": "凝固汽油",
       "for": "flamer",
+      "tier": "purple",
       "effect": "火锥经过的地面留下 3 秒火带"
     },
     {
       "id": "mortar_white",
       "name": "白磷弹",
       "for": "mortar",
+      "tier": "purple",
       "effect": "爆炸区域燃烧 5 秒"
     },
     {
       "id": "mortar_cluster",
       "name": "集束弹",
       "for": "mortar",
+      "tier": "purple",
       "effect": "分裂为 3 枚子弹，各造成 60% 伤害"
     },
     {
       "id": "mortar_stun",
       "name": "震爆弹",
       "for": "mortar",
+      "tier": "blue",
       "effect": "爆炸范围内攀爬速度 -50%，持续 3 秒"
     },
     {
       "id": "laser_focus",
       "name": "聚焦镜",
       "for": "laser",
+      "tier": "blue",
       "effect": "光束穿透 +2"
     },
     {
       "id": "laser_core",
       "name": "过载核心",
       "for": "laser",
+      "tier": "purple",
       "effect": "蓄热速度 +50%，伤害上限 ×1.5"
     },
     {
       "id": "laser_split",
       "name": "折射棱镜",
       "for": "laser",
+      "tier": "purple",
       "effect": "光束分裂成 2 条，各造成 65% 伤害"
     },
     {
       "id": "missile_thermo",
       "name": "温压弹",
       "for": "missile",
+      "tier": "purple",
       "effect": "爆炸范围附带 4 秒燃烧"
     },
     {
       "id": "missile_cluster",
       "name": "子母弹",
       "for": "missile",
+      "tier": "orange",
       "effect": "每枚导弹再分裂 4 枚子弹头（各 35% 伤害）"
     },
     {
       "id": "missile_quick",
       "name": "快速装填",
       "for": "missile",
+      "tier": "purple",
       "effect": "冷却 -25%"
     },
     {
       "id": "metalstorm_du",
       "name": "贫铀弹",
       "for": "metalstorm",
+      "tier": "purple",
       "effect": "对壮尸与首领伤害 +60%"
     },
     {
       "id": "metalstorm_tracer",
       "name": "曳光燃烧弹",
       "for": "metalstorm",
+      "tier": "purple",
       "effect": "命中格 25% 概率点燃（每秒 3 伤害，持续 4 秒）"
     },
     {
       "id": "metalstorm_belt",
       "name": "延伸弹链",
       "for": "metalstorm",
+      "tier": "orange",
       "effect": "连射时间 +50%，弹数同比例增加"
     },
     {
       "id": "lasercannon_focus",
       "name": "聚焦镜",
       "for": "lasercannon",
+      "tier": "purple",
       "effect": "伤害 +40%"
     },
     {
       "id": "lasercannon_prism",
       "name": "折射棱镜",
       "for": "lasercannon",
+      "tier": "orange",
       "effect": "同时折射 2 条辅助光束，各造成 55% 伤害"
     },
     {
       "id": "lasercannon_ember",
       "name": "余烬涂层",
       "for": "lasercannon",
+      "tier": "purple",
       "effect": "光束路径留下 4 秒灼烧带"
     },
     {
       "id": "sys_chain",
       "name": "连锁回路",
       "for": "clear",
-      "effect": "清算后返还 25% 蓄压（75 格）"
+      "tier": "purple",
+      "effect": "毁灭后返还 25% 毁灭充能进度（300 击杀）"
     },
     {
       "id": "sys_aftershock",
       "name": "二次坍缩",
       "for": "clear",
-      "effect": "清算 1 秒后对残存目标再造成 50% 伤害"
+      "tier": "orange",
+      "effect": "毁灭 1 秒后对残存目标再造成 50% 伤害"
     },
     {
       "id": "sys_bloodtax",
       "name": "血税",
       "for": "clear",
-      "effect": "清算获得的废料 +30%"
+      "tier": "purple",
+      "effect": "毁灭获得的废料 +30%"
     },
     {
       "id": "sys_frost",
       "name": "冷凝",
       "for": "clear",
-      "effect": "清算后 4 秒内新到僵尸移速与攀爬 -40%"
+      "tier": "blue",
+      "effect": "毁灭后 4 秒内新到僵尸移速与攀爬 -40%"
     },
     {
       "id": "sys_fortify",
-      "name": "应急护盾",
+      "name": "缓冲闸",
       "for": "clear",
+      "tier": "purple",
       "effect": "失守阈值 +2 只"
     },
     {
       "id": "sys_immolate",
-      "name": "焚烧清算",
+      "name": "残焰",
       "for": "clear",
-      "effect": "清算后残骸带燃烧 6 秒，点燃新堆上来的僵尸"
+      "tier": "orange",
+      "effect": "毁灭后残骸带燃烧 6 秒，点燃新堆上来的僵尸"
     }
   ]
 }

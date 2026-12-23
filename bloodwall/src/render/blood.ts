@@ -126,7 +126,7 @@ export class BloodSystem {
       }
     }
 
-    // 2) 地面血泊：清算越大摊得越宽
+    // 2) 地面血泊：毁灭越大摊得越宽
     const pools = 2 + Math.floor(big * 2.4);
     for (let i = 0; i < pools; i++) {
       const pw = Math.round(Math.min(980, 160 + c * 1.9) * rand(0.5, 1));

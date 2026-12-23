@@ -21,7 +21,7 @@ export class Pile {
   volume = 0;
   /** 每次高度变化后自增，渲染层用它判断缓存的尸山图层是否要重画 */
   version = 0;
-  /** 本次改动产生的滑落；由 World 取走生成翻滚尸体后清空 */
+  /** 本次改动产生的滑落；由 World 取走生成翻滚尸体后毁灭 */
   moves: PileMove[] = [];
 
   columnX(col: number): number {
@@ -106,10 +106,12 @@ export class Pile {
   private slide(from: number, to: number): void {
     const rowFrom = this.heights[from] - 1;
     const rowTo = this.heights[to];
+    // 滑落的尸体是“原顶格”本身，已吃掉的伤害跟着它一起走，不能在新位置回满血
+    const movingHp = this.topHp[from] > 0 ? this.topHp[from] : PILE_CELL_HP;
     this.heights[from]--;
     this.heights[to]++;
     this.topHp[from] = this.heights[from] > 0 ? PILE_CELL_HP : 0;
-    this.topHp[to] = PILE_CELL_HP;
+    this.topHp[to] = movingHp;
     this.moves.push({
       x0: this.columnX(from),
       y0: this.cellY(rowFrom),

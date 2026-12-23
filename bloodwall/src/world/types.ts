@@ -24,6 +24,10 @@ export interface Zombie {
   burn: number;
   /** 技能冷却（喷吐者停用武器 / 母巢产仔 / 攻墙巨像砸墙） */
   castT: number;
+  /** 被震爆弹减速的剩余秒数 */
+  slowT: number;
+  /** 是否为首领（计分与击杀统计用） */
+  boss: boolean;
 }
 
 /** 尸山塌方时翻滚的单个尸体（渲染层按抛物线画） */
@@ -51,9 +55,9 @@ export interface Weapon {
   /** 底座中心（底部中点） */
   x: number;
   y: number;
-  /** 扇形射程半径（从炮口量起，只覆盖右侧半圆） */
+  /** 完整圆形射程半径（以炮口为圆心 360° 全向） */
   reach: number;
-  /** 最小射程：迫击炮为环形，打不了太近；其余为 0 */
+  /** 最小射程：迫击炮为完整环形，打不了太近；其余为 0 */
   minRange: number;
   timer: number;
   cd: number;
@@ -69,6 +73,25 @@ export interface Weapon {
   disabled: number;
   /** 激光塔蓄热进度 0..1（越照越痛） */
   heat: number;
+  /** 局内升级等级 1–3（局末清零） */
+  level: number;
+  /** 已装配的改装/毁灭协议 id（来自本局三选一/商店/战利品） */
+  mods: string[];
+  /** 由等级与改装算出的当前数值（applyWeaponStats 维护） */
+  dmg: number;
+  dps: number;
+  pierce: number;
+  maxTargets: number;
+  radius: number;
+  salvo: number;
+  rounds: number;
+  burstDur: number;
+  rampMax: number;
+  rampSec: number;
+  knock: number;
+  burnDur: number;
+  /** 开火次数（霰弹独头弹每 4 发） */
+  shots: number;
 }
 
 export interface Projectile {
@@ -84,9 +107,15 @@ export interface Projectile {
   arc: number;
   radius: number;
   damage: number;
+  /** 改装标记：温压弹/子母弹/白磷弹/集束弹/震爆弹 */
+  thermo?: boolean;
+  cluster?: boolean;
+  white?: boolean;
+  stun?: boolean;
+  sub?: boolean;
 }
 
-/** 正在持续的大杀器打击（金属风暴弹幕 / 激光炮扫射）：全屏杀伤，按时间推进 */
+/** 正在持续的绝境武器打击（金属风暴弹幕 / 激光炮扫射）：全屏杀伤，按时间推进 */
 export interface HeavyStrike {
   kind: 'metalstorm' | 'lasercannon';
   t: number;
@@ -107,9 +136,19 @@ export interface HeavyStrike {
   emitT: number;
   /** 金属风暴：已经发射的弹数 */
   fired: number;
+  /** 发射时锁定的数值与改装标记 */
+  dmg: number;
+  rounds: number;
+  hw: number;
+  hh: number;
+  dps: number;
+  du: boolean;
+  tracer: boolean;
+  ember: boolean;
+  prism: boolean;
 }
 
-/** 导弹落点 / 大杀器爆炸的视觉冲击环（只渲染，不参与判定） */
+/** 导弹落点 / 绝境武器爆炸的视觉冲击环（只渲染，不参与判定） */
 export interface BlastFx {
   x: number;
   y: number;
@@ -135,4 +174,4 @@ export type WorldEvent =
   | { type: 'hit'; x: number; y: number; kind: 'pile' | 'zombie' | 'kill' }
   | { type: 'defeat' };
 
-export type Phase = 'playing' | 'defeat';
+export type Phase = 'playing' | 'defeat' | 'victory';

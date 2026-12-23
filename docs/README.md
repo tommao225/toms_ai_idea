@@ -140,4 +140,4 @@ related: [ADR-0001]
 |---|---|---|
 | films | [docs/films](films/README.md) | 原型转生产（进行中） |
 | inkblade | [docs/inkblade](inkblade/README.md) | 书法档案站立项（进行中，MVP 已跑通） |
-| bloodwall | [docs/bloodwall](bloodwall/README.md) | 立项与首个可玩版本（已确认，待 W0 开工） |
+| bloodwall | [docs/bloodwall](bloodwall/README.md) | 立项与首个可玩版本（已确认）；关卡结构与肉鸽融合（草稿，待确认） |

@@ -128,7 +128,7 @@ function drawShelter(g: CanvasRenderingContext2D, rand: () => number): void {
   g.fillRect(x + w - 10, top - 92, 3, 80);
   g.fillStyle = pal.brass[1];
   g.fillRect(x + w - 13, top - 98, 9, 6);
-  // 屋顶特殊武器位底座（两个，空位只留底座）
+  // 屋顶重器位底座（按布局数量，空位只留底座）
   for (const slot of specialSlots) {
     const cx = slot.x;
     const base = geo.roofTopY;
@@ -241,12 +241,12 @@ function drawWall(g: CanvasRenderingContext2D, rand: () => number): void {
   }
   const ventY = Math.round((decks.upper + decks.lower) / 2) - 14;
   g.fillStyle = pal.gunmetal[0];
-  g.fillRect(330, ventY, 44, 28);
+  g.fillRect(x + 30, ventY, 44, 28);
   g.fillStyle = pal.background[0];
-  for (let yy = ventY + 6; yy < ventY + 24; yy += 5) g.fillRect(334, yy, 36, 2);
+  for (let yy = ventY + 6; yy < ventY + 24; yy += 5) g.fillRect(x + 34, yy, 36, 2);
   g.fillStyle = pal.structure[1];
-  g.fillRect(330, ventY, 44, 2);
-  // 普通武器位底座：四层甲板每层 3 个，空位只显示底座，不放杂物
+  g.fillRect(x + 30, ventY, 44, 2);
+  // 武器位底座：四层甲板每层 3 个，空位只显示底座，不放杂物
   for (const slot of normalSlots) {
     const cx = slot.x;
     const cy = slot.y;

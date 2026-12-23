@@ -9,12 +9,20 @@ export interface Rect {
   h: number;
 }
 
-/** 清算与两个大杀器按钮收在顶部信息条里，不占用战场画面；大杀器按钮按屋顶两个特殊位从左到右排列 */
-export const clearBtn: Rect = { x: 264, y: 20, w: 196, h: 36 };
+/** 顶栏内容统一垂直中线（按钮、进度条、数字、文字全部以此对齐） */
+const CY = 38;
+/** 分组区块：顶边 8、高 60 */
+const PANEL_Y = 8;
+const PANEL_H = 60;
+
+/** 顶部信息条：三个绝境武器按钮按屋顶重器位从左到右排列；毁灭不再有单独文字按钮，充能进度条本身就是毁灭按钮 */
 export const heavyBtns: Rect[] = [
-  { x: 468, y: 20, w: 146, h: 36 },
-  { x: 620, y: 20, w: 146, h: 36 },
+  { x: 268, y: 20, w: 122, h: 36 },
+  { x: 398, y: 20, w: 122, h: 36 },
+  { x: 528, y: 20, w: 122, h: 36 },
 ];
+/** 毁灭按钮 = 充能进度条（点击任意处触发毁灭；条内显示 xx / 1200，右侧方块为可用次数） */
+export const clearBtn: Rect = { x: 664, y: 20, w: 420, h: 36 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -37,28 +45,55 @@ function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, si
   ctx.fillText(s, Math.round(x), Math.round(y));
 }
 
+/** 顶栏分组区块：淡色底 + 同色 1px 框 + 左侧 4px 色条 */
+function drawGroup(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  line: string,
+  fill: string,
+  stripe: string,
+): void {
+  ctx.fillStyle = fill;
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  ctx.fillStyle = stripe;
+  ctx.fillRect(x, y, 4, h);
+}
+
+/** 单行统计：标签 + 数值水平并排，垂直居中于 y，返回结束 x */
+function inlineStat(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  label: string,
+  value: string,
+  labelColor: string,
+  valueColor: string,
+  size = 22,
+): number {
+  ctx.font = `400 13px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = labelColor;
+  ctx.fillText(label, Math.round(x), Math.round(y));
+  const lw = ctx.measureText(label).width;
+  const vx = x + lw + 8;
+  ctx.font = `700 ${size}px ${MONO}`;
+  const vw = ctx.measureText(value).width;
+  ctx.fillStyle = valueColor;
+  ctx.fillText(value, Math.round(vx), Math.round(y));
+  return vx + vw;
+}
+
 function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   const ui = pal.ui;
 
-  // 城墙清算（有限次数，靠武器击杀充能）
-  const ready = w.charges > 0;
-  ctx.fillStyle = ready ? (Math.floor(t * 6) % 2 === 0 ? ui.gauge : pal.blood.mid) : '#26221f';
-  ctx.fillRect(clearBtn.x, clearBtn.y, clearBtn.w, clearBtn.h);
-  ctx.strokeStyle = ready ? pal.flash : pal.structure[0];
-  ctx.lineWidth = 2;
-  ctx.strokeRect(clearBtn.x + 1, clearBtn.y + 1, clearBtn.w - 2, clearBtn.h - 2);
-  text(
-    ctx,
-    ready ? `空格 · 城墙清算 ×${w.charges}` : `清算充能 ${w.chargeKills} / ${clearDef.killsPerCharge}`,
-    clearBtn.x + clearBtn.w / 2,
-    clearBtn.y + clearBtn.h / 2 + 1,
-    15,
-    ready ? '#fff1e0' : ui.muted,
-    'center',
-    ready,
-  );
-
-  // 屋顶两个特殊位的大杀器：各一个按钮，直接点击就开火；未就绪保持深色，就绪高亮
+  // 屋顶三个重器位的绝境武器：各一个按钮，直接点击就开火；未就绪保持深色，就绪高亮
   const heavies = w.weapons.filter((x) => x.heavy).sort((a, b) => a.x - b.x);
   for (let i = 0; i < heavyBtns.length; i++) {
     const btn = heavyBtns[i];
@@ -77,9 +112,9 @@ function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
     ctx.strokeRect(btn.x + 1, btn.y + 1, btn.w - 2, btn.h - 2);
     text(
       ctx,
-      heavy ? (ready ? `左键 · ${heavy.name}` : `${heavy.name} · 装填中`) : '大杀器 · 空位',
+      heavy ? heavy.name : '重器 · 空位',
       btn.x + btn.w / 2,
-      btn.y + btn.h / 2 + 1,
+      CY,
       14,
       ready ? '#f2efdc' : ui.muted,
       'center',
@@ -90,95 +125,113 @@ function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
 
 function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   const ui = pal.ui;
-  ctx.fillStyle = 'rgba(14,16,13,0.9)';
+  ctx.fillStyle = 'rgba(14,16,13,0.92)';
   ctx.fillRect(0, 0, geo.W, 76);
   ctx.fillStyle = pal.structure[0];
   ctx.fillRect(0, 76, geo.W, 2);
 
-  text(ctx, '血墙', 24, 25, 26, ui.text, 'left', true);
-  text(ctx, 'W0 实机切片', 86, 26, 15, ui.accent, 'left', false);
-  text(ctx, `作战时间 ${fmtTime(w.time)}`, 24, 53, 15, ui.muted, 'left', false, true);
+  // 左：标题、波次与作战时间
+  text(ctx, '血墙', 24, 29, 26, ui.text, 'left', true);
+  text(ctx, w.wave > 0 ? `第 ${w.wave}/12 波 · ${w.waveLabel}` : 'W0 实机切片', 90, 29, 15, ui.accent, 'left', false);
+  text(
+    ctx,
+    `作战时间 ${fmtTime(w.time)}${w.actName ? ` · ${w.actName}` : ''}`,
+    24,
+    54,
+    14,
+    ui.muted,
+    'left',
+    false,
+    true,
+  );
 
+  const pulse = Math.floor(t * 6) % 2 === 0;
+  const normalCount = w.weapons.filter((x) => !x.heavy).length;
+  const specialCount = w.weapons.filter((x) => x.heavy).length;
+
+  // ── 武器区块（橄榄绿）：绝境武器按钮 + 毁灭充能条（条内 xx / 1200）+ 可用次数方块 + 武器/重器数量
+  drawGroup(ctx, 252, PANEL_Y, 1114, PANEL_H, pal.weapon[2], 'rgba(100,117,56,0.14)', pal.weapon[3]);
   drawButtons(ctx, w, t);
 
-  // 清算充能条（武器击杀充能，满 killsPerCharge 得 1 次，最多存 maxCharges 次）
-  const gx = 784;
-  const gy = 22;
-  const gw = 486;
-  const gh = 22;
-  const maxed = w.charges >= clearDef.maxCharges;
+  const gx = clearBtn.x;
+  const gy = clearBtn.y;
+  const gw = clearBtn.w;
+  const gh = clearBtn.h;
+  const maxed = w.charges >= w.maxCharges;
   const pct = maxed ? 1 : Math.min(1, w.chargeKills / clearDef.killsPerCharge);
   const hasClear = w.charges > 0;
-  text(ctx, '清算充能', gx, 12, 14, ui.muted);
-  text(ctx, maxed ? '已充能满' : `${w.chargeKills} / ${clearDef.killsPerCharge} 击杀`, gx + 62, 12, 14, maxed ? ui.gauge : ui.text, 'left', true, true);
-  // 可用清算次数标记
-  for (let i = 0; i < clearDef.maxCharges; i++) {
-    const px = gx + 236 + i * 20;
-    const filled = i < w.charges;
-    ctx.fillStyle = filled ? (Math.floor(t * 6) % 2 === 0 ? ui.gauge : pal.blood.mid) : ui.gaugeTrack;
-    ctx.fillRect(px, 4, 14, 14);
-    ctx.strokeStyle = filled ? pal.flash : pal.structure[0];
-    ctx.lineWidth = 1;
-    ctx.strokeRect(px + 0.5, 4.5, 13, 13);
-  }
-  text(ctx, `尸山 ${w.pile.volume} / ${geo.maxZombies} 格`, gx + gw, 12, 14, ui.muted, 'right', false, true);
   ctx.fillStyle = ui.gaugeTrack;
   ctx.fillRect(gx, gy, gw, gh);
   if (pct > 0) {
-    ctx.fillStyle = maxed ? pal.blood.mid : ui.gauge;
+    ctx.fillStyle = ui.gauge;
     ctx.fillRect(gx, gy, Math.round(gw * pct), gh);
     ctx.fillStyle = pal.blood.mist;
-    ctx.fillRect(gx, gy, Math.round(gw * pct), 3);
+    ctx.fillRect(gx, gy, Math.round(gw * pct), 4);
     ctx.fillStyle = ui.gaugeDim;
-    ctx.fillRect(gx, gy + gh - 4, Math.round(gw * pct), 4);
+    ctx.fillRect(gx, gy + gh - 5, Math.round(gw * pct), 5);
   }
-  ctx.fillStyle = 'rgba(10,10,8,0.55)';
+  ctx.fillStyle = 'rgba(10,10,8,0.45)';
   for (let i = 1; i < 20; i++) ctx.fillRect(gx + Math.round((gw * i) / 20), gy, 2, gh);
-  ctx.strokeStyle = hasClear ? (Math.floor(t * 6) % 2 === 0 ? pal.flash : ui.gauge) : pal.structure[0];
+  // 条内充能数字：xx / 1200，居中于进度条（与按钮文字同一垂直中线）
+  const shown = maxed ? clearDef.killsPerCharge : Math.min(w.chargeKills, clearDef.killsPerCharge);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 4;
+  text(ctx, `${shown} / ${clearDef.killsPerCharge}`, gx + gw / 2, CY, 16, '#fff5e2', 'center', true, true);
+  ctx.restore();
+  ctx.strokeStyle = hasClear ? ui.gauge : pal.structure[0];
   ctx.lineWidth = 2;
-  ctx.strokeRect(gx - 1, gy - 1, gw + 2, gh + 2);
-
-  // 失守状态
-  const inside = w.insideCount;
-  const by = 60;
-  if (inside > 0) {
-    text(ctx, `墙内 ${inside} / ${geo.breachCount} 只`, gx, by, 14, ui.gauge, 'left', true);
-    if (inside >= geo.breachCount) {
-      text(ctx, `失守倒计时 ${Math.max(0, geo.breachHold - w.breachTimer).toFixed(1)}s`, gx + 118, by, 14, pal.blood.mist, 'left', true, true);
-      const bw = 200;
-      ctx.fillStyle = ui.gaugeTrack;
-      ctx.fillRect(gx + gw - bw, by - 5, bw, 10);
-      ctx.fillStyle = ui.gauge;
-      ctx.fillRect(gx + gw - bw, by - 5, Math.round(bw * Math.min(1, w.breachTimer / geo.breachHold)), 10);
-    } else {
-      text(ctx, '安全 · 达 8 只并持续 5 秒失守', gx + 118, by, 14, ui.muted);
-    }
-  } else {
-    text(ctx, `墙内 0 / ${geo.breachCount} 只 · 安全`, gx, by, 14, ui.muted);
+  ctx.strokeRect(gx + 1, gy + 1, gw - 2, gh - 2);
+  // 可用毁灭次数方块（紧贴进度条右侧，垂直居中）
+  for (let i = 0; i < w.maxCharges; i++) {
+    const px = gx + gw + 12 + i * 26;
+    const filled = i < w.charges;
+    ctx.fillStyle = filled ? ui.gauge : ui.gaugeTrack;
+    ctx.fillRect(px, CY - 10, 20, 20);
+    ctx.strokeStyle = filled ? ui.gauge : pal.structure[0];
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(px + 0.5, CY - 9.5, 19, 19);
   }
+  const wEnd = inlineStat(ctx, 1160, CY, '武器', `${normalCount}/${SLOT_COUNT}`, ui.muted, pal.weapon[3], 20);
+  inlineStat(ctx, wEnd + 22, CY, '重器', `${specialCount}/${SPECIAL_SLOT_COUNT}`, ui.muted, pal.weapon[3], 20);
 
-  // 右侧统计
-  const normalCount = w.weapons.filter((x) => !x.heavy).length;
-  const specialCount = w.weapons.filter((x) => x.heavy).length;
-  const cols: [string, string, string][] = [
-    ['废料', String(w.scrap), pal.brass[2]],
-    ['击杀', String(w.kills), ui.text],
-    ['清算', String(w.clears), ui.text],
-    ['普通武器', `${normalCount}/${SLOT_COUNT}`, ui.accent],
-    ['特殊武器', `${specialCount}/${SPECIAL_SLOT_COUNT}`, ui.accent],
-  ];
-  cols.forEach(([label, val, color], i) => {
-    const x = 1290 + i * 122;
-    text(ctx, label, x, 18, 12, ui.muted);
-    text(ctx, val, x, 47, 21, color, 'left', true, true);
-  });
-  void w.maxClear;
+  // ── 资源区块（黄铜）：废料
+  drawGroup(ctx, 1380, PANEL_Y, 136, PANEL_H, pal.brass[1], 'rgba(196,148,70,0.12)', pal.brass[2]);
+  inlineStat(ctx, 1400, CY, '废料', String(w.scrap), pal.brass[1], pal.brass[2], 22);
+
+  // ── 威胁区块（血红）：墙内（红）、尸山；达到失守阈值时区块与倒计时一起脉冲
+  const inside = w.insideCount;
+  const breaching = inside >= w.breachLimit;
+  const thLine = breaching ? (pulse ? pal.blood.mist : pal.blood.bright) : pal.blood.mid;
+  drawGroup(ctx, 1530, PANEL_Y, 366, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright);
+  const dimLabel = 'rgba(224,96,104,0.72)';
+  const tx = inlineStat(
+    ctx,
+    1552,
+    CY,
+    '墙内',
+    `${inside}/${w.breachLimit}`,
+    dimLabel,
+    breaching && pulse ? pal.flash : pal.blood.mist,
+    22,
+  );
+  inlineStat(ctx, tx + 28, CY, '尸山', `${w.pile.volume}/${geo.maxZombies}`, dimLabel, pal.blood.mist, 22);
+  if (breaching) {
+    const remain = Math.max(0, w.breachHold - w.breachTimer);
+    text(ctx, `失守 ${remain.toFixed(1)}s`, 1878, CY, 17, pulse ? pal.flash : pal.blood.mist, 'right', true, true);
+    // 区块底边：失守倒计时进度
+    const bw = 366 - 8;
+    ctx.fillStyle = 'rgba(10,10,8,0.55)';
+    ctx.fillRect(1534, PANEL_Y + PANEL_H - 5, bw, 5);
+    ctx.fillStyle = pal.blood.mist;
+    ctx.fillRect(1534, PANEL_Y + PANEL_H - 5, Math.round(bw * Math.min(1, w.breachTimer / w.breachHold)), 5);
+  }
+  void ui;
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
   const ui = pal.ui;
   drawTopBar(ctx, w, t);
-  text(ctx, '空格 清算 · 点顶部大杀器按钮或 1/2/3 选大杀器 · 左键开火（全屏瞄准）· 悬停武器看范围 · P 暂停 · R 重开', 24, 94, 14, 'rgba(170,166,152,0.78)');
 
   if (w.status === 'defeat') {
     ctx.fillStyle = 'rgba(10,11,9,0.74)';
@@ -193,23 +246,22 @@ export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean
     ctx.lineWidth = 3;
     ctx.strokeRect(x + 2, y + 2, pw - 4, ph - 4);
     text(ctx, '庇护所失守', geo.W / 2, y + 92, 66, ui.gauge, 'center', true);
-    text(ctx, '墙内僵尸达到 8 只并持续 5 秒', geo.W / 2, y + 152, 20, ui.muted, 'center');
     const rows: [string, string][] = [
       ['存活时间', fmtTime(w.time)],
       ['击杀总数', String(w.kills)],
-      ['清算次数', String(w.clears)],
-      ['最大单次清算', `${w.maxClear} 格`],
+      ['毁灭次数', String(w.clears)],
+      ['最大单次毁灭', `${w.maxClear} 格`],
       ['累计废料', String(w.scrap)],
     ];
     rows.forEach(([k, v], i) => {
-      text(ctx, k, x + 150, y + 210 + i * 34, 20, ui.muted);
-      text(ctx, v, x + pw - 150, y + 210 + i * 34, 20, ui.text, 'right', true, true);
+      text(ctx, k, x + 150, y + 180 + i * 40, 20, ui.muted);
+      text(ctx, v, x + pw - 150, y + 180 + i * 40, 20, ui.text, 'right', true, true);
     });
-    text(ctx, Math.floor(t * 2) % 2 === 0 ? '按 R 或点击任意处重新开始' : '', geo.W / 2, y + ph - 40, 20, pal.brass[2], 'center', true);
+    text(ctx, '点击或按 R 重开', geo.W / 2, y + ph - 44, 20, pal.brass[2], 'center', true);
   } else if (paused) {
     ctx.fillStyle = 'rgba(10,11,9,0.62)';
     ctx.fillRect(0, 0, geo.W, geo.H);
     text(ctx, '已暂停', geo.W / 2, geo.H / 2 - 12, 58, ui.text, 'center', true);
-    text(ctx, '按 P 继续', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
+    text(ctx, '按 P 继续 · B 调整阵型', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
   }
 }

@@ -17,7 +17,8 @@
           "durationSec": 45,
           "mix": {
             "walker": 120
-          }
+          },
+          "note": "堆山、第一次毁灭、第一次三选一"
         },
         {
           "wave": 2,
@@ -28,7 +29,8 @@
             "walker": 120,
             "runner": 40,
             "sprinter": 10
-          }
+          },
+          "note": "速度差：狂奔者先到，索敌与减速"
         },
         {
           "wave": 3,
@@ -41,7 +43,8 @@
             "sprinter": 16,
             "stout": 17,
             "climber": 25
-          }
+          },
+          "note": "攀墙者不进尸山：失守条与墙内威胁；第 3 波后绝境武器进池"
         },
         {
           "wave": 4,
@@ -55,9 +58,19 @@
             "stout": 20,
             "climber": 19,
             "butcher": 1
-          }
+          },
+          "note": "免疫击退、毁灭只吃 35%：单体输出与手动绝境武器"
         }
-      ]
+      ],
+      "rule": {
+        "id": "none",
+        "name": "标准",
+        "burnDpsMult": 1,
+        "spitterIntervalMult": 1,
+        "breachHoldSec": 5,
+        "maxCharges": 2,
+        "note": "无特殊规则：标准节奏"
+      }
     },
     {
       "act": 2,
@@ -74,7 +87,8 @@
             "sprinter": 20,
             "stout": 30,
             "climber": 20
-          }
+          },
+          "note": "第二幕规则生效：适应酸雨与喷吐者前的过渡"
         },
         {
           "wave": 6,
@@ -88,7 +102,8 @@
             "stout": 37,
             "climber": 15,
             "spitter": 20
-          }
+          },
+          "note": "武器会被停用：冗余、优先点杀喷吐者"
         },
         {
           "wave": 7,
@@ -103,7 +118,8 @@
             "climber": 15,
             "spitter": 10,
             "brute": 20
-          }
+          },
+          "note": "毁灭只吃 50%、倒下补 4 格：持续输出与清场时机"
         },
         {
           "wave": 8,
@@ -119,9 +135,19 @@
             "spitter": 15,
             "brute": 19,
             "hive": 1
-          }
+          },
+          "note": "清群与亡语（6 只狂奔者）：范围伤害、留好毁灭"
         }
-      ]
+      ],
+      "rule": {
+        "id": "acid_rain",
+        "name": "酸雨",
+        "burnDpsMult": 1.5,
+        "spitterIntervalMult": 0.8,
+        "breachHoldSec": 5,
+        "maxCharges": 2,
+        "note": "酸雨助燃：燃烧每秒伤害 ×1.5；喷吐压制：喷吐者停用间隔 ×0.8"
+      }
     },
     {
       "act": 3,
@@ -139,7 +165,8 @@
             "stout": 50,
             "climber": 20,
             "spitter": 15
-          }
+          },
+          "note": "第三幕规则生效：失守倒计时变短，重新分配毁灭次数"
         },
         {
           "wave": 10,
@@ -154,7 +181,8 @@
             "climber": 20,
             "spitter": 20,
             "brute": 25
-          }
+          },
+          "note": "高压下的停用与肉山：构筑是否成型的检查"
         },
         {
           "wave": 11,
@@ -169,7 +197,8 @@
             "climber": 30,
             "spitter": 20,
             "brute": 15
-          }
+          },
+          "note": "最厚混编：爆发窗口与资源存量，为双首领留手段"
         },
         {
           "wave": 12,
@@ -186,9 +215,29 @@
             "brute": 13,
             "hive": 1,
             "colossus": 1
-          }
+          },
+          "note": "墙内 2 只/6 秒 + 溢出 + 双首领：综合考试"
         }
-      ]
+      ],
+      "rule": {
+        "id": "hive",
+        "name": "母巢",
+        "burnDpsMult": 1,
+        "spitterIntervalMult": 1,
+        "breachHoldSec": 4,
+        "maxCharges": 3,
+        "note": "失守判定 5→4 秒；毁灭最多存 3 次（充能仍每 1200 击杀 +1、开局 0）"
+      }
     }
+  ],
+  "bossAtPct": 0.55,
+  "residualCarrySec": 12,
+  "regularWindow": [
+    0,
+    0.9
+  ],
+  "specialWindow": [
+    0.2,
+    0.8
   ]
 }

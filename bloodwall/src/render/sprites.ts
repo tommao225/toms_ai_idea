@@ -55,7 +55,7 @@ export interface SpriteBank {
   /** 尸山表层挣扎的僵尸：2 种 × 4 帧（28×32） */
   wrigglers: HTMLCanvasElement[][];
   weapons: Record<string, HTMLCanvasElement>;
-  /** 武器暗态版本：大杀器装填中显示，随进度回到亮态 */
+  /** 武器暗态版本：绝境武器装填中显示，随进度回到亮态 */
   weaponsDim: Record<string, HTMLCanvasElement>;
 }
 

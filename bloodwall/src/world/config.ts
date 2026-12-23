@@ -36,13 +36,13 @@ export const geo = {
   weaponH: s(layout.weaponSprite.height),
   heavyW: s(layout.heavySprite.width),
   heavyH: s(layout.heavySprite.height),
-  /** 射程：普通武器为右侧扇形固定半径；迫击炮另有最小射程（环形）；大杀器杀伤范围为全屏 */
+  /** 射程：武器为以炮口为圆心的完整圆形（固定半径）；迫击炮另有最小射程（完整环形）；绝境武器杀伤范围为全屏 */
   range: {
     normal: s(layout.ranges.normal),
     special: Math.hypot(OUT_W, OUT_H),
     mortarMin: s(layout.ranges.mortarMin),
   },
-  /** 庇护所屋顶顶面 y（特殊武器底座落在屋顶上） */
+  /** 庇护所屋顶顶面 y（重器底座落在屋顶上） */
   roofTopY: s(layout.groundY) - s(layout.shelter.height) - 16,
   breachCount: layout.breach.zombieCount,
   breachHold: layout.breach.holdSeconds,
@@ -102,7 +102,7 @@ export const BURN_SECONDS = 4;
 
 /** demo 节奏倍率：行走放慢一点，让尸潮有推进过程；攀墙单独提速，避免高墙爬太久 */
 const DEMO_SPEED = 1.35;
-/** demo 血量倍率：让普通武器需要持续扫射才能放倒一只，而不是一碰就碎（否则尸山堆不起来） */
+/** demo 血量倍率：让武器需要持续扫射才能放倒一只，而不是一碰就碎（否则尸山堆不起来） */
 export const DEMO_HP = 2.2;
 const DEMO_CLIMB = 2.6;
 
@@ -168,20 +168,23 @@ export function weaponRadius(id: string): number {
   return r * K;
 }
 
-/** 墙内四层可放武器的甲板（自上而下，最下层停在底部 HUD 之上），共 4×3 = 12 个槽位；坐标都是屏幕像素 */
+/**
+ * 墙内四层可放武器的甲板（自上而下第 4 层→第 1 层，总高不变）：
+ * 四层均分墙内空间，最下层贴近地面，武器从一楼摆到四楼，不再悬空一层。
+ */
 export const decks = {
-  top: geo.wallTopY + 0.19 * geo.wallH,
-  upper: geo.wallTopY + 0.4 * geo.wallH,
-  lower: geo.wallTopY + 0.61 * geo.wallH,
-  low: geo.wallTopY + 0.8 * geo.wallH,
+  top: geo.wallTopY + 0.245 * geo.wallH,
+  upper: geo.wallTopY + 0.49 * geo.wallH,
+  lower: geo.wallTopY + 0.735 * geo.wallH,
+  low: geo.wallTopY + 0.98 * geo.wallH,
 } as const;
 
 export const deckOrder = [decks.top, decks.upper, decks.lower, decks.low] as const;
 
-/** 每层 3 个武器槽（水平位置） */
-export const slotXs = [348, 436, 524] as const;
+/** 每层 3 个武器槽（水平位置，随墙内面平移） */
+export const slotXs = [geo.wallX + 48, geo.wallX + 136, geo.wallX + 224] as const;
 
-/** 墙内四层普通武器甲板，每层 3 槽，共 12 个普通武器位；坐标都是屏幕像素 */
+/** 墙内四层武器甲板，每层 3 槽，共 12 个武器位；坐标都是屏幕像素 */
 export interface WeaponSlot {
   x: number;
   y: number;
@@ -191,14 +194,28 @@ export const normalSlots: WeaponSlot[] = (['top', 'upper', 'lower', 'low'] as co
   slotXs.map((x) => ({ x, y: decks[k] })),
 );
 
-/** 庇护所屋顶上的 2 个特殊武器位（大杀器）；底座高 14，武器落在底座顶面 */
-export const specialSlots: WeaponSlot[] = [
-  { x: 104, y: geo.roofTopY - 14 },
-  { x: 204, y: geo.roofTopY - 14 },
-];
+/** 庇护所屋顶上的重器位（绝境武器，按布局数量均分屋顶宽度，可并排 3 座）；底座高 14 */
+const specialCount = Math.max(1, layout.slots.find((s) => s.tier === 'special')?.count ?? 3);
+export const specialSlots: WeaponSlot[] = Array.from({ length: specialCount }, (_, i) => ({
+  x: Math.round(geo.shelterX + (geo.shelterW * (i + 0.5)) / specialCount),
+  y: geo.roofTopY - 14,
+}));
 
 export const SLOT_COUNT = normalSlots.length;
 export const SPECIAL_SLOT_COUNT = specialSlots.length;
+
+/** 武器位部署优先级：先一楼（最下层）最右，再依次向左、逐层向上；索引对应 normalSlots */
+export const normalDeployOrder: number[] = Array.from({ length: 4 }, (_, i) => 3 - i).flatMap((row) =>
+  [2, 1, 0].map((col) => row * 3 + col),
+);
+
+/** 槽位键：'n0'–'n11' 武器位（normalSlots 索引）、's0'–'s2' 屋顶重器位（specialSlots 索引） */
+export type SlotKind = 'n' | 's';
+export function parseSlotKey(key: string): { kind: SlotKind; index: number } | null {
+  const m = /^([ns])(\d+)$/.exec(key);
+  if (!m) return null;
+  return { kind: m[1] as SlotKind, index: Number(m[2]) };
+}
 
 export const muzzleOffset: Record<string, { dx: number; dy: number }> = {
   mg: { dx: 43, dy: -33 },
