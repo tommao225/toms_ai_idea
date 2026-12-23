@@ -50,12 +50,13 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
     });
   }
 
-  // 围城契约（首次通关后解锁）
+  // 围城契约（首次通关后解锁，默认 0 级、最高 5 级）
   const unlocked = meta.victories > 0;
+  const maxContract = economy.meta.contracts.maxLevel;
   if (unlocked) {
     button(ctx, hits, 164, 824, 48, 44, '−', 'contract-', undefined, { small: true, disabled: meta.contractLevel <= 0 });
-    text(ctx, `围城契约 Lv.${meta.contractLevel} / 10`, 372, 846, 20, pal.brass[2], 'center', true);
-    button(ctx, hits, 532, 824, 48, 44, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= 10 });
+    text(ctx, `围城契约 Lv.${meta.contractLevel} / ${maxContract}`, 372, 846, 20, pal.brass[2], 'center', true);
+    button(ctx, hits, 532, 824, 48, 44, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= maxContract });
   } else {
     text(ctx, '围城契约 · 首次通关解锁', 164, 846, 16, pal.ui.muted);
   }

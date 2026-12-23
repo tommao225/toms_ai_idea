@@ -22,6 +22,11 @@ export interface MetaSave {
 }
 
 const KEY = 'bloodwall_save_v1';
+export const MAX_CONTRACT_LEVEL = economy.meta.contracts.maxLevel;
+
+function clampContractLevel(lv: number): number {
+  return Math.max(0, Math.min(MAX_CONTRACT_LEVEL, Math.round(Number.isFinite(lv) ? lv : 0)));
+}
 
 export function defaultMeta(): MetaSave {
   return {
@@ -47,7 +52,7 @@ export function loadMeta(): MetaSave {
     if (!raw) return defaultMeta();
     const p = JSON.parse(raw) as Partial<MetaSave>;
     const d = defaultMeta();
-    return {
+    const merged: MetaSave = {
       ...d,
       ...p,
       blueprints: Array.isArray(p.blueprints) ? p.blueprints : d.blueprints,
@@ -56,6 +61,8 @@ export function loadMeta(): MetaSave {
       buffs: p.buffs && typeof p.buffs === 'object' ? p.buffs : {},
       milestones: p.milestones && typeof p.milestones === 'object' ? p.milestones : {},
     };
+    merged.contractLevel = contractUnlocked(merged) ? clampContractLevel(merged.contractLevel) : 0;
+    return merged;
   } catch {
     return defaultMeta();
   }
@@ -123,7 +130,7 @@ export function setContractLevel(m: MetaSave, lv: number): void {
     m.contractLevel = 0;
     return;
   }
-  m.contractLevel = Math.max(0, Math.min(10, Math.round(lv)));
+  m.contractLevel = clampContractLevel(lv);
   saveMeta(m);
 }
 

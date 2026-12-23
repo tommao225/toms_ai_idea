@@ -231,6 +231,8 @@ const sealed = economy.carryItems && economy.carryItems.sealedClear;
 
 const buffIds = economy.meta.buffs.map((b) => b.id);
 must(economy.meta.buffs.length === 4, '守城根基应为 4 条');
+must(economy.meta.contracts.maxLevel === 5, '围城契约最高应为 5 级');
+must(economy.carryItems.sealedClear.acquire.requireContractLevelMin <= economy.meta.contracts.maxLevel, '封存毁灭契约门槛不得超过围城契约最高级');
 for (const b of economy.meta.buffs) {
   must(b.levels.length === 3 && b.costs.length === 3, `${b.name} 应为 3 级、每级有价格`);
   must(b.levels.every((v, i) => i === 0 || v > b.levels[i - 1]), `${b.name} 的等级数值应递增`);
