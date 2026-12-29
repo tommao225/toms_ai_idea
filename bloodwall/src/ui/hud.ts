@@ -216,7 +216,7 @@ function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   ctx.strokeStyle = edge;
   ctx.lineWidth = 2;
   ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-  text(ctx, '阵型', b.x + b.w / 2, b.y + b.h / 2, 22, ink, 'center', true);
+  text(ctx, '阵型', b.x + b.w / 2, b.y + b.h / 2, 22, ink, 'center', false);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
