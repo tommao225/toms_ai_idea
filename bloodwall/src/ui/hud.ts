@@ -205,18 +205,20 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   void ui;
 }
 
-/** 顶栏左侧的「阵型」按钮（与区块同高 60）：低饱和钢蓝底 + 灰蓝边框 + 浅字，仅文字居中 */
+/** 顶栏左侧的「阵型」按钮（与区块同高 60）：与区块同一套边框语言——1px 细边 + 左侧 4px 粗色条，浅字居中 */
 function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   const b = arrangeBtn;
   const [base, edge, ink] = pal.items.formation;
   ctx.fillStyle = base;
   ctx.fillRect(b.x, b.y, b.w, b.h);
   ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, 5);
+  ctx.fillRect(b.x + 4, b.y + 1, b.w - 5, 5);
   ctx.strokeStyle = edge;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-  text(ctx, '阵型', b.x + b.w / 2, b.y + b.h / 2, 22, ink, 'center', false);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+  ctx.fillStyle = ink;
+  ctx.fillRect(b.x, b.y, 4, b.h);
+  text(ctx, '阵型', b.x + 4 + (b.w - 4) / 2, b.y + b.h / 2, 22, ink, 'center', false);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
