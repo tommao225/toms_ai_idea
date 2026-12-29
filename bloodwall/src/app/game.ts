@@ -461,6 +461,38 @@ export class Game {
     if (ok) this.shake = Math.max(this.shake, 5);
   }
 
+  /** 触发第 i 个屋顶重器位（顶部三个绝境武器按钮共用）：有尸山瞄坡面中段，否则默认落点 */
+  private fireHeavySlotAt(i: number): void {
+    const pile = this.world.pile;
+    let tx = Math.round(geo.W * 0.62);
+    let ty = Math.round(geo.groundY - 320);
+    if (pile.volume > 0) {
+      const base = pile.baseCols();
+      let col = Math.max(0, Math.min(geo.maxCols - 1, Math.round((base - 1) * 0.55)));
+      if (pile.heights[col] <= 0) {
+        let best = -1;
+        let bestD = Infinity;
+        for (let c = 0; c < base; c++) {
+          if (pile.heights[c] <= 0) continue;
+          const d = Math.abs(c - col);
+          if (d < bestD) {
+            bestD = d;
+            best = c;
+          }
+        }
+        col = best;
+      }
+      if (col >= 0 && pile.heights[col] > 0) {
+        tx = pile.columnX(col);
+        ty = pile.topY(col) + 6;
+      }
+    }
+    if (this.world.status === 'playing' && !this.paused) {
+      const ok = this.world.fireHeavyAtSlot(i, tx, ty);
+      if (ok) this.shake = Math.max(this.shake, 5);
+    }
+  }
+
   private onPointer(e: PointerEvent): void {
     e.preventDefault();
     // 多指触摸时只认第一根手指，避免双指同时触发两个操作
@@ -491,54 +523,28 @@ export class Game {
       this.paused = false;
       return;
     }
-    // 左下角「阵型」按钮：触屏与鼠标都可点，打开即暂停并进入摆位面板
-    if (this.run && this.rectHit(arrangeBtn, p.x, p.y, slop)) {
+    // 顶栏按钮（阵型 + 三个绝境武器）：按到矩形边界的距离取最近；精确命中（距离 0）优先，触屏再外扩 slop
+    let bar = '';
+    let barIdx = -1;
+    let barD = Infinity;
+    const consider = (r: { x: number; y: number; w: number; h: number }, kind: string, idx: number): void => {
+      const dx = Math.max(0, r.x - p.x, p.x - (r.x + r.w));
+      const dy = Math.max(0, r.y - p.y, p.y - (r.y + r.h));
+      const d = Math.hypot(dx, dy);
+      if (d <= slop && d < barD) {
+        barD = d;
+        bar = kind;
+        barIdx = idx;
+      }
+    };
+    if (this.run) consider(arrangeBtn, 'arrange', 0);
+    for (let i = 0; i < heavyBtns.length; i++) consider(heavyBtns[i], 'heavy', i);
+    if (bar === 'arrange') {
       this.handleAction('arrange');
       return;
     }
-    let heavyIdx = -1;
-    let heavyD = Infinity;
-    for (let i = 0; i < heavyBtns.length; i++) {
-      const b = heavyBtns[i];
-      if (!this.rectHit(b, p.x, p.y, slop)) continue;
-      const dx = Math.max(0, Math.abs(p.x - (b.x + b.w / 2)) - b.w / 2);
-      const dy = Math.max(0, Math.abs(p.y - (b.y + b.h / 2)) - b.h / 2);
-      const d = Math.hypot(dx, dy);
-      if (d < heavyD) {
-        heavyD = d;
-        heavyIdx = i;
-      }
-    }
-    if (heavyIdx >= 0) {
-      const i = heavyIdx;
-      const pile = this.world.pile;
-      let tx = Math.round(geo.W * 0.62);
-      let ty = Math.round(geo.groundY - 320);
-      if (pile.volume > 0) {
-        const base = pile.baseCols();
-        let col = Math.max(0, Math.min(geo.maxCols - 1, Math.round((base - 1) * 0.55)));
-        if (pile.heights[col] <= 0) {
-          let best = -1;
-          let bestD = Infinity;
-          for (let c = 0; c < base; c++) {
-            if (pile.heights[c] <= 0) continue;
-            const d = Math.abs(c - col);
-            if (d < bestD) {
-              bestD = d;
-              best = c;
-            }
-          }
-          col = best;
-        }
-        if (col >= 0 && pile.heights[col] > 0) {
-          tx = pile.columnX(col);
-          ty = pile.topY(col) + 6;
-        }
-      }
-      if (this.world.status === 'playing' && !this.paused) {
-        const ok = this.world.fireHeavyAtSlot(i, tx, ty);
-        if (ok) this.shake = Math.max(this.shake, 5);
-      }
+    if (bar === 'heavy') {
+      this.fireHeavySlotAt(barIdx);
       return;
     }
     if (p.y > geo.groundY + 12 || p.y < 84) return;

@@ -22,8 +22,8 @@ export const heavyBtns: Rect[] = [
   { x: 528, y: 20, w: 122, h: 36 },
 ];
 
-/** 顶栏内、标题右侧的钢蓝色「阵型」按钮：触屏没有 B 键，点它即暂停并进入摆位面板 */
-export const arrangeBtn: Rect = { x: 84, y: 18, w: 92, h: 40 };
+/** 顶栏左侧（标题/波次文字与武器区块之间）的低饱和钢蓝「阵型」按钮，与顶栏区块同高 60 */
+export const arrangeBtn: Rect = { x: 184, y: 8, w: 60, h: 60 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -133,10 +133,10 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   ctx.fillStyle = pal.structure[0];
   ctx.fillRect(0, 76, geo.W, 2);
 
-  // 左：标题 → 阵型按钮（drawHud 内绘制）→ 紧凑的波次与作战时间
-  text(ctx, '血墙', 20, CY, 26, ui.text, 'left', true);
-  text(ctx, w.wave > 0 ? `${w.wave}/12 波` : 'W0 演示', 188, 28, 14, ui.accent, 'left', true);
-  text(ctx, fmtTime(w.time), 188, 49, 13, ui.muted, 'left', false, true);
+  // 左：标题、波次（数字 + 波名）与计时（含幕名）；右侧紧邻「阵型」按钮（drawHud 内绘制）
+  text(ctx, '血墙', 24, 29, 26, ui.text, 'left', true);
+  text(ctx, w.wave > 0 ? `${w.wave}/12 ${w.waveLabel}` : 'W0 演示', 86, 29, 13, ui.accent, 'left', false);
+  text(ctx, `${fmtTime(w.time)}${w.actName ? ` · ${w.actName}` : ''}`, 24, 54, 13, ui.muted, 'left', false, true);
 
   const pulse = Math.floor(t * 6) % 2 === 0;
   const normalCount = w.weapons.filter((x) => !x.heavy).length;
@@ -205,31 +205,18 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   void ui;
 }
 
-/** 顶栏内的钢蓝色「阵型」按钮：2×2 小方格图标 + 文字，白边浅色字，内容水平居中 */
+/** 顶栏左侧的「阵型」按钮（与区块同高 60）：低饱和钢蓝底 + 灰蓝边框 + 浅字，仅文字居中 */
 function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   const b = arrangeBtn;
-  const blue = pal.items.shield[0];
-  const light = pal.items.shield[1];
-  ctx.fillStyle = blue;
+  const [base, edge, ink] = pal.items.formation;
+  ctx.fillStyle = base;
   ctx.fillRect(b.x, b.y, b.w, b.h);
-  ctx.fillStyle = 'rgba(255,255,255,0.16)';
-  ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, 6);
-  ctx.strokeStyle = light;
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, 5);
+  ctx.strokeStyle = edge;
   ctx.lineWidth = 2;
   ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-  const iconW = 18;
-  const gap = 7;
-  const textW = 44;
-  const startX = b.x + Math.max(10, Math.round((b.w - (iconW + gap + textW)) / 2));
-  const iy = b.y + Math.round((b.h - iconW) / 2);
-  for (let r = 0; r < 2; r++) {
-    for (let c = 0; c < 2; c++) {
-      const on = r === 0 && c === 1;
-      ctx.fillStyle = on ? light : 'rgba(232,228,216,0.34)';
-      ctx.fillRect(startX + c * 10, iy + r * 10, 8, 8);
-    }
-  }
-  text(ctx, '阵型', startX + iconW + gap, b.y + b.h / 2, 22, light, 'left', true);
+  text(ctx, '阵型', b.x + b.w / 2, b.y + b.h / 2, 22, ink, 'center', true);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {

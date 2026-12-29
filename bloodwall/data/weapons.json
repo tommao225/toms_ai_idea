@@ -185,7 +185,7 @@
       "role": "六联装齐射，瞄准全屏、落点范围爆破",
       "sprite": "turret_missile",
       "rangeFactor": 1,
-      "cooldown": 30,
+      "cooldown": 45,
       "salvo": 6,
       "damage": 40,
       "upgradeText": {
@@ -243,7 +243,7 @@
       "role": "瞄准全屏，粗束直线贯穿切割",
       "sprite": "turret_lasercannon",
       "rangeFactor": 1,
-      "cooldown": 30,
+      "cooldown": 60,
       "dps": 90,
       "duration": 3,
       "upgradeText": {

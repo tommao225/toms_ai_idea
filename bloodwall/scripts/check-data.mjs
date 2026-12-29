@@ -114,7 +114,8 @@ for (const id of heavyIds) {
   const w = weaponById[id];
   must(w.kill && w.kill.type !== 'single', `绝境武器 ${w.name} 应为范围或穿透攻击`);
   must(w.layer === 'heavy', `${w.name} 应为绝境武器`);
-  must(w.cooldown === 30, `${w.name} 的基础冷却（填充时间）应为 30 秒`);
+  const cdExpect = id === 'missile' ? 45 : id === 'lasercannon' ? 60 : 30;
+  must(w.cooldown === cdExpect, `${w.name} 的基础冷却（填充时间）应为 ${cdExpect} 秒`);
 }
 must(weaponById.missile.salvo === 6, '导弹应为六联装（齐射 6 枚）');
 must(weaponById.metalstorm.burstSeconds === 4 && weaponById.lasercannon.duration === 3, '金属风暴持续 4 秒、激光炮持续 3 秒');
@@ -264,6 +265,7 @@ for (const k of ['dark', 'mid', 'bright', 'mist']) must(palette.blood[k], `血�
 for (const k of ['gauge', 'gaugeDim', 'gaugeTrack']) must(palette.ui[k], `HUD 血量条缺少 ${k}`);
 must(palette.items.medkit[0] === '#f2eee4' && palette.items.medkit[1] === '#c8323f', '血包应为白底红十字');
 must(Array.isArray(palette.items.shield) && palette.items.shield.length >= 2, '盾牌应为自然语义配色');
+must(Array.isArray(palette.items.formation) && palette.items.formation.length === 3, '阵型按钮应为低饱和钢蓝三阶配色');
 must(palette.bloodFx.particleCap === 3600, '血液粒子上限应为 3600');
 must(palette.bloodFx.mistPerKill === 3 && palette.bloodFx.sprayPerKill === 2, '每只血粒系数应为 3 / 2');
 must(palette.bloodFx.globPerKill === 0.6 && palette.bloodFx.streakPerKill === 1, '大血块与血线系数应为 0.6 / 1');
