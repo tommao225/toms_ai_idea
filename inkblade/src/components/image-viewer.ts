@@ -1,3 +1,8 @@
+import { lockScroll, unlockScroll } from './scroll-lock';
+
+const OWNER = 'image-viewer';
+const SWIPE_CLOSE_PX = 70;
+
 export const imageViewerHtml = `
   <div class="image-viewer" id="image-viewer" hidden>
     <div class="image-viewer-scrim" data-viewer-close></div>
@@ -22,15 +27,43 @@ export function createImageViewer(signal: AbortSignal): ImageViewer | undefined 
   const close = () => {
     viewer.hidden = true;
     image.removeAttribute('src');
-    document.body.classList.remove('viewer-open');
+    unlockScroll(OWNER);
   };
 
   const open = (source: string, alt = '') => {
     image.src = source;
     image.alt = alt;
     viewer.hidden = false;
-    document.body.classList.add('viewer-open');
+    lockScroll(OWNER);
   };
+
+  // 手机上没有关闭按钮，下滑或上滑一段距离也能退出预览。
+  let touchStartY: number | null = null;
+  viewer.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    },
+    { signal, passive: true },
+  );
+  viewer.addEventListener(
+    'touchend',
+    (event) => {
+      if (touchStartY === null) return;
+      const endY = event.changedTouches[0]?.clientY ?? touchStartY;
+      const distance = endY - touchStartY;
+      touchStartY = null;
+      if (Math.abs(distance) >= SWIPE_CLOSE_PX) close();
+    },
+    { signal, passive: true },
+  );
+  viewer.addEventListener(
+    'touchcancel',
+    () => {
+      touchStartY = null;
+    },
+    { signal, passive: true },
+  );
 
   document.querySelectorAll<HTMLElement>('[data-viewer-close]').forEach((element) => {
     element.addEventListener('click', close, { signal });

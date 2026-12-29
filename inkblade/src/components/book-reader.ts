@@ -1,6 +1,9 @@
 ﻿import { asset, paragraphs } from '../lib/html';
 import type { Book } from '../types';
 import type { ImageViewer } from './image-viewer';
+import { lockScroll, unlockScroll } from './scroll-lock';
+
+const OWNER = 'book-reader';
 
 export const bookReaderHtml = `
   <div class="reader" id="reader" hidden>
@@ -50,7 +53,7 @@ export function createBookReader(book: Book, viewer: ImageViewer, signal: AbortS
 
   const close = () => {
     reader.hidden = true;
-    document.body.classList.remove('reader-open');
+    unlockScroll(OWNER);
     viewer.close();
   };
 
@@ -83,7 +86,7 @@ export function createBookReader(book: Book, viewer: ImageViewer, signal: AbortS
     showImage(page.image ?? book.coverImage, `${page.title}书页`);
     renderText();
     reader.hidden = false;
-    document.body.classList.add('reader-open');
+    lockScroll(OWNER);
     document.querySelector<HTMLButtonElement>('.reader-close')?.focus();
   };
 

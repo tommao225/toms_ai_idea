@@ -1,4 +1,5 @@
 import { layout } from './components/layout';
+import { resetScrollLock } from './components/scroll-lock';
 import { aboutPage } from './pages/about';
 import { bookPage } from './pages/book';
 import { booksPage } from './pages/books';
@@ -35,6 +36,8 @@ export function startRouter(): void {
 function renderRoute(): void {
   cleanup?.();
   cleanup = undefined;
+  // 全屏层开着时切走（比如手机返回手势），旧的滚动锁不能留在新页面上。
+  resetScrollLock();
 
   const { path, query } = parseHash();
   const result = route(path, query);
@@ -47,7 +50,7 @@ function renderRoute(): void {
   cleanup = result.cleanup;
 
   initHeader();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 function route(path: string, query: URLSearchParams): PageResult {

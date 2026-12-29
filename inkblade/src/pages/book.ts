@@ -15,7 +15,8 @@ function highlightPage(focusPage?: string | null): void {
 
   requestAnimationFrame(() => {
     const top = row.getBoundingClientRect().top + window.scrollY - 140;
-    window.scrollTo({ top, behavior: 'smooth' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
     row.classList.add('is-flash');
     row.addEventListener('animationend', () => row.classList.remove('is-flash'), { once: true });
   });

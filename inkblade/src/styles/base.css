@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -19,9 +19,20 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
-body.reader-open {
+/* 全屏阅读层/图片预览打开时锁页面滚动；用 body 固定定位兼容 iOS Safari。 */
+html.scroll-locked {
+  overflow: hidden;
+}
+
+body.scroll-locked {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   overflow: hidden;
 }
 
