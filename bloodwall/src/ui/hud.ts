@@ -22,8 +22,8 @@ export const heavyBtns: Rect[] = [
   { x: 528, y: 20, w: 122, h: 36 },
 ];
 
-/** 战斗中顶栏下方左侧的「阵型」按钮：触屏没有 B 键，点它即暂停并进入摆位面板 */
-export const arrangeBtn: Rect = { x: 58, y: 88, w: 156, h: 72 };
+/** 顶栏内、标题右侧的钢蓝色「阵型」按钮：触屏没有 B 键，点它即暂停并进入摆位面板 */
+export const arrangeBtn: Rect = { x: 84, y: 18, w: 92, h: 40 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -46,7 +46,7 @@ function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, si
   ctx.fillText(s, Math.round(x), Math.round(y));
 }
 
-/** 顶栏分组区块：淡色底 + 同色 1px 框 + 左侧 4px 色条 */
+/** 顶栏分组区块：淡色底 + 同色 1px 框 + 左侧 4px 色条（stripeH 可单独把色条缩短并垂直居中） */
 function drawGroup(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -56,6 +56,7 @@ function drawGroup(
   line: string,
   fill: string,
   stripe: string,
+  stripeH?: number,
 ): void {
   ctx.fillStyle = fill;
   ctx.fillRect(x, y, w, h);
@@ -63,7 +64,8 @@ function drawGroup(
   ctx.lineWidth = 1;
   ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   ctx.fillStyle = stripe;
-  ctx.fillRect(x, y, 4, h);
+  const sh = stripeH ?? h;
+  ctx.fillRect(x, y + Math.round((h - sh) / 2), 4, sh);
 }
 
 /** 单行统计：标签 + 数值水平并排，垂直居中于 y，返回结束 x */
@@ -131,20 +133,10 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   ctx.fillStyle = pal.structure[0];
   ctx.fillRect(0, 76, geo.W, 2);
 
-  // 左：标题、波次与作战时间
-  text(ctx, '血墙', 24, 29, 26, ui.text, 'left', true);
-  text(ctx, w.wave > 0 ? `第 ${w.wave}/12 波 · ${w.waveLabel}` : 'W0 实机切片', 90, 29, 15, ui.accent, 'left', false);
-  text(
-    ctx,
-    `作战时间 ${fmtTime(w.time)}${w.actName ? ` · ${w.actName}` : ''}`,
-    24,
-    54,
-    14,
-    ui.muted,
-    'left',
-    false,
-    true,
-  );
+  // 左：标题 → 阵型按钮（drawHud 内绘制）→ 紧凑的波次与作战时间
+  text(ctx, '血墙', 20, CY, 26, ui.text, 'left', true);
+  text(ctx, w.wave > 0 ? `${w.wave}/12 波` : 'W0 演示', 188, 28, 14, ui.accent, 'left', true);
+  text(ctx, fmtTime(w.time), 188, 49, 13, ui.muted, 'left', false, true);
 
   const pulse = Math.floor(t * 6) % 2 === 0;
   const normalCount = w.weapons.filter((x) => !x.heavy).length;
@@ -187,7 +179,7 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   const inside = w.insideCount;
   const breaching = inside >= w.breachLimit;
   const thLine = breaching ? (pulse ? pal.blood.mist : pal.blood.bright) : pal.blood.mid;
-  drawGroup(ctx, 1530, PANEL_Y, 366, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright);
+  drawGroup(ctx, 1530, PANEL_Y, 366, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright, 28);
   const dimLabel = 'rgba(224,96,104,0.72)';
   const tx = inlineStat(
     ctx,
@@ -213,29 +205,31 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   void ui;
 }
 
-/** 左上角「阵型」按钮：2×2 小方格图标 + 文字，暗底黄铜框，内容水平居中 */
+/** 顶栏内的钢蓝色「阵型」按钮：2×2 小方格图标 + 文字，白边浅色字，内容水平居中 */
 function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   const b = arrangeBtn;
-  ctx.fillStyle = 'rgba(14,16,13,0.82)';
+  const blue = pal.items.shield[0];
+  const light = pal.items.shield[1];
+  ctx.fillStyle = blue;
   ctx.fillRect(b.x, b.y, b.w, b.h);
-  ctx.strokeStyle = pal.brass[1];
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, 6);
+  ctx.strokeStyle = light;
   ctx.lineWidth = 2;
   ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-  ctx.fillStyle = pal.brass[2];
-  ctx.fillRect(b.x, b.y, 5, b.h);
-  const iconW = 27;
-  const gap = 10;
-  const textW = 48;
-  const startX = b.x + Math.max(14, Math.round((b.w - (iconW + gap + textW)) / 2));
+  const iconW = 18;
+  const gap = 7;
+  const textW = 44;
+  const startX = b.x + Math.max(10, Math.round((b.w - (iconW + gap + textW)) / 2));
   const iy = b.y + Math.round((b.h - iconW) / 2);
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < 2; c++) {
       const on = r === 0 && c === 1;
-      ctx.fillStyle = on ? pal.brass[2] : 'rgba(196,148,70,0.28)';
-      ctx.fillRect(startX + c * 15, iy + r * 15, 12, 12);
+      ctx.fillStyle = on ? light : 'rgba(232,228,216,0.34)';
+      ctx.fillRect(startX + c * 10, iy + r * 10, 8, 8);
     }
   }
-  text(ctx, '阵型', startX + iconW + gap, b.y + b.h / 2, 24, pal.brass[2], 'left', true);
+  text(ctx, '阵型', startX + iconW + gap, b.y + b.h / 2, 22, light, 'left', true);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
@@ -271,6 +265,6 @@ export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean
     ctx.fillStyle = 'rgba(10,11,9,0.62)';
     ctx.fillRect(0, 0, geo.W, geo.H);
     text(ctx, '已暂停', geo.W / 2, geo.H / 2 - 12, 58, ui.text, 'center', true);
-    text(ctx, '点击继续 · 左上角调整阵型（B）', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
+    text(ctx, '点击继续 · 顶栏「阵型」调整（B）', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
   }
 }
