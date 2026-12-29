@@ -261,13 +261,18 @@ main {
 
   .site-nav {
     position: fixed;
+    /* 手机导航展开时取消桌面端的列定位：header 的 backdrop-filter 会成为
+       固定定位子元素的包含块，保留 grid-column/justify-self 会把下拉框挤成
+       中间一条窄条。 */
+    grid-column: auto;
+    justify-self: stretch;
     inset: 76px 0 auto;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 12px var(--gutter) 24px;
-    background: rgba(8, 9, 10, 0.98);
+    background: var(--ink);
     border-bottom: 1px solid var(--line);
   }
 
