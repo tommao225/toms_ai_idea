@@ -22,8 +22,8 @@ export const heavyBtns: Rect[] = [
   { x: 528, y: 20, w: 122, h: 36 },
 ];
 
-/** 战斗中左下角的「阵型」按钮：触屏没有 B 键，点它即暂停并进入摆位面板 */
-export const arrangeBtn: Rect = { x: 16, y: 972, w: 188, h: 76 };
+/** 战斗中顶栏下方左侧的「阵型」按钮：触屏没有 B 键，点它即暂停并进入摆位面板 */
+export const arrangeBtn: Rect = { x: 58, y: 88, w: 156, h: 72 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -213,7 +213,7 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   void ui;
 }
 
-/** 左下角「阵型」按钮：2×2 小方格图标 + 文字，暗底黄铜框 */
+/** 左上角「阵型」按钮：2×2 小方格图标 + 文字，暗底黄铜框，内容水平居中 */
 function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   const b = arrangeBtn;
   ctx.fillStyle = 'rgba(14,16,13,0.82)';
@@ -223,16 +223,19 @@ function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
   ctx.fillStyle = pal.brass[2];
   ctx.fillRect(b.x, b.y, 5, b.h);
-  const ix = b.x + 20;
-  const iy = b.y + b.h / 2 - 14;
+  const iconW = 27;
+  const gap = 10;
+  const textW = 48;
+  const startX = b.x + Math.max(14, Math.round((b.w - (iconW + gap + textW)) / 2));
+  const iy = b.y + Math.round((b.h - iconW) / 2);
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < 2; c++) {
       const on = r === 0 && c === 1;
       ctx.fillStyle = on ? pal.brass[2] : 'rgba(196,148,70,0.28)';
-      ctx.fillRect(ix + c * 17, iy + r * 17, 13, 13);
+      ctx.fillRect(startX + c * 15, iy + r * 15, 12, 12);
     }
   }
-  text(ctx, '阵型', ix + 48, b.y + b.h / 2, 26, pal.brass[2], 'left', true);
+  text(ctx, '阵型', startX + iconW + gap, b.y + b.h / 2, 24, pal.brass[2], 'left', true);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
@@ -268,6 +271,6 @@ export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean
     ctx.fillStyle = 'rgba(10,11,9,0.62)';
     ctx.fillRect(0, 0, geo.W, geo.H);
     text(ctx, '已暂停', geo.W / 2, geo.H / 2 - 12, 58, ui.text, 'center', true);
-    text(ctx, '点击继续 · 左下角调整阵型（B）', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
+    text(ctx, '点击继续 · 左上角调整阵型（B）', geo.W / 2, geo.H / 2 + 42, 22, ui.muted, 'center');
   }
 }
