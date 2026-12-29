@@ -31,7 +31,7 @@ export function renderLoot(ctx: CanvasRenderingContext2D, view: UiView): Hit[] {
       ctx.strokeRect(x - 5, y - 5, cw + 10, h + 10);
       text(ctx, '已选', x + cw - 28, y + 30, 16, pal.brass[2], 'right', true);
     }
-    const tag = card.kind === 'mod' ? '改装' : card.kind === 'system' ? '毁灭协议' : '补给包';
+    const tag = card.kind === 'mod' ? '改装' : '补给包';
     text(ctx, tag, x + cw / 2, y + 52, 15, pal.ui.muted, 'center');
     text(ctx, card.name, x + cw / 2, y + 116, 32, pal.ui.text, 'center', true);
     text(ctx, card.tier === 'orange' ? '原型' : card.tier === 'purple' ? '特制' : '制式', x + cw / 2, y + 158, 16, tierColor(card.tier), 'center', true);

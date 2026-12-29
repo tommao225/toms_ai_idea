@@ -36,8 +36,6 @@ export interface RunState {
   loot: Card[] | null;
   /** 战利品当前选中卡索引（确认前可反复更换） */
   lootChosen: number | null;
-  carriedSealed: boolean;
-  sealedFound: boolean;
   /** 新武器部署：等待玩家点空位 */
   deploy: PendingDeploy | null;
   /** 阵型部署面板（军需整备内随时可打开调整/交换位置） */
@@ -46,7 +44,7 @@ export interface RunState {
   arrangeSel: string | null;
 }
 
-export function newRun(carriedSealed: boolean): RunState {
+export function newRun(): RunState {
   return {
     nextWave: 1,
     lastBossKilled: false,
@@ -57,8 +55,6 @@ export function newRun(carriedSealed: boolean): RunState {
     shop: [],
     loot: null,
     lootChosen: null,
-    carriedSealed,
-    sealedFound: false,
     deploy: null,
     arrangeOpen: false,
     arrangeSel: null,
@@ -71,7 +67,7 @@ export function prepareQuartermaster(run: RunState, world: World, meta: MetaSave
   run.draftChosen = null;
   run.draftSlot = null;
   const draftWeapons = run.draft.filter((c) => c.kind === 'weapon').map((c) => c.id);
-  const draftMods = run.draft.filter((c) => c.kind === 'mod' || c.kind === 'system').map((c) => c.id);
+  const draftMods = run.draft.filter((c) => c.kind === 'mod').map((c) => c.id);
   run.shop = makeShop(world, meta, completed, Math.random, draftWeapons, draftMods);
   run.deploy = null;
   run.arrangeOpen = false;
@@ -117,7 +113,7 @@ export function commitDraft(run: RunState, world: World): boolean {
   return true;
 }
 
-/** 当前选中项是否已完整（普通/改装/协议/补给=选中即可；武器=还需选定空槽位） */
+/** 当前选中项是否已完整（武器=还需选定空槽位；改装/补给=选中即可） */
 export function draftReady(run: RunState): boolean {
   if (run.draftChosen === null) return false;
   const card = run.draft[run.draftChosen];

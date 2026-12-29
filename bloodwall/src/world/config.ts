@@ -30,8 +30,6 @@ export const geo = {
   maxCols: layout.corpsePile.maxColumns,
   maxHeight: layout.corpsePile.maxHeightCells,
   maxZombies: layout.corpsePile.maxZombies,
-  residueH: s(layout.corpsePile.residueHeight),
-  residueSec: layout.corpsePile.residueSeconds,
   weaponW: s(layout.weaponSprite.width),
   weaponH: s(layout.weaponSprite.height),
   heavyW: s(layout.heavySprite.width),
@@ -50,11 +48,6 @@ export const geo = {
   overflowCell: layout.corpsePile.maxHeightCells - 4,
 } as const;
 
-export const clearDef = {
-  killsPerCharge: weaponsData.clear.killsPerCharge as number,
-  maxCharges: weaponsData.clear.maxCharges as number,
-  startingCharges: weaponsData.clear.startingCharges as number,
-} as const;
 export const PILE_CELL_HP = 24;
 
 export interface EnemyDef {
@@ -75,7 +68,6 @@ export interface EnemyDef {
   smashCount?: number;
   mass: number;
   scrap: number;
-  clearDamage: number;
   sprite: { width: number; height: number };
   ability?: string;
 }

@@ -50,7 +50,7 @@ export function renderQuartermaster(ctx: CanvasRenderingContext2D, view: UiView)
   const act = getActForWave(next);
   const rule = act.rule;
 
-  pageBackdrop(ctx, 1920, 1080, `军需整备 · 第 ${next} / 12 波`, `废料 ${w.scrap} · 毁灭 ×${w.charges}`);
+  pageBackdrop(ctx, 1920, 1080, `军需整备 · 第 ${next} / 12 波`, `废料 ${w.scrap}`);
 
   // 三栏比例：免费三选一 40% / 商店 35% / 下波情报 25%（各栏统一 106–1036 高）
   const PAD = 40;
@@ -89,7 +89,7 @@ export function renderQuartermaster(ctx: CanvasRenderingContext2D, view: UiView)
       ctx.lineWidth = 3;
       ctx.strokeRect(rect.x - 4, rect.y - 4, rect.w + 8, rect.h + 8);
     }
-    const tag = card.kind === 'weapon' ? '武器位' : card.kind === 'mod' ? '改装位' : card.kind === 'system' ? '毁灭协议' : '补给位';
+    const tag = card.kind === 'weapon' ? '武器位' : card.kind === 'mod' ? '改装位' : '补给位';
     text(ctx, `${tag} · ${tierName(card.tier)}`, CARD_X + 28, cy + 34, 15, tierColor(card.tier), 'left', true);
     text(ctx, card.name, CARD_X + 28, cy + 82, 28, pal.ui.text, 'left', true);
     wrapLines(card.desc, 34)
@@ -132,7 +132,7 @@ export function renderQuartermaster(ctx: CanvasRenderingContext2D, view: UiView)
     ctx.fillStyle = item.sold ? pal.structure[0] : tierColor(item.tier);
     ctx.fillRect(MX + 16, sy, 5, 98);
     rarityFrame(ctx, MX + 16, sy, MW - 32, 98, item.tier, { dim: item.sold });
-    const slotName = item.slot === 'weapon' ? '武器' : item.slot === 'mod' ? '改装' : '充能';
+    const slotName = item.slot === 'weapon' ? '武器' : '改装';
     const descFirst = wrapLines(item.desc, 30)[0] ?? '';
     text(ctx, `${slotName} · ${tierName(item.tier)}`, MX + 34, sy + 20, 13, item.sold ? pal.ui.muted : tierColor(item.tier), 'left', true);
     text(ctx, item.name, MX + 34, sy + 46, 19, item.sold ? '#6c6a60' : pal.ui.text, 'left', true);

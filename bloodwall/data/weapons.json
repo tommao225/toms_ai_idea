@@ -14,27 +14,6 @@
     "maxLevel": 3,
     "note": "费用见 economy.json 的 upgrade.costs；L2 数值强化，L3 质变；所有武器只能在本局内用废料升级，局外没有武器等级与伤害强化"
   },
-  "clear": {
-    "id": "clear",
-    "name": "毁灭",
-    "chargeSource": "weaponKills",
-    "killsPerCharge": 1200,
-    "maxCharges": 2,
-    "startingCharges": 0,
-    "gainNote": "充能只来自武器击杀（击杀僵尸或削掉尸山格）：每 1200 击杀 +1 次毁灭，最多存 2 次；尸山堆积、时间与毁灭本身都不充能",
-    "clearsInside": true,
-    "resetsBreach": true,
-    "killsNormal": true,
-    "usesEnemyClearDamage": true,
-    "mods": [
-      "sys_chain",
-      "sys_aftershock",
-      "sys_bloodtax",
-      "sys_frost",
-      "sys_fortify",
-      "sys_immolate"
-    ]
-  },
   "weapons": [
     {
       "id": "mg",
@@ -206,7 +185,7 @@
       "role": "六联装齐射，瞄准全屏、落点范围爆破",
       "sprite": "turret_missile",
       "rangeFactor": 1,
-      "cooldown": 11,
+      "cooldown": 30,
       "salvo": 6,
       "damage": 40,
       "upgradeText": {
@@ -235,7 +214,7 @@
       "role": "瞄准全屏，瞄准点周围倾泻弹幕带",
       "sprite": "turret_metalstorm",
       "rangeFactor": 1,
-      "cooldown": 10,
+      "cooldown": 30,
       "burstRounds": 1200,
       "burstSeconds": 4,
       "damage": 4,
@@ -264,7 +243,7 @@
       "role": "瞄准全屏，粗束直线贯穿切割",
       "sprite": "turret_lasercannon",
       "rangeFactor": 1,
-      "cooldown": 13,
+      "cooldown": 30,
       "dps": 90,
       "duration": 3,
       "upgradeText": {
@@ -473,48 +452,6 @@
       "for": "lasercannon",
       "tier": "purple",
       "effect": "光束路径留下 4 秒灼烧带"
-    },
-    {
-      "id": "sys_chain",
-      "name": "连锁回路",
-      "for": "clear",
-      "tier": "purple",
-      "effect": "毁灭后返还 25% 毁灭充能进度（300 击杀）"
-    },
-    {
-      "id": "sys_aftershock",
-      "name": "二次坍缩",
-      "for": "clear",
-      "tier": "orange",
-      "effect": "毁灭 1 秒后对残存目标再造成 50% 伤害"
-    },
-    {
-      "id": "sys_bloodtax",
-      "name": "血税",
-      "for": "clear",
-      "tier": "purple",
-      "effect": "毁灭获得的废料 +30%"
-    },
-    {
-      "id": "sys_frost",
-      "name": "冷凝",
-      "for": "clear",
-      "tier": "blue",
-      "effect": "毁灭后 4 秒内新到僵尸移速与攀爬 -40%"
-    },
-    {
-      "id": "sys_fortify",
-      "name": "缓冲闸",
-      "for": "clear",
-      "tier": "purple",
-      "effect": "失守阈值 +2 只"
-    },
-    {
-      "id": "sys_immolate",
-      "name": "残焰",
-      "for": "clear",
-      "tier": "orange",
-      "effect": "毁灭后残骸带燃烧 6 秒，点燃新堆上来的僵尸"
     }
   ]
 }

@@ -28,6 +28,8 @@ export interface Zombie {
   slowT: number;
   /** 是否为首领（计分与击杀统计用） */
   boss: boolean;
+  /** 出生时所在波次（用于波次击杀进度） */
+  wave: number;
 }
 
 /** 尸山塌方时翻滚的单个尸体（渲染层按抛物线画） */
@@ -75,7 +77,7 @@ export interface Weapon {
   heat: number;
   /** 局内升级等级 1–3（局末清零） */
   level: number;
-  /** 已装配的改装/毁灭协议 id（来自本局三选一/商店/战利品） */
+  /** 已装配的武器改装 id（来自本局三选一/商店/战利品） */
   mods: string[];
   /** 由等级与改装算出的当前数值（applyWeaponStats 维护） */
   dmg: number;
@@ -169,7 +171,6 @@ export interface HeavyTracer {
 }
 
 export type WorldEvent =
-  | { type: 'clear'; cells: number; profile: number[]; insideKilled: number }
   | { type: 'explode'; x: number; y: number; radius: number; cells: number; zombieKills: number; heavy?: boolean }
   | { type: 'hit'; x: number; y: number; kind: 'pile' | 'zombie' | 'kill' }
   | { type: 'defeat' };

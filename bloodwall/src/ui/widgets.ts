@@ -14,9 +14,8 @@ export interface UiView {
   meta: import('../world/meta').MetaSave;
   world: import('../world/world').World;
   run: import('../app/run').RunState | null;
-  carrySealed: boolean;
   settle: import('../world/meta').SettlementResult | null;
-  result: { victory: boolean; clearedWave: number; carriedSealed: boolean } | null;
+  result: { victory: boolean; clearedWave: number } | null;
   screen: string;
 }
 

@@ -7,7 +7,7 @@ import { pal } from '../render/palette';
 import { createSprites, type SpriteBank } from '../render/sprites';
 import { PileView } from '../render/pileView';
 import { drawScene } from '../render/scene';
-import { clearBtn, drawHud, heavyBtns, inRect } from '../ui/hud';
+import { arrangeBtn, drawHud, heavyBtns, inRect } from '../ui/hud';
 import { renderTitle } from '../ui/title';
 import { renderMetaScreen } from '../ui/meta';
 import { renderDeployOverlay, renderQuartermaster } from '../ui/quartermaster';
@@ -62,9 +62,8 @@ export class Game {
 
   private meta: MetaSave = loadMeta();
   private run: RunState | null = null;
-  private carrySealed = false;
   private settle: SettlementResult | null = null;
-  private result: { victory: boolean; clearedWave: number; carriedSealed: boolean } | null = null;
+  private result: { victory: boolean; clearedWave: number } | null = null;
   private screen: Screen = 'title';
   private hits: Hit[] = [];
 
@@ -77,6 +76,8 @@ export class Game {
   private realT = 0;
   private hoverX = -1;
   private hoverY = -1;
+  /** 当前画布缩放（输出宽 / 逻辑 1920），触屏热区容错按它换算 */
+  private viewScale = 1;
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
@@ -85,6 +86,12 @@ export class Game {
     this.world = new World();
     this.fit();
     window.addEventListener('resize', () => this.fit());
+    window.addEventListener('orientationchange', () => this.scheduleFit());
+    window.visualViewport?.addEventListener('resize', () => this.fit());
+    document.addEventListener('fullscreenchange', () => this.scheduleFit());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) this.last = performance.now();
+    });
     window.addEventListener('keydown', (e) => this.onKey(e));
     canvas.addEventListener('pointerdown', (e) => this.onPointer(e));
     canvas.addEventListener('pointermove', (e) => this.onMove(e));
@@ -96,8 +103,26 @@ export class Game {
     requestAnimationFrame(this.loop);
   }
 
+  /** 横竖屏切换 / 全屏切换时，部分浏览器延迟更新视口尺寸，多补几次 fit */
+  private scheduleFit(): void {
+    this.fit();
+    window.setTimeout(() => this.fit(), 120);
+    window.setTimeout(() => this.fit(), 420);
+  }
+
+  /**
+   * 画布适配 #stage 的内容区：保持 16:9、在安全区（刘海/圆角）内居中缩放。
+   * 横屏手机、平板与桌面窗口走同一套逻辑；不改变逻辑坐标 1920×1080。
+   */
   private fit(): void {
-    const scale = Math.min(window.innerWidth / OUT_W, window.innerHeight / OUT_H);
+    const host = this.canvas.parentElement ?? document.body;
+    const cs = getComputedStyle(host);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(1, host.clientWidth - padX);
+    const availH = Math.max(1, host.clientHeight - padY);
+    const scale = Math.max(0.05, Math.min(availW / OUT_W, availH / OUT_H));
+    this.viewScale = scale;
     this.canvas.style.width = `${Math.floor(OUT_W * scale)}px`;
     this.canvas.style.height = `${Math.floor(OUT_H * scale)}px`;
   }
@@ -120,26 +145,17 @@ export class Game {
   }
 
   startRun(): void {
-    const carried = this.carrySealed && this.meta.sealedClear > 0;
-    if (carried) {
-      this.meta.sealedClear = Math.max(0, this.meta.sealedClear - 1);
-      saveMeta(this.meta);
-    }
-    this.carrySealed = false;
     const opts = {
       mode: 'run' as const,
       rule: ruleForWave(1),
       loadout: economy.startingLoadout.map((id) => ({ id, level: 1, mods: [] })),
-      systemMods: [],
       perks: this.meta.perks.slice(),
       startScrap: getBuff(this.meta, 'startingScrap'),
-      startChargeKills: getBuff(this.meta, 'startingChargeKills'),
-      startCharges: carried ? 1 : 0,
       breachHoldBonusSec: getBuff(this.meta, 'breachHoldBonusSec'),
       contractLevel: this.meta.contractLevel,
       bossHpMult: 1 + 0.15 * this.meta.contractLevel,
     };
-    this.run = newRun(carried);
+    this.run = newRun();
     this.world = new World(opts);
     this.world.startWave(1);
     this.screen = 'playing';
@@ -164,14 +180,10 @@ export class Game {
       clearedWave,
       victory,
       kills: this.world.kills,
-      maxClear: this.world.maxClear,
       bossKills: this.world.bossKills,
-      clears: this.world.clears,
-      charges: this.world.charges,
-      carriedSealed: this.run.carriedSealed,
     });
     this.settle = s;
-    this.result = { victory, clearedWave, carriedSealed: this.run.carriedSealed };
+    this.result = { victory, clearedWave };
     this.screen = 'settlement';
     this.hits = [];
   }
@@ -196,7 +208,6 @@ export class Game {
       meta: this.meta,
       world: this.world,
       run: this.run,
-      carrySealed: this.carrySealed,
       settle: this.settle,
       result: this.result,
       screen: this.screen,
@@ -217,9 +228,6 @@ export class Game {
         this.settle = null;
         this.result = null;
         saveMeta(this.meta);
-        break;
-      case 'carry':
-        if (this.meta.sealedClear > 0) this.carrySealed = !this.carrySealed;
         break;
       case 'contract+':
         if (contractUnlocked(this.meta)) setContractLevel(this.meta, this.meta.contractLevel + 1);
@@ -316,9 +324,36 @@ export class Game {
   }
 
   private onMove(e: PointerEvent): void {
+    // 只有鼠标悬停才显示射程与准星；手指拖动不产生悬停态
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const p = this.toLogical(e);
     this.hoverX = p.x;
     this.hoverY = p.y;
+  }
+
+  /** 命中查找：先精确命中；触屏时再在按钮外扩 slop 的范围内取最近的一个，避免小按钮难按 */
+  private hitAt(x: number, y: number, slop: number): Hit | undefined {
+    for (let i = this.hits.length - 1; i >= 0; i--) {
+      if (inRect(this.hits[i], x, y)) return this.hits[i];
+    }
+    if (slop <= 0) return undefined;
+    let best: Hit | undefined;
+    let bestD = Infinity;
+    for (let i = this.hits.length - 1; i >= 0; i--) {
+      const h = this.hits[i];
+      const dx = Math.max(0, Math.abs(x - (h.x + h.w / 2)) - h.w / 2);
+      const dy = Math.max(0, Math.abs(y - (h.y + h.h / 2)) - h.h / 2);
+      const d = Math.hypot(dx, dy);
+      if (d <= slop && d < bestD) {
+        bestD = d;
+        best = h;
+      }
+    }
+    return best;
+  }
+
+  private rectHit(r: { x: number; y: number; w: number; h: number }, x: number, y: number, slop: number): boolean {
+    return x >= r.x - slop && x <= r.x + r.w + slop && y >= r.y - slop && y <= r.y + r.h + slop;
   }
 
   private onKey(e: KeyboardEvent): void {
@@ -373,14 +408,7 @@ export class Game {
       else if (!this.paused) this.handleAction('arrange');
       return;
     }
-    if (e.code === 'Space') {
-      e.preventDefault();
-      if (this.world.status === 'defeat') {
-        this.restart();
-        return;
-      }
-      this.doClear();
-    } else if (e.code === 'KeyR') {
+    if (e.code === 'KeyR') {
       if (this.run) this.startRun();
       else this.restart();
     } else if (e.code === 'Digit1') {
@@ -397,14 +425,12 @@ export class Game {
     }
   }
 
-  private doClear(): void {
-    if (this.paused || this.world.status !== 'playing') return;
-    this.world.tryClear();
-  }
-
   private chooseHeavy(id: string): void {
     if (this.world.status !== 'playing' || this.paused) return;
-    this.world.mountHeavy(id);
+    if (!this.world.hasWeapon(id)) {
+      if (this.world.mode !== 'demo') return;
+      this.world.mountHeavy(id);
+    }
     this.world.selectHeavy(id);
     this.shake = Math.max(this.shake, 3);
   }
@@ -417,15 +443,19 @@ export class Game {
 
   private onPointer(e: PointerEvent): void {
     e.preventDefault();
+    // 多指触摸时只认第一根手指，避免双指同时触发两个操作
+    if (!e.isPrimary) return;
+    const touch = e.pointerType !== 'mouse' && e.pointerType !== '';
+    if (touch) {
+      this.hoverX = -1;
+      this.hoverY = -1;
+    }
     const p = this.toLogical(e);
+    // 触屏热区容错：手机横屏缩放到 0.36 左右时按钮只有十几 CSS 像素高，向外放宽约 16 CSS 像素就近命中
+    const slop = touch ? 16 / Math.max(0.2, this.viewScale) : 0;
     if (this.screen !== 'playing') {
-      for (let i = this.hits.length - 1; i >= 0; i--) {
-        const h = this.hits[i];
-        if (inRect(h, p.x, p.y)) {
-          this.handleAction(h.act, h.arg);
-          return;
-        }
-      }
+      const h = this.hitAt(p.x, p.y, slop);
+      if (h) this.handleAction(h.act, h.arg);
       return;
     }
     if (this.world.status === 'defeat') {
@@ -433,25 +463,34 @@ export class Game {
       return;
     }
     if (this.run?.arrangeOpen) {
-      for (let i = this.hits.length - 1; i >= 0; i--) {
-        const h = this.hits[i];
-        if (inRect(h, p.x, p.y)) {
-          this.handleAction(h.act, h.arg);
-          return;
-        }
-      }
+      const h = this.hitAt(p.x, p.y, slop);
+      if (h) this.handleAction(h.act, h.arg);
       return;
     }
     if (this.paused) {
       this.paused = false;
       return;
     }
-    if (inRect(clearBtn, p.x, p.y)) {
-      this.doClear();
+    // 左下角「阵型」按钮：触屏与鼠标都可点，打开即暂停并进入摆位面板
+    if (this.run && this.rectHit(arrangeBtn, p.x, p.y, slop)) {
+      this.handleAction('arrange');
       return;
     }
+    let heavyIdx = -1;
+    let heavyD = Infinity;
     for (let i = 0; i < heavyBtns.length; i++) {
-      if (!inRect(heavyBtns[i], p.x, p.y)) continue;
+      const b = heavyBtns[i];
+      if (!this.rectHit(b, p.x, p.y, slop)) continue;
+      const dx = Math.max(0, Math.abs(p.x - (b.x + b.w / 2)) - b.w / 2);
+      const dy = Math.max(0, Math.abs(p.y - (b.y + b.h / 2)) - b.h / 2);
+      const d = Math.hypot(dx, dy);
+      if (d < heavyD) {
+        heavyD = d;
+        heavyIdx = i;
+      }
+    }
+    if (heavyIdx >= 0) {
+      const i = heavyIdx;
       const pile = this.world.pile;
       let tx = Math.round(geo.W * 0.62);
       let ty = Math.round(geo.groundY - 320);
@@ -489,20 +528,21 @@ export class Game {
   private handleEvents(): void {
     for (const ev of this.world.consumeEvents()) {
       this.blood.onEvent(ev);
-      if (ev.type === 'clear') {
-        this.hitstop = Math.max(this.hitstop, 0.11);
-        this.flash = 1;
-        this.shake = Math.max(this.shake, 18);
-      } else if (ev.type === 'explode') {
+      if (ev.type === 'explode') {
+        const total = ev.cells + ev.zombieKills;
         if (ev.heavy) {
-          this.flash = Math.max(this.flash, 0.2);
-          this.shake = Math.max(this.shake, 8);
-          if (ev.cells >= 6) this.hitstop = Math.max(this.hitstop, 0.03);
+          this.flash = Math.max(this.flash, 0.28);
+          this.shake = Math.max(this.shake, 15);
+          if (total >= 8) this.hitstop = Math.max(this.hitstop, 0.032 + Math.min(0.03, total * 0.0007));
         } else {
-          this.flash = Math.max(this.flash, 0.1);
-          this.shake = Math.max(this.shake, 3);
-          if (ev.cells + ev.zombieKills >= 5) this.hitstop = Math.max(this.hitstop, 0.02);
+          // 小规模爆炸（持续武器汇总的 1–2 只）只给轻微反馈，避免连续顿帧拖慢节奏
+          const k = Math.min(1, total / 14);
+          this.flash = Math.max(this.flash, 0.09 + k * 0.13);
+          this.shake = Math.max(this.shake, 2.5 + k * 9);
+          if (total >= 6) this.hitstop = Math.max(this.hitstop, 0.02 + Math.min(0.045, total * 0.0012));
         }
+      } else if (ev.type === 'hit') {
+        if (ev.kind === 'kill') this.shake = Math.max(this.shake, 1.5);
       } else if (ev.type === 'defeat') {
         this.flash = Math.max(this.flash, 0.5);
         this.shake = Math.max(this.shake, 10);

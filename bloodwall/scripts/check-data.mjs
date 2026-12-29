@@ -31,7 +31,7 @@ must(pile.angleDegrees === 45, '尸山默认角应为 45°');
 must(pile.maxHeightCells * pile.cellHeight === layout.wall.height, '尸山最大高度应等于墙高');
 must(pile.maxColumns * pile.cellWidth === layout.wall.height, '45° 尸山最大底边应等于墙高');
 must(pile.maxZombies === pileCells && pileCells === 820, `尸山格数应为 ${pileCells}`);
-must(pile.cellWidth === 180 && pile.cellHeight === 180 && pile.residueHeight === 108, '尸山格应为 180×180、残骸带高 108');
+must(pile.cellWidth === 180 && pile.cellHeight === 180, '尸山格应为 180×180');
 must(layout.zombie.width === 180 && layout.zombie.height === 324, '站立僵尸应为 180×324');
 must(layout.weaponSprite.width === 864 && layout.weaponSprite.height === 648, '持续武器精灵应为 864×648');
 must(layout.heavySprite.width === 1152 && layout.heavySprite.height === 864, '重武器精灵应为 1152×864');
@@ -58,7 +58,7 @@ must(new Set(weaponIds).size === 9 && weaponIds.length === 9, '应有 9 种武�
 must(weaponIds.filter((id) => weapons.weapons.find((w) => w.id === id).layer === 'sustain').length === 6, '持续武器应为 6 种');
 must(weaponIds.filter((id) => weapons.weapons.find((w) => w.id === id).layer === 'heavy').length === 3, '重武器应为 3 种');
 for (const id of heavyIds) must(weaponIds.includes(id), `缺少绝境武器 ${id}`);
-must(new Set(modIds).size === modIds.length && modIds.length === 33, '改装/毁灭协议应为 33 条且不重复');
+must(new Set(modIds).size === modIds.length && modIds.length === 27, '武器改装应为 27 条且不重复');
 for (const w of weapons.weapons) {
   must(Array.isArray(w.mods) && w.mods.length === 3, `${w.name} 应有 3 条改装`);
   for (const id of w.mods) {
@@ -66,15 +66,8 @@ for (const w of weapons.weapons) {
     must(Boolean(mod) && mod.for === w.id, `${w.name} 的改装 ${id} 缺失或归属错误`);
   }
 }
-must(weapons.clear.mods.length === 6, '毁灭向毁灭协议应为 6 条');
-for (const id of weapons.clear.mods) {
-  const mod = weapons.mods.find((m) => m.id === id);
-  must(Boolean(mod) && mod.for === 'clear', `毁灭插件 ${id} 缺失或归属错误`);
-}
-const clr = weapons.clear;
-must(clr.chargeSource === 'weaponKills', '毁灭应由武器击杀充能');
-must(clr.killsPerCharge === 1200 && clr.maxCharges === 2 && clr.startingCharges === 0, '毁灭应为每 1200 击杀 +1 次、最多存 2 次、开局 0 次（至少 1000 击杀才给 1 次）');
-must(!('gainPerPileCell' in clr) && !('gainPerKill' in clr) && !('gainPerSecond' in clr) && !('gaugeMax' in clr), '毁灭不应再由尸山堆积、击杀或时间自动蓄压');
+must(!('clear' in weapons), '城墙清算机制已移除，不应再有 clear 配置');
+for (const m of weapons.mods) must(m.for !== 'clear', `改装 ${m.id} 不应再绑定到已移除的城墙清算`);
 must(weapons.targeting.sustain === 'auto' && weapons.targeting.heavy === 'manual', '持续武器自动、重武器手动');
 
 const enemyIds = enemies.types.map((e) => e.id);
@@ -84,11 +77,9 @@ const eById = Object.fromEntries(enemies.types.map((e) => [e.id, e]));
 must(eById.runner.speed === 486 && eById.sprinter.speed === 864, '疾行者应为 486、狂奔者应为 864 像素/秒');
 must(eById.stout.sprite.width > eById.walker.sprite.width && eById.stout.hp > eById.walker.hp, '悍尸应比行尸更大更厚');
 must(eById.brute.sprite.width === 360 && eById.brute.speed < eById.walker.speed && eById.brute.hp > eById.stout.hp, '壮尸应明显更大更慢更厚');
-must(eById.brute.clearDamage < 1 && eById.butcher.clearDamage < 1, '壮尸与屠夫应减免毁灭伤害');
 for (const e of enemies.types) {
-  must(typeof e.clearDamage === 'number' && e.clearDamage > 0 && e.clearDamage <= 1, `${e.name} 的 clearDamage 非法`);
+  must(!('clearDamage' in e), `${e.name} 不应再保留已移除的城墙清算减伤字段`);
   must(e.sprite && e.sprite.width >= 180 && e.sprite.height >= 324, `${e.name} 的精灵尺寸应不小于 180×324`);
-  must(typeof e.clearDamage === 'number' && e.clearDamage > 0 && e.clearDamage <= 1, `${e.name} 的 clearDamage 非法`);
   must(typeof e.scrap === 'number' && e.scrap > 0, `${e.name} 的废料掉落非法`);
   must(typeof e.speed === 'number' && e.speed > 0, `${e.name} 的速度非法`);
 }
@@ -123,6 +114,7 @@ for (const id of heavyIds) {
   const w = weaponById[id];
   must(w.kill && w.kill.type !== 'single', `绝境武器 ${w.name} 应为范围或穿透攻击`);
   must(w.layer === 'heavy', `${w.name} 应为绝境武器`);
+  must(w.cooldown === 30, `${w.name} 的基础冷却（填充时间）应为 30 秒`);
 }
 must(weaponById.missile.salvo === 6, '导弹应为六联装（齐射 6 枚）');
 must(weaponById.metalstorm.burstSeconds === 4 && weaponById.lasercannon.duration === 3, '金属风暴持续 4 秒、激光炮持续 3 秒');
@@ -147,13 +139,7 @@ for (const id of metaWeapons) {
 }
 const unlocked = [...economy.basePool.weapons, ...metaWeapons];
 must(new Set(unlocked).size === 9, '基础池加局外重器蓝图应刚好覆盖 9 种武器');
-const clearMods = new Set(weapons.clear.mods);
-for (const x of economy.meta.systemMods) {
-  must(clearMods.has(x.id), `局外毁灭协议 ${x.id} 不在毁灭向毁灭协议里`);
-  must(!economy.basePool.systemMods.includes(x.id), `毁灭协议 ${x.id} 不应默认解锁`);
-}
 must(economy.upgrade.costs.length === 2 && economy.upgrade.costs[0] === 30 && economy.upgrade.costs[1] === 70, '升级费用应为 2 级（30 / 70）');
-must(economy.shop.chargeGainPct === 25, '商店充能比例应为 25%');
 must(economy.draft.heavyEntryWave === 3 && economy.draft.maxHeavyOwned === 3, '重武器入场波次与持有上限应为第 3 波后、最多 3 把');
 must(economy.draft.structure && economy.draft.structure.join(',') === 'weapon,mod,supply', '三选一结构应为 武器位/改装位/补给位');
 
@@ -196,6 +182,7 @@ const rarity = economy.rarity;
   must(bossW.purple + bossW.orange === 100 && !('blue' in bossW), '首领战利品只出紫与橙且合计 100');
   must(Array.isArray(rarity.bossLoot.waves) && rarity.bossLoot.waves.join(',') === '4,8', '首领战利品只应在第 4、8 波（第 12 波后直接结算）');
   must(rarity.bossLoot.supplyPack.tier === 'blue' && Boolean(rarity.bossLoot.guarantee), '首领战利品补给包或保底说明缺失');
+  must(rarity.bossLoot.slots.join(',') === 'mod,mod,supplyPack', '首领战利品应为两张改装 + 补给包');
   const gb = rarity.globalBuffs;
   must(gb.tier === 'orange' && gb.inNormalPool === false && gb.maxPerRun === 1, '全局 buff 应为橙、不入普通池、每局最多 1 张');
   must(gb.chancePct > 0 && gb.chancePct <= 15 && gb.secondChancePct > gb.chancePct && gb.secondChancePct <= 30, '全局 buff 掉落概率应低且有递增保底');
@@ -203,40 +190,24 @@ const rarity = economy.rarity;
   must(rarity.pity.orange.afterNonOrangeOffers >= 3 && rarity.pity.purple.afterAllBlueDrafts >= 1, '橙/紫保底阈值缺失');
   must(rarity.pity.noDuplicate === true, '保底应声明同一组不出重复');
   const sp = economy.shop.priceByTier;
-  for (const slot of ['weapon', 'mod', 'charge']) must(sp[slot] && typeof sp[slot].blue === 'number', `商店缺少 ${slot} 蓝档价格`);
-  must(sp.weapon.blue === 90 && sp.mod.blue === 50 && sp.charge.blue === 40, '蓝档商店价格应保持 90/50/40');
+  for (const slot of ['weapon', 'mod']) must(sp[slot] && typeof sp[slot].blue === 'number', `商店缺少 ${slot} 蓝档价格`);
+  must(sp.weapon.blue === 90 && sp.mod.blue === 50, '蓝档商店价格应保持 90/50');
   must(sp.mod.purple > sp.mod.blue && sp.mod.orange > sp.mod.purple && sp.weapon.orange > sp.weapon.blue, '商店价格应随稀有度递增');
+  must(economy.shop.slots.join(',') === 'weapon,mod,mod', '商店应为武器 + 两张改装');
   for (const [slot, map] of Object.entries(sp)) for (const t of Object.keys(map)) must(tierIds.includes(t), `商店 ${slot} 引用了未知稀有度 ${t}`);
 }
 
-// 封存毁灭：唯一可带出局外的消耗品，必须极难获取、不可购买、库存 1、带入不增上限
-const sealed = economy.carryItems && economy.carryItems.sealedClear;
-{
-  must(Boolean(sealed), '缺少唯一可带出的毁灭道具：封存毁灭');
-  must(sealed.id === 'sealed_clear' && Boolean(sealed.name) && sealed.tier === 'orange' && sealed.unique === true, '封存毁灭应为橙档孤品');
-  must(sealed.scope === 'meta' && sealed.consumable === true && sealed.inNormalPool === false, '封存毁灭应为局外消耗品且不进普通掉落池');
-  must(sealed.shopBuyable === false && sealed.crystalBuyable === false, '封存毁灭不可在商店或局外用血晶购买');
-  must(sealed.inventoryCap === 1, '封存毁灭库存上限应为 1');
-  const acq = sealed.acquire;
-  must(acq.channel === 'victorySettlement' && acq.atWave === 12 && acq.requireVictory === true, '封存毁灭只能在第 12 波通关结算发放');
-  must(acq.requireClearsUsed === 0 && acq.requireChargesFull === true, '封存毁灭要求整局 0 次毁灭且充能满档');
-  must(acq.requireContractLevelMin >= 5, '封存毁灭要求围城契约 ≥5 级');
-  must(acq.forbidCarriedInRun === true && acq.maxPerSettlement === 1, '携带局不得产出封存毁灭且每次最多 1 张');
-  const use = sealed.use;
-  must(use.startingCharges === 1 && use.capIncrease === 0 && use.capStillMaxCharges === true, '封存毁灭带入只给 1 次开局毁灭且不提高上限');
-  must(use.cannotEarnNextSealThisRun === true, '携带封存毁灭的局不得再产出封存毁灭');
-  for (const b of economy.meta.buffs) must(b.stat !== 'startingCharges' && !('startingCharges' in b), `${b.name} 不应直接给毁灭次数`);
-  for (const x of [...economy.meta.buffs, ...economy.meta.perks, ...economy.meta.systemMods]) must(x.id !== sealed.id, '封存毁灭不应计入局外 24 项商品');
-}
+must(!economy.carryItems || Object.keys(economy.carryItems).length === 0, '城墙清算移除后不应再有封存毁灭等带出道具');
+must(!('systemMods' in economy.meta) && !('systemMods' in economy.basePool), '城墙清算移除后不应再有毁灭协议配置');
 
 const buffIds = economy.meta.buffs.map((b) => b.id);
-must(economy.meta.buffs.length === 4, '守城根基应为 4 条');
+must(economy.meta.buffs.length === 3, '守城根基应为 3 条');
 must(economy.meta.contracts.maxLevel === 5, '围城契约最高应为 5 级');
-must(economy.carryItems.sealedClear.acquire.requireContractLevelMin <= economy.meta.contracts.maxLevel, '封存毁灭契约门槛不得超过围城契约最高级');
 for (const b of economy.meta.buffs) {
   must(b.levels.length === 3 && b.costs.length === 3, `${b.name} 应为 3 级、每级有价格`);
   must(b.levels.every((v, i) => i === 0 || v > b.levels[i - 1]), `${b.name} 的等级数值应递增`);
   must(b.costs.every((v, i) => i === 0 || v > b.costs[i - 1]), `${b.name} 的价格应递增`);
+  must(b.stat !== 'startingCharges' && !('startingCharges' in b) && b.stat !== 'startingChargeKills', `${b.name} 不应保留城墙清算相关增益`);
 }
 must(economy.meta.perks.length === 3, '局外暗牌项应为 3 项');
 const perkIds = economy.meta.perks.map((p) => p.id);
@@ -268,19 +239,23 @@ allWaves.forEach((w, i) => {
 // 波次驱动与三幕规则：每幕规则齐全、每波有考点、首领时点与残兵并入窗口
 must(waves.bossAtPct > 0 && waves.bossAtPct < 1, '首领入场时点比例应在 0–1 之间');
 must(waves.residualCarrySec > 0, '波末残兵并入窗口应为正数');
+must(Array.isArray(waves.hpByAct) && waves.hpByAct.length === 3 && waves.hpByAct.every((v) => v > 0), '每幕血量倍率 hpByAct 应为 3 个正数');
+must(typeof waves.hpPerWaveInAct === 'number' && waves.hpPerWaveInAct >= 0, '幕内逐波血量成长 hpPerWaveInAct 应为非负数');
+must(typeof waves.countPerWave === 'number' && waves.countPerWave >= 0, '波次出怪数量成长系数 countPerWave 应为非负数');
 for (const a of waves.acts) {
   const r = a.rule;
   must(Boolean(r) && typeof r.name === 'string' && typeof r.note === 'string' && r.note.length > 0, `第 ${a.act} 幕缺少规则说明`);
   must(['none', 'acid_rain', 'hive'].includes(r.id), `第 ${a.act} 幕规则 id 非法`);
-  must(r.burnDpsMult > 0 && r.spitterIntervalMult > 0 && r.breachHoldSec > 0 && r.maxCharges >= 2, `第 ${a.act} 幕规则数值非法`);
+  must(r.burnDpsMult > 0 && r.spitterIntervalMult > 0 && r.breachHoldSec > 0, `第 ${a.act} 幕规则数值非法`);
+  must(!('maxCharges' in r), `第 ${a.act} 幕不应再设置城墙清算上限`);
   for (const w of a.waves) must(typeof w.note === 'string' && w.note.length > 0, `第 ${w.wave} 波缺少考点说明`);
 }
 const r1 = waves.acts[0].rule;
 const r2 = waves.acts[1].rule;
 const r3 = waves.acts[2].rule;
-must(r1.id === 'none' && r1.burnDpsMult === 1 && r1.spitterIntervalMult === 1 && r1.breachHoldSec === 5 && r1.maxCharges === 2, '第一幕应为标准规则');
+must(r1.id === 'none' && r1.burnDpsMult === 1 && r1.spitterIntervalMult === 1 && r1.breachHoldSec === 5, '第一幕应为标准规则');
 must(r2.id === 'acid_rain' && r2.burnDpsMult === 1.5 && r2.spitterIntervalMult === 0.8, '第二幕酸雨应使燃烧 ×1.5、喷吐者停用间隔 ×0.8');
-must(r3.id === 'hive' && r3.breachHoldSec === 4 && r3.maxCharges === 3, '第三幕母巢应使失守判定 4 秒、毁灭上限 3');
+must(r3.id === 'hive' && r3.breachHoldSec === 4, '第三幕母巢应使失守判定 4 秒');
 
 const paletteKeys = ['background', 'zombie', 'structure', 'weapon', 'gunmetal', 'brass', 'rarity', 'items', 'blood', 'ui', 'flash', 'bloodFx'];
 for (const k of paletteKeys) must(k in palette, `色板缺少 ${k}`);
@@ -289,9 +264,15 @@ for (const k of ['dark', 'mid', 'bright', 'mist']) must(palette.blood[k], `血�
 for (const k of ['gauge', 'gaugeDim', 'gaugeTrack']) must(palette.ui[k], `HUD 血量条缺少 ${k}`);
 must(palette.items.medkit[0] === '#f2eee4' && palette.items.medkit[1] === '#c8323f', '血包应为白底红十字');
 must(Array.isArray(palette.items.shield) && palette.items.shield.length >= 2, '盾牌应为自然语义配色');
-must(palette.bloodFx.particleCap === 2400, '血液粒子上限应为 2400');
-must(palette.bloodFx.mistPerKill === 2 && palette.bloodFx.sprayPerKill === 1, '每只血粒系数应保持 2 / 1');
-must(palette.bloodFx.particlePx && palette.bloodFx.particlePx.mist[0] === 18 && palette.bloodFx.particlePx.spray[1] === 54 && palette.bloodFx.particlePx.stain[1] === 72, '血粒像素尺寸应为 18–36 / 18–54 / 18–72');
+must(palette.bloodFx.particleCap === 3600, '血液粒子上限应为 3600');
+must(palette.bloodFx.mistPerKill === 3 && palette.bloodFx.sprayPerKill === 2, '每只血粒系数应为 3 / 2');
+must(palette.bloodFx.globPerKill === 0.6 && palette.bloodFx.streakPerKill === 1, '大血块与血线系数应为 0.6 / 1');
+must(palette.bloodFx.burstParticleMax === 900, '单次爆炸血液粒子封顶应为 900');
+const bpx = palette.bloodFx.particlePx;
+must(
+  bpx && bpx.mist[0] === 20 && bpx.spray[1] === 68 && bpx.glob[1] === 108 && bpx.streak[1] === 36 && bpx.stain[1] === 84,
+  '血粒像素尺寸应为 血雾 20–46 / 飞溅 22–68 / 大血块 54–108 / 血线 18–36 / 溅痕 20–84',
+);
 const walkColors = (node, path) => {
   if (path === 'items') return;
   if (typeof node === 'string') {
@@ -307,20 +288,14 @@ const walkColors = (node, path) => {
 };
 walkColors(palette, '');
 
-// 预算示例：一局通关、总击杀约等于出怪总数、单次最大毁灭 500、击杀 4 个首领
+// 预算示例：一局通关、总击杀约等于出怪总数、击杀 4 个首领
 const c = economy.crystal.parts;
-const winCrystal = Math.floor(12 * c.perWaveCleared + Math.floor(totalSpawn / 100) * c.per100Kills + Math.floor(500 / 100) * c.per100MaxClear + bossKills * c.perBossKill + c.victoryBonus);
-const combo = economy.scrap.clearCombo;
-let clear500Scrap = 0;
-for (let k = 0; k < 500; k++) {
-  clear500Scrap += Math.min(combo.maxMultiplier, 1 + Math.floor(k / combo.stepKills) * combo.stepBonus);
-}
+const winCrystal = Math.floor(12 * c.perWaveCleared + Math.floor(totalSpawn / 100) * c.per100Kills + bossKills * c.perBossKill + c.victoryBonus);
 const buffTotal = economy.meta.buffs.reduce((n, b) => n + b.costs.reduce((a, v) => a + v, 0), 0);
 const blueprintTotal = blueprints.reduce((n, x) => n + x.cost, 0);
-const modTotal = economy.meta.systemMods.reduce((n, x) => n + x.cost, 0);
 const perkTotal = economy.meta.perks.reduce((n, x) => n + x.cost, 0);
-const metaTotal = blueprintTotal + modTotal + buffTotal + perkTotal;
-const metaItems = blueprints.length + economy.meta.systemMods.length + economy.meta.buffs.length * 3 + economy.meta.perks.length;
+const metaTotal = blueprintTotal + buffTotal + perkTotal;
+const metaItems = blueprints.length + economy.meta.buffs.length * 3 + economy.meta.perks.length;
 
 if (errors.length) {
   console.error(`数据校验失败（${errors.length} 项）：`);
@@ -328,13 +303,11 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`几何：${width}×${height}，墙高 ${layout.wall.height}（占高 ${Math.round((layout.wall.height / height) * 100)}%），尸山 ${pile.angleDegrees}° 最多 ${pile.maxZombies} 格（${pile.cellWidth}×${pile.cellHeight}），槽位 武器位 ${slotByTier.normal.count} / 重器位 ${slotByTier.special.count}`);
-console.log(`武器：${weaponIds.length} 种（持续 6 / 绝境武器 3：${blueprints.map((x) => x.name).join(' → ')}），改装/毁灭协议 ${modIds.length} 条，射程 武器完整圆形 ${rg.normal} / 绝境武器射程全屏（导弹六联装 ${weaponById.missile.salvo} 枚、单枚爆炸半径 ${weaponById.missile.kill.radius}）/ 迫击炮完整环形内径 ${rg.mortarMin}`);
-console.log(`毁灭：每 ${clr.killsPerCharge} 武器击杀 +${1} 次，最多存 ${clr.maxCharges} 次，开局 ${clr.startingCharges} 次`);
-console.log(`敌人：${enemyIds.length} 种（首领 3），12 波共 ${totalSpawn} 只，纯出怪 ${totalSeconds} 秒`);
-console.log(`预算：清 500 只废料 ${clear500Scrap.toFixed(0)}（上限倍率 ${combo.maxMultiplier}×）；通关结算示例 ${winCrystal} 血晶；局外 ${metaItems} 项共 ${metaTotal} 血晶（重器蓝图 ${blueprintTotal} / 插件 ${modTotal} / 增益 ${buffTotal} / 暗牌 ${perkTotal}）`);
+console.log(`武器：${weaponIds.length} 种（持续 6 / 绝境武器 3：${blueprints.map((x) => x.name).join(' → ')}），改装 ${modIds.length} 条，绝境武器冷却 ${weaponById.missile.cooldown}/${weaponById.metalstorm.cooldown}/${weaponById.lasercannon.cooldown} 秒，射程 武器完整圆形 ${rg.normal} / 绝境武器射程全屏（导弹六联装 ${weaponById.missile.salvo} 枚、单枚爆炸半径 ${weaponById.missile.kill.radius}）/ 迫击炮完整环形内径 ${rg.mortarMin}`);
+console.log(`敌人：${enemyIds.length} 种（首领 3），12 波基础出怪 ${totalSpawn} 只，纯出怪 ${totalSeconds} 秒，每幕血量倍率 ${waves.hpByAct.join('/')}×（幕内 +${Math.round(waves.hpPerWaveInAct * 100)}%/波）、出怪成长 +${Math.round(waves.countPerWave * 100)}%/波`);
+console.log(`预算：通关结算示例 ${winCrystal} 血晶；局外 ${metaItems} 项共 ${metaTotal} 血晶（重器蓝图 ${blueprintTotal} / 增益 ${buffTotal} / 暗牌 ${perkTotal}）`);
 const tierCount = (arr) => arr.reduce((n, x) => { n[x.tier] = (n[x.tier] || 0) + 1; return n; }, {});
 const wTiers = tierCount(weapons.weapons);
 const mTiers = tierCount(weapons.mods);
-console.log(`稀有度：武器 蓝 ${wTiers.blue} / 橙 ${wTiers.orange}；改装/毁灭协议 蓝 ${mTiers.blue} / 紫 ${mTiers.purple} / 橙 ${mTiers.orange}；三选一改装位按幕权重 橙 ${rarity.modSlot.byAct.map((r) => r.orange + '%').join('/')}；橙保底 ${rarity.pity.orange.afterNonOrangeOffers} 张、紫保底连续 ${rarity.pity.purple.afterAllBlueDrafts} 次全蓝；全局 buff 橙、仅首领战利品 ${rarity.globalBuffs.chancePct}%`);
-console.log(`带出道具：${sealed.name}（${sealed.tier} 孤品，库存 ${sealed.inventoryCap}；第 ${sealed.acquire.atWave} 波通关 + 契约 ≥${sealed.acquire.requireContractLevelMin} 级 + 0 次毁灭 + 充能满档 + 未携带，带入 +${sealed.use.startingCharges} 次但不增上限）`);
+console.log(`稀有度：武器 蓝 ${wTiers.blue} / 橙 ${wTiers.orange}；改装 蓝 ${mTiers.blue} / 紫 ${mTiers.purple} / 橙 ${mTiers.orange}；三选一改装位按幕权重 橙 ${rarity.modSlot.byAct.map((r) => r.orange + '%').join('/')}；橙保底 ${rarity.pity.orange.afterNonOrangeOffers} 张、紫保底连续 ${rarity.pity.purple.afterAllBlueDrafts} 次全蓝；全局 buff 橙、仅首领战利品 ${rarity.globalBuffs.chancePct}%`);
 console.log('数据校验通过');

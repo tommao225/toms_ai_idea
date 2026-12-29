@@ -15,7 +15,7 @@ export function renderSettlement(ctx: CanvasRenderingContext2D, view: UiView): H
   const x = (1920 - pw) / 2;
   const y = 120;
   panel(ctx, x, y, pw, ph, r.victory ? pal.brass[2] : pal.ui.gauge);
-  text(ctx, r.victory ? '通关 · 尸山毁灭' : '庇护所失守', 960, y + 66, 54, r.victory ? pal.brass[2] : pal.ui.gauge, 'center', true);
+  text(ctx, r.victory ? '通关 · 守住 12 波' : '庇护所失守', 960, y + 66, 54, r.victory ? pal.brass[2] : pal.ui.gauge, 'center', true);
   text(ctx, `通过 ${r.clearedWave} / 12 波 · 击杀 ${w.kills}`, 960, y + 116, 18, pal.ui.muted, 'center');
 
   let ly = y + 190;
@@ -31,7 +31,6 @@ export function renderSettlement(ctx: CanvasRenderingContext2D, view: UiView): H
   text(ctx, '血晶结算', x + 60, y + 152, 18, pal.brass[2], 'left', true);
   line(`波次 ${r.clearedWave} × 2`, `+${s.wavePart}`);
   line(`击杀 ${w.kills}`, `+${s.killPart}`);
-  line(`最大毁灭 ${w.maxClear} 格`, `+${s.clearPart}`);
   line(`首领击杀 ${w.bossKills} × 5`, `+${s.bossPart}`);
   if (r.victory) line('通关', `+${s.victoryBonus}`);
   line(`围城契约 ×${s.threatMult.toFixed(2)} · 血晶提纯 +${s.refinePct}%`, '');
@@ -43,10 +42,6 @@ export function renderSettlement(ctx: CanvasRenderingContext2D, view: UiView): H
     for (const ms of s.milestones) {
       line(ms.name, `+${ms.crystal}`, pal.weapon[3]);
     }
-  }
-  if (s.sealedGained) {
-    ly += 12;
-    text(ctx, '封存毁灭 ×1（已封存，可在主页携带）', 960, ly, 19, pal.brass[2], 'center', true);
   }
 
   button(ctx, hits, 660, y + ph - 110, 280, 64, '返回主页', 'title', undefined, { primary: true });

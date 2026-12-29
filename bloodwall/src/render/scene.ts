@@ -20,23 +20,6 @@ export interface SceneAssets {
   pileView: PileView;
 }
 
-function drawResidue(ctx: CanvasRenderingContext2D, world: World): void {
-  if (world.residueTimer <= 0) return;
-  const a = Math.min(1, world.residueTimer / geo.residueSec);
-  ctx.globalAlpha = 0.35 + a * 0.5;
-  ctx.fillStyle = pal.blood.dark;
-  for (let x = geo.wallOuterX; x < geo.wallOuterX + 960; x += 8) {
-    const h = geo.residueH + ((x / 8) % 3) * 2;
-    ctx.fillRect(x, geo.groundY - h, 7, h);
-    if ((x / 8) % 4 === 0) {
-      ctx.fillStyle = pal.blood.mid;
-      ctx.fillRect(x + 1, geo.groundY - h, 4, 3);
-      ctx.fillStyle = pal.blood.dark;
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-
 /** 塌方时翻滚的尸体：抛物线轨迹 + 90° 整格翻转，保持像素边缘锐利 */
 function drawDebris(ctx: CanvasRenderingContext2D, world: World, sprites: SpriteBank): void {
   if (world.debris.length === 0) return;
@@ -579,7 +562,6 @@ export function drawScene(
   ctx.save();
   ctx.translate(Math.round(shakeX), Math.round(shakeY));
   ctx.drawImage(bg, 0, 0);
-  drawResidue(ctx, world);
   pileView.draw(ctx, world, sprites, t);
   blood.drawStains(ctx);
   drawDebris(ctx, world, sprites);
@@ -594,10 +576,11 @@ export function drawScene(
   drawWeapons(ctx, world, sprites, t);
   ctx.restore();
 
+  blood.drawOverlay(ctx);
   if (flash > 0) {
-    ctx.fillStyle = `rgba(224,96,104,${Math.min(0.22, flash * 0.22)})`;
+    ctx.fillStyle = `rgba(224,96,104,${Math.min(0.28, flash * 0.36)})`;
     ctx.fillRect(0, 0, geo.W, geo.H);
-    ctx.fillStyle = `rgba(255,244,222,${Math.min(0.32, flash * 0.32)})`;
+    ctx.fillStyle = `rgba(255,244,222,${Math.min(0.18, flash * 0.26)})`;
     ctx.fillRect(0, 0, geo.W, geo.H);
   }
   drawWeaponLabels(ctx, world, sprites, hover);

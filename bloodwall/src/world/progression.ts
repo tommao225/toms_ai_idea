@@ -1,17 +1,14 @@
 import economy from '../../data/economy.json';
 import weaponsData from '../../data/weapons.json';
-import { clearDef, weaponDefs } from './config';
+import { weaponDefs } from './config';
 import type { MetaSave } from './meta';
 import { getActForWave } from './waves';
 import type { World } from './world';
 
 export type Tier = 'blue' | 'purple' | 'orange';
 
-/** 充能补给按毁灭充能口径给 25% 击杀进度 */
-const CHARGE_SUPPLY_KILLS = Math.round(clearDef.killsPerCharge * 0.25);
-
 export interface Card {
-  kind: 'weapon' | 'mod' | 'system' | 'supply';
+  kind: 'weapon' | 'mod' | 'supply';
   tier: Tier;
   id: string;
   name: string;
@@ -20,7 +17,7 @@ export interface Card {
 }
 
 export interface ShopItem {
-  slot: 'weapon' | 'mod' | 'charge';
+  slot: 'weapon' | 'mod';
   tier: Tier;
   id: string;
   name: string;
@@ -28,7 +25,6 @@ export interface ShopItem {
   price: number;
   sold: boolean;
   forWeapon?: string;
-  system?: boolean;
 }
 
 export interface RunPicks {
@@ -70,36 +66,25 @@ interface ModCand {
   modId: string;
   forWeapon: string;
   tier: Tier;
-  system: boolean;
 }
 
-function modPool(w: World, meta: MetaSave, onlySystem = false): ModCand[] {
+function modPool(w: World): ModCand[] {
   const out: ModCand[] = [];
-  if (!onlySystem) {
-    for (const wp of w.weapons) {
-      const mods = (wp.mods as string[]).slice();
-      const def = weaponsData.weapons.find((x) => x.id === wp.id);
-      if (!def) continue;
-      for (const mid of def.mods) {
-        if (mods.includes(mid)) continue;
-        const m = modMap[mid];
-        if (m) out.push({ modId: mid, forWeapon: wp.id, tier: m.tier, system: false });
-      }
+  for (const wp of w.weapons) {
+    const mods = wp.mods.slice();
+    const def = weaponsData.weapons.find((x) => x.id === wp.id);
+    if (!def) continue;
+    for (const mid of def.mods) {
+      if (mods.includes(mid)) continue;
+      const m = modMap[mid];
+      if (m) out.push({ modId: mid, forWeapon: wp.id, tier: m.tier });
     }
-  }
-  for (const mid of meta.systemMods) {
-    if (w.systemMods.has(mid)) continue;
-    const m = modMap[mid];
-    if (m) out.push({ modId: mid, forWeapon: '', tier: m.tier, system: true });
   }
   return out;
 }
 
 function modCard(c: ModCand): Card {
   const m = modMap[c.modId];
-  if (c.system) {
-    return { kind: 'system', tier: c.tier, id: c.modId, name: m.name, desc: m.effect };
-  }
   return {
     kind: 'mod',
     tier: c.tier,
@@ -110,11 +95,13 @@ function modCard(c: ModCand): Card {
   };
 }
 
-function supplyCard(rng: () => number): Card {
-  if (rng() < 0.5) {
-    return { kind: 'supply', tier: 'blue', id: 'scrap', name: '+40 废料', desc: '立即获得 40 局内废料' };
-  }
-  return { kind: 'supply', tier: 'blue', id: 'charge', name: '+25% 毁灭充能', desc: `毁灭充能进度 +${CHARGE_SUPPLY_KILLS} 击杀` };
+function supplyCard(rng: () => number, excludeId?: string): Card {
+  const options: Card[] = [
+    { kind: 'supply', tier: 'blue', id: 'scrap', name: '+40 废料', desc: '立即获得 40 局内废料' },
+    { kind: 'supply', tier: 'blue', id: 'scrap_big', name: '+70 废料', desc: '立即获得 70 局内废料' },
+  ];
+  const pool = options.filter((c) => c.id !== excludeId);
+  return pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
 }
 
 function weaponCardFor(id: string): Card {
@@ -200,13 +187,14 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
   const cards: Card[] = [];
   const forceOrange = picks.orangeSince >= economy.rarity.pity.orange.afterNonOrangeOffers;
   const weapon = rollWeaponSlot(w, meta, completedWave, picks, forceOrange, rng);
-  cards.push(weapon.card ?? supplyCard(rng));
-  const pool = modPool(w, meta);
+  const first = weapon.card ?? supplyCard(rng);
+  cards.push(first);
+  const pool = modPool(w);
   const minPurple = picks.allBlueStreak >= economy.rarity.pity.purple.afterAllBlueDrafts;
   const weights = tierWeightsForMod(completedWave, minPurple);
   const cand = pickModCand(pool, weights, rng, minPurple);
-  cards.push(cand ? modCard(cand) : supplyCard(rng));
-  cards.push(supplyCard(rng));
+  cards.push(cand ? modCard(cand) : supplyCard(rng, first.id));
+  cards.push(supplyCard(rng, cards[1].id));
   const nonOrange = cards.filter((c) => c.tier !== 'orange').length;
   picks.orangeSince = cards.some((c) => c.tier === 'orange') ? 0 : picks.orangeSince + nonOrange;
   const allBlue = cards.every((c) => c.tier === 'blue');
@@ -221,14 +209,10 @@ export function applyCard(w: World, card: Card, slotKey?: string): void {
     else w.grantWeapon(card.id);
   }
   else if (card.kind === 'mod') w.addWeaponMod(card.forWeapon ?? '', card.id);
-  else if (card.kind === 'system') w.addSystemMod(card.id);
   else if (card.kind === 'supply') {
     if (card.id === 'scrap') w.scrap += 40;
-    else if (card.id === 'charge') w.gainChargeProgress(CHARGE_SUPPLY_KILLS);
-    else if (card.id === 'supply_pack') {
-      w.scrap += 60;
-      w.gainChargeProgress(CHARGE_SUPPLY_KILLS);
-    }
+    else if (card.id === 'scrap_big') w.scrap += 70;
+    else if (card.id === 'supply_pack') w.scrap += 60;
   }
 }
 
@@ -248,11 +232,16 @@ export function makeShop(
     const base = wp.tier === 'orange' ? economy.shop.priceByTier.weapon.orange : economy.shop.priceByTier.weapon.blue;
     items.push({ slot: 'weapon', tier: wp.tier, id: wp.id, name: wp.name, desc: wp.desc, price: Math.round(base * discount), sold: false });
   }
-  const pool = modPool(w, meta).filter((c) => !excludeMods.includes(c.modId));
+  const pool = modPool(w).filter((c) => !excludeMods.includes(c.modId));
   const minPurple = completedWave > 0 && completedWave % 4 === 0;
   const weights = tierWeightsForMod(completedWave, false);
-  const cand = pickModCand(pool, weights, rng, minPurple);
-  if (cand) {
+  const used: string[] = [];
+  for (let k = 0; k < 2; k++) {
+    const avail = pool.filter((c) => !used.includes(c.modId));
+    if (avail.length === 0) break;
+    const cand = pickModCand(avail, weights, rng, minPurple && k === 0);
+    if (!cand) break;
+    used.push(cand.modId);
     const m = modMap[cand.modId];
     const base = (economy.shop.priceByTier.mod as Record<string, number>)[cand.tier] ?? 50;
     items.push({
@@ -260,22 +249,12 @@ export function makeShop(
       tier: cand.tier,
       id: cand.modId,
       forWeapon: cand.forWeapon,
-      system: cand.system,
-      name: cand.system ? m.name : `${weaponNameMap[cand.forWeapon] ?? cand.forWeapon} · ${m.name}`,
+      name: `${weaponNameMap[cand.forWeapon] ?? cand.forWeapon} · ${m.name}`,
       desc: m.effect,
       price: Math.round(base * discount),
       sold: false,
     });
   }
-  items.push({
-    slot: 'charge',
-    tier: 'blue',
-    id: 'charge',
-    name: '充能补给',
-    desc: `毁灭充能进度 +25%（${CHARGE_SUPPLY_KILLS} 击杀）`,
-    price: Math.round(economy.shop.priceByTier.charge.blue * discount),
-    sold: false,
-  });
   return items;
 }
 
@@ -284,19 +263,14 @@ export function buyShopItem(w: World, item: ShopItem): boolean {
   w.scrap -= item.price;
   item.sold = true;
   if (item.slot === 'weapon') w.grantWeapon(item.id);
-  else if (item.slot === 'mod') {
-    if (item.system) w.addSystemMod(item.id);
-    else w.addWeaponMod(item.forWeapon ?? '', item.id);
-  } else w.gainChargeProgress(CHARGE_SUPPLY_KILLS);
+  else w.addWeaponMod(item.forWeapon ?? '', item.id);
   return true;
 }
 
 export function makeBossLoot(w: World, picks: RunPicks, meta: MetaSave, rng: () => number = Math.random): Card[] {
   const cards: Card[] = [];
-  const pool = modPool(w, meta);
+  const pool = modPool(w).filter((c) => c.tier === 'purple' || c.tier === 'orange');
   const forceOrange = picks.orangeSince >= economy.rarity.pity.orange.afterNonOrangeOffers;
-  const modCands = pool.filter((c) => !c.system && (c.tier === 'purple' || c.tier === 'orange'));
-  const sysCands = pool.filter((c) => c.system && (c.tier === 'purple' || c.tier === 'orange'));
   const pickByTier = (cands: ModCand[]): ModCand | null => {
     if (!cands.length) return null;
     const orange = cands.filter((c) => c.tier === 'orange');
@@ -305,29 +279,28 @@ export function makeBossLoot(w: World, picks: RunPicks, meta: MetaSave, rng: () 
     const t = cands.filter((c) => c.tier === chosenTier);
     return rngPick(t.length ? t : cands, rng);
   };
-  let modCand = pickByTier(modCands);
-  let sysCand = pickByTier(sysCands);
-  if (forceOrange) {
-    const modOrange = modCands.find((c) => c.tier === 'orange');
-    const sysOrange = sysCands.find((c) => c.tier === 'orange');
-    if (modCand && modCand.tier !== 'orange') modCand = (sysOrange ? null : modOrange) ?? modCand;
-    if (sysCand && sysCand.tier !== 'orange') sysCand = sysOrange ?? sysCand;
+  let first = pickByTier(pool);
+  if (forceOrange && first && first.tier !== 'orange') {
+    const orange = pool.find((c) => c.tier === 'orange');
+    if (orange) first = orange;
   }
-  cards.push(modCand ? modCard(modCand) : supplyCard(rng));
-  if (sysCand) cards.push(modCard(sysCand));
-  else {
-    const alt = modCands.filter((c) => !modCand || c.modId !== modCand.modId);
-    cards.push(alt.length ? modCard(rngPick(alt, rng)) : supplyCard(rng));
+  let second = pickByTier(pool.filter((c) => !first || c.modId !== first.modId));
+  if (forceOrange && second && second.tier !== 'orange' && first?.tier !== 'orange') {
+    const orange = pool.find((c) => c.tier === 'orange' && c.modId !== first?.modId);
+    if (orange) second = orange;
   }
+  cards.push(first ? modCard(first) : supplyCard(rng, 'supply_pack'));
+  cards.push(second ? modCard(second) : supplyCard(rng, 'supply_pack'));
   cards.push({
     kind: 'supply',
     tier: 'blue',
     id: 'supply_pack',
     name: '补给包',
-    desc: `+60 废料，且毁灭充能进度 +25%（${CHARGE_SUPPLY_KILLS} 击杀）`,
+    desc: '+60 废料',
   });
   const nonOrange = cards.filter((c) => c.tier !== 'orange').length;
   picks.orangeSince = cards.some((c) => c.tier === 'orange') ? 0 : picks.orangeSince + nonOrange;
+  void meta;
   return cards;
 }
 

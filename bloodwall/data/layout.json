@@ -43,9 +43,7 @@
     "cellHeight": 180,
     "maxColumns": 40,
     "maxHeightCells": 40,
-    "maxZombies": 820,
-    "residueHeight": 108,
-    "residueSeconds": 6
+    "maxZombies": 820
   },
   "weaponSprite": {
     "width": 864,
@@ -74,7 +72,6 @@
   "breach": {
     "zombieCount": 8,
     "holdSeconds": 5,
-    "resetOnClear": true,
     "overflowBandPx": 720,
     "overflowPerSecond": 1.5,
     "climberInsideCounts": true

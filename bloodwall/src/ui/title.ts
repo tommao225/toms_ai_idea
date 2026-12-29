@@ -40,25 +40,15 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
   button(ctx, hits, 164, 590, 380, 70, '开始游戏', 'start', undefined, { primary: true });
   button(ctx, hits, 164, 678, 380, 58, '局外整备', 'meta');
 
-  // 携带封存毁灭（仅在拥有时出现）
-  if (meta.sealedClear > 0) {
-    const on = view.carrySealed;
-    button(ctx, hits, 164, 756, 380, 52, on ? '携带封存毁灭（开局 +1 次）' : '不携带封存毁灭', 'carry', undefined, {
-      selected: on,
-      tier: 'orange',
-      small: true,
-    });
-  }
-
   // 围城契约（首次通关后解锁，默认 0 级、最高 5 级）
   const unlocked = meta.victories > 0;
   const maxContract = economy.meta.contracts.maxLevel;
   if (unlocked) {
-    button(ctx, hits, 164, 824, 48, 44, '−', 'contract-', undefined, { small: true, disabled: meta.contractLevel <= 0 });
-    text(ctx, `围城契约 Lv.${meta.contractLevel} / ${maxContract}`, 372, 846, 20, pal.brass[2], 'center', true);
-    button(ctx, hits, 532, 824, 48, 44, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= maxContract });
+    button(ctx, hits, 164, 766, 48, 44, '−', 'contract-', undefined, { small: true, disabled: meta.contractLevel <= 0 });
+    text(ctx, `围城契约 Lv.${meta.contractLevel} / ${maxContract}`, 372, 788, 20, pal.brass[2], 'center', true);
+    button(ctx, hits, 532, 766, 48, 44, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= maxContract });
   } else {
-    text(ctx, '围城契约 · 首次通关解锁', 164, 846, 16, pal.ui.muted);
+    text(ctx, '围城契约 · 首次通关解锁', 164, 788, 16, pal.ui.muted);
   }
 
   // 右侧存档摘要
@@ -72,7 +62,6 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
     ['血晶', String(meta.crystals)],
     ['通关次数', String(meta.victories)],
     ['最高通过波次', `${meta.highestWave} / 12`],
-    ['最长单次毁灭', `${meta.bestClear} 格`],
     ['围城契约等级', unlocked ? String(meta.contractLevel) : '未解锁'],
     ['已解锁重器蓝图', `${meta.blueprints.length} / ${economy.meta.weaponBlueprints.length}`],
   ];

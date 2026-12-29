@@ -1,5 +1,4 @@
 import economy from '../../data/economy.json';
-import weaponsData from '../../data/weapons.json';
 import { pal } from '../render/palette';
 import { metaPrice, type MetaSave, type Purchase } from '../world/meta';
 import { button, pageBackdrop, panel, text, type Hit, type UiView } from './widgets';
@@ -11,10 +10,6 @@ interface MetaRow {
   cost: number | null;
   owned: boolean;
 }
-
-const modName: Record<string, { name: string; effect: string }> = Object.fromEntries(
-  (weaponsData.mods as { id: string; name: string; effect: string }[]).map((m) => [m.id, { name: m.name, effect: m.effect }]),
-);
 
 const shortEffect = (s: string): string => s.split('（')[0];
 
@@ -57,16 +52,7 @@ export function renderMetaScreen(ctx: CanvasRenderingContext2D, view: UiView): H
     renderRow(ctx, hits, m, rowFor(m, { kind: 'blueprint', id: b.id }, b.name, '绝境武器 · 第 3 波后进池', owned), LX, y, LW, 56);
     y += 62;
   }
-  y += 14;
-  text(ctx, '毁灭协议', LX, y, 17, pal.brass[2], 'left', true);
-  y += 18;
-  for (const s of economy.meta.systemMods) {
-    const owned = m.systemMods.includes(s.id);
-    const info = modName[s.id] ?? { name: s.id, effect: '' };
-    renderRow(ctx, hits, m, rowFor(m, { kind: 'system', id: s.id }, info.name, shortEffect(info.effect), owned), LX, y, LW, 54);
-    y += 60;
-  }
-  y += 12;
+  y += 20;
   text(ctx, '暗牌', LX, y, 17, pal.brass[2], 'left', true);
   y += 16;
   for (const pk of economy.meta.perks) {

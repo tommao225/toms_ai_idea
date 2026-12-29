@@ -65,17 +65,17 @@ export function applyWeaponStats(wp: Weapon): void {
       wp.dmg = d.damage ?? 40;
       wp.radius = (d.kill.radius ?? 2880) * K;
       wp.salvo = (d.salvo ?? 6) + (L >= 2 ? 2 : 0);
-      wp.cdMax = (d.cooldown ?? 11) * (L >= 3 ? 0.8 : 1) * (has('missile_quick') ? 0.75 : 1);
+      wp.cdMax = (d.cooldown ?? 30) * (L >= 3 ? 0.8 : 1) * (has('missile_quick') ? 0.75 : 1);
       break;
     case 'metalstorm':
       wp.dmg = d.damage ?? 4;
       wp.rounds = Math.round((d.burstRounds ?? 1200) * (L >= 2 ? 1.25 : 1) * (has('metalstorm_belt') ? 1.5 : 1));
       wp.burstDur = (d.burstSeconds ?? 4) * (has('metalstorm_belt') ? 1.5 : 1);
-      wp.cdMax = (d.cooldown ?? 10) * (L >= 3 ? 0.75 : 1);
+      wp.cdMax = (d.cooldown ?? 30) * (L >= 3 ? 0.75 : 1);
       break;
     case 'lasercannon':
       wp.dps = (d.dps ?? 90) * (L >= 2 ? 1.15 : 1) * (has('lasercannon_focus') ? 1.4 : 1);
-      wp.cdMax = (d.cooldown ?? 13) * (L >= 3 ? 0.75 : 1);
+      wp.cdMax = (d.cooldown ?? 30) * (L >= 3 ? 0.75 : 1);
       break;
     default:
       wp.dmg = d.damage ?? 1;

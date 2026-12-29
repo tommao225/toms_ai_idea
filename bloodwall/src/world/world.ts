@@ -2,11 +2,9 @@ import {
   BURN_DPS,
   DEMO_HP,
   K,
-  PILE_CELL_HP,
   enemyClimbSpeed,
   enemyDefs,
   enemySpeed,
-  clearDef,
   geo,
   normalDeployOrder,
   normalSlots,
@@ -22,17 +20,14 @@ import { createHeavy, createNormal, createWeapons, muzzlePos, updateWeapons } fr
 import { weaponRadius } from './config';
 import type { Weapon } from './types';
 import { applyWeaponStats } from './weaponStats';
-import { buildWaveQueue, getActForWave, getWaveDef, ruleForWave, waveCfg, type ActRule, type SpawnItem, type WaveDef } from './waves';
+import { buildWaveQueue, getActForWave, getWaveDef, ruleForWave, waveCfg, waveHpMult, type ActRule, type SpawnItem, type WaveDef } from './waves';
 
 export interface WorldOpts {
   mode?: 'demo' | 'run';
   rule?: ActRule;
   loadout?: { id: string; level?: number; mods?: string[] }[];
-  systemMods?: string[];
   perks?: string[];
   startScrap?: number;
-  startChargeKills?: number;
-  startCharges?: number;
   breachHoldBonusSec?: number;
   contractLevel?: number;
   bossHpMult?: number;
@@ -47,7 +42,7 @@ export interface MortarOpts {
   sub?: boolean;
 }
 
-const DEMO_RULE: ActRule = { id: 'none', name: '标准', burnDpsMult: 1, spitterIntervalMult: 1, breachHoldSec: 5, maxCharges: 2, note: '' };
+const DEMO_RULE: ActRule = { id: 'none', name: '标准', burnDpsMult: 1, spitterIntervalMult: 1, breachHoldSec: 5, note: '' };
 const BOSS_KINDS = new Set(['butcher', 'hive', 'colossus']);
 
 export class World {
@@ -66,23 +61,15 @@ export class World {
   events: WorldEvent[] = [];
 
   time = 0;
-  /** 可用的毁灭次数（有限，靠武器击杀充能获得） */
-  charges: number = clearDef.startingCharges;
-  /** 当前这一发毁灭已积累的武器击杀数 */
-  chargeKills = 0;
   scrap = 0;
   kills = 0;
-  clears = 0;
-  maxClear = 0;
   breachTimer = 0;
   status: Phase = 'playing';
-  residueTimer = 0;
   /** 尸山各列的燃烧剩余秒数（喷火塔点燃） */
   readonly pileBurn = new Float32Array(geo.maxCols);
 
   mode: 'demo' | 'run' = 'demo';
   rule: ActRule = DEMO_RULE;
-  systemMods = new Set<string>();
   perks = new Set<string>();
   contractLevel = 0;
   bossHpMult = 1;
@@ -95,13 +82,11 @@ export class World {
   ruleName = '标准';
   waveDef: WaveDef | null = null;
   waveDone = false;
+  /** 当前波次已击杀/清除的僵尸数与总数（含墙内增援与后续波残留） */
+  waveKills = 0;
+  waveTotal = 0;
   bossKills = 0;
   bossKilledThisWave = false;
-  /** 毁灭后冷凝与残骸带燃烧的剩余时间 */
-  chillT = 0;
-  residueFireT = 0;
-  /** 二次坍缩延迟 */
-  aftershockT = -1;
 
   private nextId = 1;
   private waveQueue: SpawnItem[] = [];
@@ -122,7 +107,6 @@ export class World {
   constructor(opts: WorldOpts = {}) {
     this.mode = opts.mode ?? 'demo';
     this.rule = opts.rule ?? DEMO_RULE;
-    this.systemMods = new Set(opts.systemMods ?? []);
     this.perks = new Set(opts.perks ?? []);
     this.breachHoldBonusSec = opts.breachHoldBonusSec ?? 0;
     this.contractLevel = opts.contractLevel ?? 0;
@@ -140,19 +124,11 @@ export class World {
       }
       this.selectedHeavyId = this.roofHeavies[0]?.id ?? '';
       this.scrap = opts.startScrap ?? 0;
-      this.chargeKills = opts.startChargeKills ?? 0;
-      this.charges = opts.startCharges ?? 0;
-    } else {
-      this.charges = clearDef.startingCharges;
     }
   }
 
-  get maxCharges(): number {
-    return Math.max(clearDef.maxCharges, this.rule.maxCharges ?? clearDef.maxCharges);
-  }
-
   get breachLimit(): number {
-    return geo.breachCount + (this.systemMods.has('sys_fortify') ? 2 : 0);
+    return geo.breachCount;
   }
 
   get breachHold(): number {
@@ -176,16 +152,6 @@ export class World {
     return this.weapons.find((w) => w.heavy && w.id === this.selectedHeavyId) ?? this.roofHeavies[0];
   }
 
-  /** 武器击杀（杀僵尸或削掉尸山格）给毁灭充能：每 killsPerCharge 次 +1，最多存 maxCharges */
-  private addChargeProgress(n: number): void {
-    if (n <= 0 || this.charges >= this.maxCharges) return;
-    this.chargeKills += n;
-    while (this.chargeKills >= clearDef.killsPerCharge && this.charges < this.maxCharges) {
-      this.chargeKills -= clearDef.killsPerCharge;
-      this.charges++;
-    }
-  }
-
   consumeEvents(): WorldEvent[] {
     const out = this.events;
     this.events = [];
@@ -200,7 +166,8 @@ export class World {
     if (kind === 'spitter') castT = (def.disableEvery ?? 3.5) * this.rule.spitterIntervalMult * (0.4 + Math.random() * 0.6);
     else if (kind === 'hive') castT = def.spawnEvery ?? 5;
     else if (kind === 'colossus') castT = def.smashEvery ?? 6;
-    const hpScale = DEMO_HP * (BOSS_KINDS.has(kind) ? this.bossHpMult : 1);
+    const waveHp = this.mode === 'run' && this.wave > 0 ? waveHpMult(this.wave) : 1;
+    const hpScale = DEMO_HP * waveHp * (BOSS_KINDS.has(kind) ? this.bossHpMult : 1);
     return {
       id: this.nextId++,
       kind,
@@ -220,6 +187,7 @@ export class World {
       castT,
       slowT: 0,
       boss: BOSS_KINDS.has(kind),
+      wave: this.wave,
     };
   }
 
@@ -259,26 +227,28 @@ export class World {
     if (i >= 0) this.zombies.splice(i, 1);
   }
 
-  killZombie(z: Zombie): void {
+  /** silent：由爆炸/持续打击的血效事件统一表现，避免同一次死亡生成两份血 */
+  killZombie(z: Zombie, silent = false): void {
     if (!this.zombies.includes(z)) return;
     this.removeZombie(z);
     this.kills++;
     this.scrap += z.scrap;
-    this.addChargeProgress(1);
+    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave) this.waveKills++;
     if (z.boss) {
       this.bossKills++;
       this.bossKilledThisWave = true;
     }
-    this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'kill' });
+    if (!silent) this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'kill' });
     this.onZombieDeath(z);
   }
 
-  /** 死亡时触发的特性：壮尸倒下原地补 4 格尸山；母巢死亡释放 6 只狂奔者 */
+  /** 死亡时触发的特性：壮尸死在尸山脚附近时原地补 4 格尸山；母巢死亡释放 6 只狂奔者 */
   private onZombieDeath(z: Zombie): void {
     if (z.kind === 'brute') {
-      this.pile.addMass(4);
+      if (z.x <= this.pile.footX() + geo.cell * 0.75) this.pile.addMass(4);
     } else if (z.kind === 'hive') {
       const n = enemyDefs.hive.deathSpawn ?? 6;
+      if (this.mode === 'run' && this.wave > 0) this.waveTotal += n;
       for (let i = 0; i < n; i++) {
         const x = Math.max(geo.wallOuterX + 60, Math.min(geo.spawnX - 40, z.x + 10 + i * 22));
         this.spawnZombie('sprinter', x);
@@ -292,24 +262,23 @@ export class World {
     if (this.pileBurn[col] < sec) this.pileBurn[col] = sec;
   }
 
-  hitZombie(z: Zombie, dmg: number): void {
+  hitZombie(z: Zombie, dmg: number, silent = false): void {
     if (!this.zombies.includes(z)) return;
     z.hp -= dmg;
     z.hitFlash = Math.max(z.hitFlash, 0.1);
-    this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
-    if (z.hp <= 0) this.killZombie(z);
+    if (!silent) this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
+    if (z.hp <= 0) this.killZombie(z, silent);
   }
 
-  damagePile(col: number, dmg: number): void {
+  damagePile(col: number, dmg: number, silent = false): void {
     if (this.pile.heights[col] === 0) return;
     const x = this.pile.columnX(col);
     const y = this.pile.topY(col) + 8;
     const popped = this.pile.damageTop(col, dmg);
-    this.events.push({ type: 'hit', x, y, kind: popped > 0 ? 'kill' : 'pile' });
+    if (!silent) this.events.push({ type: 'hit', x, y, kind: popped > 0 ? 'kill' : 'pile' });
     if (popped > 0) {
       this.kills += popped;
       this.scrap += popped;
-      this.addChargeProgress(popped);
       // 被削下来的尸体从坡面滚落，给武器削顶一点实感
       const n = Math.min(popped, 2);
       for (let k = 0; k < n; k++) {
@@ -343,14 +312,12 @@ export class World {
     let killed = 0;
     for (const z of [...this.zombies]) {
       if (Math.hypot(z.x - x, z.y - 18 - y) > radius + 8) continue;
-      const before = z.hp;
       z.hp -= dmg;
-      z.hitFlash = Math.max(z.hitFlash, 0.1);
+      z.hitFlash = Math.max(z.hitFlash, 0.12);
       if (z.hp <= 0) {
-        this.killZombie(z);
+        // 死亡统一由随后的 explode 事件表现，不在这里逐只推 hit
+        this.killZombie(z, true);
         killed++;
-      } else if (before > 0) {
-        this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
       }
     }
     return killed;
@@ -361,7 +328,6 @@ export class World {
     if (popped > 0) {
       this.kills += popped;
       this.scrap += popped;
-      this.addChargeProgress(popped);
     }
     return popped;
   }
@@ -627,14 +593,14 @@ export class World {
       const was = this.zombies.includes(target);
       let d = dmg;
       if (du && (target.kind === 'brute' || target.kind === 'butcher' || target.kind === 'hive' || target.kind === 'colossus')) d *= 1.6;
-      this.hitZombie(target, d);
+      this.hitZombie(target, d, true);
       if (tracer && this.zombies.includes(target) && Math.random() < 0.25) target.burn = Math.max(target.burn, 4);
       return { cells: 0, kills: was && !this.zombies.includes(target) ? 1 : 0 };
     }
     const col = Math.floor((x - geo.wallOuterX) / geo.cell);
     if (col >= 0 && col < geo.maxCols && this.pile.heights[col] > 0) {
       const before = this.kills;
-      this.damagePile(col, dmg);
+      this.damagePile(col, dmg, true);
       if (tracer && Math.random() < 0.25) this.ignitePile(col, 4);
       return { cells: this.kills - before, kills: 0 };
     }
@@ -699,7 +665,7 @@ export class World {
             if (proj < 0) continue;
             if (Math.abs(rx * uy - ry * ux) > st.hw) continue;
             const was = this.zombies.includes(z);
-            this.hitZombie(z, step);
+            this.hitZombie(z, step, true);
             if (was && !this.zombies.includes(z)) st.accKills++;
           }
           for (let c = 0; c < geo.maxCols; c++) {
@@ -714,7 +680,7 @@ export class World {
             else if (dx * ux < 0) continue;
             if (hi < topY || lo > geo.groundY) continue;
             const before = this.kills;
-            this.damagePile(c, step);
+            this.damagePile(c, step, true);
             if (st.ember) this.ignitePile(c, 4);
             st.accCells += this.kills - before;
           }
@@ -735,91 +701,21 @@ export class World {
     }
   }
 
-  tryClear(): boolean {
-    if (this.status !== 'playing' || this.charges <= 0) return false;
-    // 毁灭是净场：只移除/削弱目标，不触发亡语（母巢不放狂奔者、壮尸不补格）
-    const { cells, profile } = this.pile.clear();
-    this.pileBurn.fill(0);
-    let insideKilled = 0;
-    let fieldKills = 0;
-    let bonusScrap = 0;
-    for (const z of [...this.zombies]) {
-      const def = enemyDefs[z.kind];
-      const cd = def.clearDamage ?? 1;
-      if (z.state === 'inside') {
-        // 墙内僵尸必清
-        insideKilled++;
-        this.removeZombie(z);
-        continue;
-      }
-      if (cd >= 1) {
-        // 常规敌人：毁灭必杀
-        fieldKills++;
-        bonusScrap += z.scrap;
-        this.removeZombie(z);
-        continue;
-      }
-      // 壮尸与首领：只吃 clearDamage 比例的最大生命
-      z.hp -= z.maxHp * cd;
-      z.hitFlash = 0.15;
-      this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
-      if (z.hp <= 0) {
-        fieldKills++;
-        bonusScrap += z.scrap;
-        if (z.boss) {
-          this.bossKills++;
-          this.bossKilledThisWave = true;
-        }
-        this.removeZombie(z);
-      }
-    }
-    const mult = Math.min(2, 1 + 0.25 * Math.floor(cells / 50));
-    this.kills += cells + insideKilled + fieldKills;
-    let gained = Math.floor(cells * mult) + Math.floor(bonusScrap * mult);
-    if (this.systemMods.has('sys_bloodtax')) gained = Math.floor(gained * 1.3);
-    this.scrap += gained;
-    this.clears++;
-    this.maxClear = Math.max(this.maxClear, cells);
-    this.charges--;
-    this.breachTimer = 0;
-    this.residueTimer = geo.residueSec;
-    if (this.systemMods.has('sys_chain')) this.gainChargeProgress(Math.round(clearDef.killsPerCharge * 0.25));
-    if (this.systemMods.has('sys_frost')) this.chillT = 4;
-    if (this.systemMods.has('sys_immolate')) this.residueFireT = 6;
-    if (this.systemMods.has('sys_aftershock')) this.aftershockT = 1;
-    this.events.push({ type: 'clear', cells, profile, insideKilled });
-    return true;
-  }
-
   // ---------- 更新 ----------
 
   update(dt: number): void {
     if (this.status !== 'playing') return;
     this.time += dt;
-    this.residueTimer = Math.max(0, this.residueTimer - dt);
     this.updateSpawn(dt);
     this.updateZombies(dt);
     updateWeapons(this, dt);
     this.updateHeavy(dt);
     this.updateProjectiles(dt);
     this.updatePileBurn(dt);
-    this.updateModTimers(dt);
     this.drainPileMoves();
     this.updateDebris(dt);
     this.updateBreach(dt);
     if (this.mode === 'run') this.checkWaveDone();
-  }
-
-  private updateModTimers(dt: number): void {
-    if (this.chillT > 0) this.chillT = Math.max(0, this.chillT - dt);
-    if (this.residueFireT > 0) this.residueFireT = Math.max(0, this.residueFireT - dt);
-    if (this.aftershockT > 0) {
-      this.aftershockT -= dt;
-      if (this.aftershockT <= 0) {
-        this.aftershockT = -1;
-        this.applyAftershock();
-      }
-    }
   }
 
   /** 开始指定波次：装配该幕规则并按 mix 生成出怪队列 */
@@ -838,6 +734,9 @@ export class World {
     this.waveAllAt = -1;
     this.waveDone = false;
     this.bossKilledThisWave = false;
+    for (const z of this.zombies) z.wave = n;
+    this.waveKills = 0;
+    this.waveTotal = this.waveQueue.length + this.zombies.length;
   }
 
   private checkWaveDone(): void {
@@ -967,15 +866,6 @@ export class World {
     return true;
   }
 
-  addSystemMod(id: string): void {
-    this.systemMods.add(id);
-  }
-
-  /** 直接推进毁灭充能进度（补给/连锁回路用，可能自然转成毁灭次数） */
-  gainChargeProgress(n: number): void {
-    this.addChargeProgress(n);
-  }
-
   /** 把尸山本帧记录的滑落转成翻滚的尸体（超出上限时抽样，只少画不丢数据） */
   private drainPileMoves(): void {
     const moves = this.pile.moves;
@@ -1038,6 +928,7 @@ export class World {
 
   private absorb(z: Zombie): void {
     this.pile.addMass(z.mass);
+    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave) this.waveKills++;
     this.removeZombie(z);
   }
 
@@ -1061,7 +952,6 @@ export class World {
       // 燃烧伤害（喷火塔点燃）
       if (z.slowT > 0) z.slowT = Math.max(0, z.slowT - dt);
       const slow = z.slowT > 0 && (z.state === 'climb' || z.state === 'wallclimb') ? 0.5 : 1;
-      const chill = this.chillT > 0 ? 0.6 : 1;
       if (z.burn > 0) {
         z.burn = Math.max(0, z.burn - dt);
         z.hp -= BURN_DPS * this.rule.burnDpsMult * dt;
@@ -1085,7 +975,9 @@ export class World {
             z.castT -= dt;
             if (z.castT <= 0) {
               z.castT = def.smashEvery ?? 6;
-              for (let k = 0; k < (def.smashCount ?? 2); k++) {
+              const cnt = def.smashCount ?? 2;
+              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              for (let k = 0; k < cnt; k++) {
                 const nz = this.makeZombie('walker', geo.wallOuterX);
                 this.enterInside(nz, true);
                 this.zombies.push(nz);
@@ -1117,12 +1009,14 @@ export class World {
           z.castT -= dt;
           if (z.castT <= 0) {
             z.castT = def.spawnEvery ?? 5;
-            for (let k = 0; k < (def.spawnCount ?? 2); k++) {
+            const cnt = def.spawnCount ?? 2;
+            if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+            for (let k = 0; k < cnt; k++) {
               this.spawnZombie('walker', Math.min(geo.spawnX, z.x + 16 + k * 14));
             }
           }
         }
-        z.x -= z.speed * chill * dt;
+        z.x -= z.speed * dt;
         const foot = this.pile.footX();
         if (z.kind === 'climber') {
           if (z.x <= geo.wallOuterX + 4) {
@@ -1147,7 +1041,7 @@ export class World {
 
       if (z.state === 'climb') {
         const mult = enemyDefs[z.kind].climbMult ?? 1;
-        z.x -= z.speed * 1.15 * mult * slow * chill * dt;
+        z.x -= z.speed * 1.15 * mult * slow * dt;
         if (z.x <= geo.wallOuterX + 3) {
           z.x = geo.wallOuterX;
           this.absorb(z);
@@ -1158,7 +1052,7 @@ export class World {
       }
 
       if (z.state === 'wallclimb') {
-        z.y -= enemyClimbSpeed() * slow * chill * dt;
+        z.y -= enemyClimbSpeed() * slow * dt;
         if (z.y <= geo.wallTopY + 14) this.enterInside(z, true);
         continue;
       }
@@ -1238,13 +1132,6 @@ export class World {
 
   /** 尸山燃烧（喷火塔点燃）：每 0.25 秒结算一次伤害；酸雨幕燃烧伤害 ×1.5 */
   private updatePileBurn(dt: number): void {
-    if (this.residueFireT > 0) {
-      // 残焰：残骸带燃烧 6 秒，点燃靠近墙脚的新僵尸
-      for (const z of this.zombies) {
-        if (z.state === 'inside') continue;
-        if (z.x < geo.wallOuterX + geo.cell * 4) z.burn = Math.max(z.burn, 0.6);
-      }
-    }
     this.burnAcc += dt;
     if (this.burnAcc < 0.25) return;
     const step = this.burnAcc;
@@ -1253,35 +1140,6 @@ export class World {
       if (this.pileBurn[c] <= 0) continue;
       this.pileBurn[c] = Math.max(0, this.pileBurn[c] - step);
       if (this.pile.heights[c] > 0) this.damagePile(c, BURN_DPS * this.rule.burnDpsMult * step);
-    }
-  }
-
-  /** 二次坍缩：毁灭 1 秒后再对残存目标造成 50% 毁灭伤害 */
-  private applyAftershock(): void {
-    for (const z of [...this.zombies]) {
-      if (z.state === 'inside') continue;
-      const cd = enemyDefs[z.kind].clearDamage ?? 1;
-      if (cd >= 1) {
-        this.removeZombie(z);
-        continue;
-      }
-      const hp0 = z.hp;
-      z.hp -= z.maxHp * cd * 0.5;
-      z.hitFlash = 0.15;
-      this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
-      if (z.hp <= 0) {
-        this.removeZombie(z);
-        if (z.boss) {
-          this.bossKills++;
-          this.bossKilledThisWave = true;
-        }
-        this.kills++;
-        this.scrap += z.scrap;
-        void hp0;
-      }
-    }
-    for (let c = 0; c < geo.maxCols; c++) {
-      if (this.pile.heights[c] > 0) this.damagePile(c, PILE_CELL_HP * 0.5);
     }
   }
 
@@ -1311,11 +1169,10 @@ export class World {
         const z = this.makeZombie('walker', geo.wallOuterX);
         this.enterInside(z, true);
         this.zombies.push(z);
+        if (this.mode === 'run' && this.wave > 0) this.waveTotal += 1;
       }
     } else {
       this.overflowTimer = Math.min(this.overflowTimer, 0.3);
     }
   }
 }
-
-export { PILE_CELL_HP };

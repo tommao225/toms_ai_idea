@@ -1,18 +1,62 @@
 {
-  "background": ["#121411", "#1c1f1a", "#2a2e27", "#3a3e35"],
-  "zombie": ["#4a5444", "#616d58", "#7c876a", "#999f82"],
-  "structure": ["#3d3f3b", "#585b55", "#7c8077"],
-  "weapon": ["#46552a", "#647538", "#85984a", "#a9b96c"],
-  "gunmetal": ["#2f302e", "#4a4c48", "#6a6d68", "#959892"],
-  "brass": ["#8a6a32", "#c49446", "#e8c98a"],
+  "background": [
+    "#121411",
+    "#1c1f1a",
+    "#2a2e27",
+    "#3a3e35"
+  ],
+  "zombie": [
+    "#4a5444",
+    "#616d58",
+    "#7c876a",
+    "#999f82"
+  ],
+  "structure": [
+    "#3d3f3b",
+    "#585b55",
+    "#7c8077"
+  ],
+  "weapon": [
+    "#46552a",
+    "#647538",
+    "#85984a",
+    "#a9b96c"
+  ],
+  "gunmetal": [
+    "#2f302e",
+    "#4a4c48",
+    "#6a6d68",
+    "#959892"
+  ],
+  "brass": [
+    "#8a6a32",
+    "#c49446",
+    "#e8c98a"
+  ],
   "rarity": {
-    "blue": ["#6a6d68", "#959892"],
-    "purple": ["#85984a", "#a9b96c"],
-    "orange": ["#c49446", "#e8c98a"]
+    "blue": [
+      "#6a6d68",
+      "#959892"
+    ],
+    "purple": [
+      "#85984a",
+      "#a9b96c"
+    ],
+    "orange": [
+      "#c49446",
+      "#e8c98a"
+    ]
   },
   "items": {
-    "medkit": ["#f2eee4", "#c8323f"],
-    "shield": ["#3f6f8f", "#e8e4d8", "#c49446"]
+    "medkit": [
+      "#f2eee4",
+      "#c8323f"
+    ],
+    "shield": [
+      "#3f6f8f",
+      "#e8e4d8",
+      "#c49446"
+    ]
   },
   "blood": {
     "dark": "#5a1420",
@@ -32,18 +76,23 @@
   "flash": "#fff4de",
   "bloodFx": {
     "flashFrames": 2,
-    "mistFrames": 8,
-    "sprayFrames": 20,
-    "mistPerKill": 2,
-    "sprayPerKill": 1,
-    "particleCap": 2400,
+    "mistFrames": 10,
+    "sprayFrames": 24,
+    "mistPerKill": 3,
+    "sprayPerKill": 2,
+    "globPerKill": 0.6,
+    "streakPerKill": 1,
+    "burstParticleMax": 900,
+    "particleCap": 3600,
     "stainRetainWaves": 2,
     "maxStainCoverage": 0.35,
     "readableAfterFrames": 8,
     "particlePx": {
-      "mist": [18, 36],
-      "spray": [18, 54],
-      "stain": [18, 72]
+      "mist": [20, 46],
+      "spray": [22, 68],
+      "glob": [54, 108],
+      "streak": [18, 36],
+      "stain": [20, 84]
     }
   }
 }
