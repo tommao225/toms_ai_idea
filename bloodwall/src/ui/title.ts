@@ -33,8 +33,7 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
   ctx.fillRect(120, 150, 10, 200);
   text(ctx, '血墙', 156, 210, 132, pal.ui.text, 'left', true);
   text(ctx, 'BLOODWALL', 164, 310, 26, pal.brass[2], 'left', true);
-  text(ctx, '2D 侧视剖面 · 像素肉鸽塔防', 164, 356, 22, pal.ui.muted);
-  text(ctx, '僵尸在墙脚堆成尸山，翻进墙内 8 只即失守。守住 12 波。', 164, 428, 18, pal.ui.muted);
+  text(ctx, '2D像素肉鸽塔防', 164, 356, 22, pal.ui.muted);
 
   // 主按钮
   button(ctx, hits, 164, 590, 380, 70, '开始游戏', 'start', undefined, { primary: true });
