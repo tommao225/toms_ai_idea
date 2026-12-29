@@ -227,8 +227,8 @@ export class World {
     if (i >= 0) this.zombies.splice(i, 1);
   }
 
-  /** silent：由爆炸/持续打击的血效事件统一表现，避免同一次死亡生成两份血 */
-  killZombie(z: Zombie, silent = false): void {
+  /** 击杀永远在僵尸所在位置推 hit kill：哪里的僵尸被打死，血就溅在哪里（爆炸/持续打击同样逐只推） */
+  killZombie(z: Zombie): void {
     if (!this.zombies.includes(z)) return;
     this.removeZombie(z);
     this.kills++;
@@ -238,7 +238,7 @@ export class World {
       this.bossKills++;
       this.bossKilledThisWave = true;
     }
-    if (!silent) this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'kill' });
+    this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'kill' });
     this.onZombieDeath(z);
   }
 
@@ -262,20 +262,22 @@ export class World {
     if (this.pileBurn[col] < sec) this.pileBurn[col] = sec;
   }
 
+  /** silent 只静音未致命的命中血花（持续伤害防刷屏）；击杀永远在目标位置推 hit kill */
   hitZombie(z: Zombie, dmg: number, silent = false): void {
     if (!this.zombies.includes(z)) return;
     z.hp -= dmg;
     z.hitFlash = Math.max(z.hitFlash, 0.1);
     if (!silent) this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
-    if (z.hp <= 0) this.killZombie(z, silent);
+    if (z.hp <= 0) this.killZombie(z);
   }
 
+  /** silent 只静音没削掉格子的轻命中（持续伤害防刷屏）；削掉格子时总在该列实际位置推 hit kill */
   damagePile(col: number, dmg: number, silent = false): void {
     if (this.pile.heights[col] === 0) return;
     const x = this.pile.columnX(col);
     const y = this.pile.topY(col) + 8;
     const popped = this.pile.damageTop(col, dmg);
-    if (!silent) this.events.push({ type: 'hit', x, y, kind: popped > 0 ? 'kill' : 'pile' });
+    if (!silent || popped > 0) this.events.push({ type: 'hit', x, y, kind: popped > 0 ? 'kill' : 'pile' });
     if (popped > 0) {
       this.kills += popped;
       this.scrap += popped;
@@ -315,8 +317,8 @@ export class World {
       z.hp -= dmg;
       z.hitFlash = Math.max(z.hitFlash, 0.12);
       if (z.hp <= 0) {
-        // 死亡统一由随后的 explode 事件表现，不在这里逐只推 hit
-        this.killZombie(z, true);
+        // 每只被炸死的僵尸都在自己的位置推 hit kill；爆炸事件只负责被清掉的尸山格（cells）与镜头反馈
+        this.killZombie(z);
         killed++;
       }
     }
@@ -473,9 +475,6 @@ export class World {
       aimY: ty,
       ang: 0,
       aimAng: 0,
-      accCells: 0,
-      accKills: 0,
-      emitT: 0,
       fired: 0,
       dmg: wp.dmg,
       rounds: wp.rounds || def.burstRounds || 1200,
@@ -504,9 +503,6 @@ export class World {
       aimY: ty,
       ang: aimAng,
       aimAng,
-      accCells: 0,
-      accKills: 0,
-      emitT: 0,
       fired: 0,
       dmg: 0,
       rounds: 0,
@@ -535,46 +531,6 @@ export class World {
       x: Math.max(geo.wallOuterX + 12, Math.min(geo.W - 12, st.aimX + Math.cos(a) * d * 1.35)),
       y: Math.max(100, Math.min(geo.groundY - 4, st.aimY + Math.sin(a) * d * 0.9)),
     };
-  }
-
-  /** 把一次持续打击攒下的击杀拆成几个血效爆点上报 */
-  private flushStrikeFx(st: HeavyStrike, n: number): void {
-    const cells = st.accCells;
-    const kills = st.accKills;
-    st.accCells = 0;
-    st.accKills = 0;
-    st.emitT = 0;
-    if (cells + kills <= 0) return;
-    let restC = cells;
-    let restK = kills;
-    for (let k = 0; k < n; k++) {
-      const c = k === n - 1 ? restC : Math.floor(cells / n);
-      const kk = k === n - 1 ? restK : Math.floor(kills / n);
-      restC -= c;
-      restK -= kk;
-      if (c + kk <= 0) continue;
-      let p: { x: number; y: number };
-      if (st.kind === 'lasercannon') {
-        // 光束指向瞄准点，血雾沿光束落点一带炸开
-        const dist = Math.min(1500, Math.hypot(st.aimX - st.mx, st.aimY - st.my) + 60);
-        const d = dist * (0.72 + Math.random() * 0.36);
-        p = {
-          x: Math.max(20, Math.min(geo.W - 20, st.mx + Math.cos(st.ang) * d)),
-          y: Math.max(100, Math.min(geo.groundY - 6, st.my + Math.sin(st.ang) * d)),
-        };
-      } else {
-        p = this.pickTracerTarget(st);
-      }
-      this.events.push({
-        type: 'explode',
-        x: p.x,
-        y: p.y,
-        radius: st.kind === 'lasercannon' ? 120 : 140,
-        cells: c,
-        zombieKills: kk,
-        heavy: false,
-      });
-    }
   }
 
   /** 金属风暴单发命中：带内最近僵尸优先，否则削命中的尸山列顶格 */
@@ -640,14 +596,9 @@ export class World {
             t: 0,
             dur: 0.09,
           });
-          const r = this.damageAtPoint(px, py, st.dmg, st.du, st.tracer);
-          st.accCells += r.cells;
-          st.accKills += r.kills;
+          this.damageAtPoint(px, py, st.dmg, st.du, st.tracer);
         }
-        st.emitT += dt;
-        if (st.emitT >= 0.1 && st.accCells + st.accKills > 0) this.flushStrikeFx(st, 2);
         if (st.t >= dur) {
-          this.flushStrikeFx(st, 2);
           this.blasts.push({ x: st.aimX, y: Math.min(st.aimY, geo.groundY - 6), r: 280, t: 0, dur: 0.35, heavy: false });
           this.heavyStrikes.splice(i, 1);
         }
@@ -664,9 +615,7 @@ export class World {
             const proj = rx * ux + ry * uy;
             if (proj < 0) continue;
             if (Math.abs(rx * uy - ry * ux) > st.hw) continue;
-            const was = this.zombies.includes(z);
             this.hitZombie(z, step, true);
-            if (was && !this.zombies.includes(z)) st.accKills++;
           }
           for (let c = 0; c < geo.maxCols; c++) {
             if (this.pile.heights[c] <= 0) continue;
@@ -679,10 +628,8 @@ export class World {
             else if (uy < -1e-6) hi = Math.min(hi, st.my - (dx * ux) / uy);
             else if (dx * ux < 0) continue;
             if (hi < topY || lo > geo.groundY) continue;
-            const before = this.kills;
             this.damagePile(c, step, true);
             if (st.ember) this.ignitePile(c, 4);
-            st.accCells += this.kills - before;
           }
         };
         st.ang = st.aimAng;
@@ -691,10 +638,7 @@ export class World {
           applyBeam(st.ang - 0.16, 0.55);
           applyBeam(st.ang + 0.16, 0.55);
         }
-        st.emitT += dt;
-        if (st.emitT >= 0.09 && st.accCells + st.accKills > 0) this.flushStrikeFx(st, 2);
         if (st.t >= dur) {
-          this.flushStrikeFx(st, 2);
           this.heavyStrikes.splice(i, 1);
         }
       }

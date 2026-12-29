@@ -132,10 +132,6 @@ export interface HeavyStrike {
   ang: number;
   /** 瞄准方向的基础角度（激光炮）：光束只在它两侧小幅摆动 */
   aimAng: number;
-  /** 已造成、尚未上报血效的击杀 */
-  accCells: number;
-  accKills: number;
-  emitT: number;
   /** 金属风暴：已经发射的弹数 */
   fired: number;
   /** 发射时锁定的数值与改装标记 */

@@ -116,7 +116,7 @@ export class BloodSystem {
 
   onEvent(ev: WorldEvent): void {
     if (ev.type === 'explode') {
-      this.explodeBurst(ev.x, ev.y, ev.radius, ev.cells + ev.zombieKills, !!ev.heavy);
+      this.explodeBurst(ev.x, ev.y, ev.radius, ev.cells, ev.zombieKills, !!ev.heavy);
     } else if (ev.type === 'hit') {
       if (ev.kind === 'kill') this.killBurst(ev.x, ev.y);
       else if (ev.kind === 'zombie') this.hitBurst(ev.x, ev.y);
@@ -346,11 +346,16 @@ export class BloodSystem {
     }
   }
 
-  /** 爆炸汇总：按清除数挂数量（每只 3 血雾 + 2 飞溅 + 0.6 大血块 + 1 血线），单次封顶后按比例抽样 */
-  private explodeBurst(x: number, y: number, radius: number, total: number, heavy: boolean): void {
-    const totalN = Math.max(1, total);
-    if (!heavy && totalN <= 2) {
-      this.killBurst(x, y);
+  /**
+   * 爆炸（导弹 / 迫击炮）只按被清掉的尸山格（cells）在爆炸点集中出血：每格 3 血雾 + 2 飞溅 + 0.6 大血块 + 1 血线，
+   * 单次封顶后按比例抽样。被炸死的僵尸已在各自位置由 hit kill 出血，这里不按击杀数重复；没炸到尸山时中心不出血，
+   * 只有规模够大（heavy 或 cells + kills ≥ 16）时溅一下镜头边缘。
+   */
+  private explodeBurst(x: number, y: number, radius: number, cells: number, kills: number, heavy: boolean): void {
+    const totalN = Math.max(0, cells);
+    const totalHits = totalN + kills;
+    if (totalN <= 0) {
+      if (heavy || totalHits >= 16) this.addEdgeSplats(Math.min(14, 4 + Math.floor(totalHits / 6)));
       return;
     }
     const coreR = Math.min(190, 28 + Math.sqrt(totalN) * 5.2 + (heavy ? 26 : 0));
@@ -441,9 +446,9 @@ export class BloodSystem {
       );
     }
 
-    // 大爆炸 / 高击杀时屏幕边缘溅血
-    if (heavy || totalN >= 16) {
-      this.addEdgeSplats(Math.min(14, 4 + Math.floor(totalN / 6)));
+    // 大爆炸 / 高击杀时屏幕边缘溅血（镜头反馈按尸山格 + 击杀总数）
+    if (heavy || totalHits >= 16) {
+      this.addEdgeSplats(Math.min(14, 4 + Math.floor(totalHits / 6)));
     }
   }
 
