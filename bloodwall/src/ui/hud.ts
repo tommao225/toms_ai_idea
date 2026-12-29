@@ -17,13 +17,13 @@ const PANEL_H = 60;
 
 /** 顶部信息条：三个绝境武器按钮按屋顶重器位从左到右排列 */
 export const heavyBtns: Rect[] = [
-  { x: 268, y: 20, w: 122, h: 36 },
-  { x: 398, y: 20, w: 122, h: 36 },
-  { x: 528, y: 20, w: 122, h: 36 },
+  { x: 280, y: 20, w: 122, h: 36 },
+  { x: 410, y: 20, w: 122, h: 36 },
+  { x: 540, y: 20, w: 122, h: 36 },
 ];
 
 /** 顶栏左侧（标题/波次文字与武器区块之间）的低饱和钢蓝「阵型」按钮，与顶栏区块同高 60 */
-export const arrangeBtn: Rect = { x: 184, y: 8, w: 60, h: 60 };
+export const arrangeBtn: Rect = { x: 184, y: 8, w: 72, h: 60 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -46,7 +46,7 @@ function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, si
   ctx.fillText(s, Math.round(x), Math.round(y));
 }
 
-/** 顶栏分组区块：淡色底 + 同色 1px 框 + 左侧 4px 色条（stripeH 可单独把色条缩短并垂直居中） */
+/** 顶栏分组区块：淡色底 + 同色 1px 框 + 左侧满高 4px 色条（所有区块统一，不再有缩短的红条） */
 function drawGroup(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -56,7 +56,6 @@ function drawGroup(
   line: string,
   fill: string,
   stripe: string,
-  stripeH?: number,
 ): void {
   ctx.fillStyle = fill;
   ctx.fillRect(x, y, w, h);
@@ -64,8 +63,7 @@ function drawGroup(
   ctx.lineWidth = 1;
   ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   ctx.fillStyle = stripe;
-  const sh = stripeH ?? h;
-  ctx.fillRect(x, y + Math.round((h - sh) / 2), 4, sh);
+  ctx.fillRect(x, y, 4, h);
 }
 
 /** 单行统计：标签 + 数值水平并排，垂直居中于 y，返回结束 x */
@@ -143,19 +141,19 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   const specialCount = w.weapons.filter((x) => x.heavy).length;
 
   // ── 武器区块（橄榄绿）：绝境武器按钮 + 武器/重器数量
-  drawGroup(ctx, 252, PANEL_Y, 614, PANEL_H, pal.weapon[2], 'rgba(100,117,56,0.14)', pal.weapon[3]);
+  drawGroup(ctx, 264, PANEL_Y, 614, PANEL_H, pal.weapon[2], 'rgba(100,117,56,0.14)', pal.weapon[3]);
   drawButtons(ctx, w, t);
-  const wEnd = inlineStat(ctx, 670, CY, '武器', `${normalCount}/${SLOT_COUNT}`, ui.muted, pal.weapon[3], 20);
+  const wEnd = inlineStat(ctx, 682, CY, '武器', `${normalCount}/${SLOT_COUNT}`, ui.muted, pal.weapon[3], 20);
   inlineStat(ctx, wEnd + 22, CY, '重器', `${specialCount}/${SPECIAL_SLOT_COUNT}`, ui.muted, pal.weapon[3], 20);
 
   // ── 波次区块（钢灰）：当前波次击杀数 / 总数进度条
-  drawGroup(ctx, 890, PANEL_Y, 470, PANEL_H, pal.gunmetal[2], 'rgba(106,109,104,0.12)', pal.gunmetal[3]);
+  drawGroup(ctx, 890, PANEL_Y, 524, PANEL_H, pal.gunmetal[2], 'rgba(106,109,104,0.12)', pal.gunmetal[3]);
   text(ctx, '波次', 910, CY, 13, ui.muted, 'left');
   const waveTotal = w.waveTotal;
   const waveKilled = Math.min(w.waveKills, waveTotal);
   const wavePct = waveTotal > 0 ? waveKilled / waveTotal : 0;
   const bx = 954;
-  const bw = 384;
+  const bw = 438;
   const by = CY - 12;
   const bh = 24;
   ctx.fillStyle = 'rgba(10,10,8,0.55)';
@@ -172,35 +170,35 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   text(ctx, waveTotal > 0 ? `${waveKilled} / ${waveTotal}` : '-- / --', bx + bw / 2, CY, 16, '#fff5e2', 'center', true, true);
 
   // ── 资源区块（黄铜）：废料
-  drawGroup(ctx, 1380, PANEL_Y, 136, PANEL_H, pal.brass[1], 'rgba(196,148,70,0.12)', pal.brass[2]);
-  inlineStat(ctx, 1400, CY, '废料', String(w.scrap), pal.brass[1], pal.brass[2], 22);
+  drawGroup(ctx, 1430, PANEL_Y, 136, PANEL_H, pal.brass[1], 'rgba(196,148,70,0.12)', pal.brass[2]);
+  inlineStat(ctx, 1450, CY, '废料', String(w.scrap), pal.brass[1], pal.brass[2], 22);
 
   // ── 威胁区块（血红）：墙内（红）、尸山；达到失守阈值时区块与倒计时一起脉冲
   const inside = w.insideCount;
   const breaching = inside >= w.breachLimit;
   const thLine = breaching ? (pulse ? pal.blood.mist : pal.blood.bright) : pal.blood.mid;
-  drawGroup(ctx, 1530, PANEL_Y, 366, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright, 28);
+  drawGroup(ctx, 1576, PANEL_Y, 320, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright);
   const dimLabel = 'rgba(224,96,104,0.72)';
   const tx = inlineStat(
     ctx,
-    1552,
+    1592,
     CY,
     '墙内',
     `${inside}/${w.breachLimit}`,
     dimLabel,
     breaching && pulse ? pal.flash : pal.blood.mist,
-    22,
+    20,
   );
-  inlineStat(ctx, tx + 28, CY, '尸山', `${w.pile.volume}/${geo.maxZombies}`, dimLabel, pal.blood.mist, 22);
+  inlineStat(ctx, tx + 16, CY, '尸山', `${w.pile.volume}/${geo.maxZombies}`, dimLabel, pal.blood.mist, 20);
   if (breaching) {
     const remain = Math.max(0, w.breachHold - w.breachTimer);
-    text(ctx, `失守 ${remain.toFixed(1)}s`, 1878, CY, 17, pulse ? pal.flash : pal.blood.mist, 'right', true, true);
+    text(ctx, `失守 ${remain.toFixed(1)}s`, 1878, CY, 16, pulse ? pal.flash : pal.blood.mist, 'right', true, true);
     // 区块底边：失守倒计时进度
-    const bw = 366 - 8;
+    const bw = 320 - 8;
     ctx.fillStyle = 'rgba(10,10,8,0.55)';
-    ctx.fillRect(1534, PANEL_Y + PANEL_H - 5, bw, 5);
+    ctx.fillRect(1580, PANEL_Y + PANEL_H - 5, bw, 5);
     ctx.fillStyle = pal.blood.mist;
-    ctx.fillRect(1534, PANEL_Y + PANEL_H - 5, Math.round(bw * Math.min(1, w.breachTimer / w.breachHold)), 5);
+    ctx.fillRect(1580, PANEL_Y + PANEL_H - 5, Math.round(bw * Math.min(1, w.breachTimer / w.breachHold)), 5);
   }
   void ui;
 }
@@ -218,7 +216,7 @@ function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
   ctx.fillStyle = ink;
   ctx.fillRect(b.x, b.y, 4, b.h);
-  text(ctx, '阵型', b.x + 4 + (b.w - 4) / 2, b.y + b.h / 2, 22, ink, 'center', false);
+  text(ctx, '阵型', b.x + 4 + (b.w - 4) / 2, b.y + b.h / 2, 24, ink, 'center', false);
 }
 
 export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean, t: number): void {
