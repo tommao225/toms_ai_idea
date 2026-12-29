@@ -78,6 +78,9 @@ export class Game {
   private hoverY = -1;
   /** 当前画布缩放（输出宽 / 逻辑 1920），触屏热区容错按它换算 */
   private viewScale = 1;
+  /** 画布未旋转时的 CSS 宽高（竖屏旋转 90° 时用于触控坐标逆变换） */
+  private cssW = OUT_W;
+  private cssH = OUT_H;
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
@@ -87,6 +90,7 @@ export class Game {
     this.fit();
     window.addEventListener('resize', () => this.fit());
     window.addEventListener('orientationchange', () => this.scheduleFit());
+    window.matchMedia('(orientation: portrait)').addEventListener('change', () => this.scheduleFit());
     window.visualViewport?.addEventListener('resize', () => this.fit());
     document.addEventListener('fullscreenchange', () => this.scheduleFit());
     document.addEventListener('visibilitychange', () => {
@@ -123,8 +127,10 @@ export class Game {
     const availH = Math.max(1, host.clientHeight - padY);
     const scale = Math.max(0.05, Math.min(availW / OUT_W, availH / OUT_H));
     this.viewScale = scale;
-    this.canvas.style.width = `${Math.floor(OUT_W * scale)}px`;
-    this.canvas.style.height = `${Math.floor(OUT_H * scale)}px`;
+    this.cssW = Math.floor(OUT_W * scale);
+    this.cssH = Math.floor(OUT_H * scale);
+    this.canvas.style.width = `${this.cssW}px`;
+    this.canvas.style.height = `${this.cssH}px`;
   }
 
   private resetFx(): void {
@@ -315,11 +321,25 @@ export class Game {
     }
   }
 
+  /** 竖屏时 index.html 把 #stage 顺时针转了 90°（即使设备锁定了方向也能横放游玩） */
+  private isPortrait(): boolean {
+    return window.matchMedia('(orientation: portrait)').matches;
+  }
+
   private toLogical(e: PointerEvent | MouseEvent): { x: number; y: number } {
     const r = this.canvas.getBoundingClientRect();
+    if (this.isPortrait()) {
+      // 顺时针 90° 的逆变换：本地 x 沿屏幕向下，本地 y 沿屏幕向左
+      const lx = e.clientY - r.top;
+      const ly = this.cssH - (e.clientX - r.left);
+      return {
+        x: Math.max(0, Math.min(OUT_W, (lx / Math.max(1, this.cssW)) * OUT_W)),
+        y: Math.max(0, Math.min(OUT_H, (ly / Math.max(1, this.cssH)) * OUT_H)),
+      };
+    }
     return {
-      x: ((e.clientX - r.left) / r.width) * OUT_W,
-      y: ((e.clientY - r.top) / r.height) * OUT_H,
+      x: Math.max(0, Math.min(OUT_W, ((e.clientX - r.left) / Math.max(1, r.width)) * OUT_W)),
+      y: Math.max(0, Math.min(OUT_H, ((e.clientY - r.top) / Math.max(1, r.height)) * OUT_H)),
     };
   }
 

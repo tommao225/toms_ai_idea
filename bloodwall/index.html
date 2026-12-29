@@ -45,6 +45,23 @@
         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
           env(safe-area-inset-left);
       }
+      /* 竖屏（包括系统锁定了方向、不会自动旋转的手机）：把整块横屏舞台顺时针转 90° 铺满屏幕。
+         用户逆时针横放手机后画面即正立，不依赖屏幕方向锁定或全屏 API；触控坐标由 game.ts 逆变换。 */
+      @media (orientation: portrait) {
+        #stage {
+          inset: auto;
+          top: 0;
+          left: 100vw;
+          width: 100vh;
+          height: 100vw;
+          left: 100dvw;
+          width: 100dvh;
+          height: 100dvw;
+          padding: 0;
+          transform-origin: 0 0;
+          transform: rotate(90deg);
+        }
+      }
       #game {
         display: block;
         image-rendering: pixelated;
@@ -61,20 +78,27 @@
           cursor: default;
         }
       }
-      /* 竖屏引导：游戏按横屏设计，竖屏时盖住画布并提示横放 */
+      /* 竖屏提示条：随舞台一起旋转，只占画面底部一条，不遮挡操作；9 秒后自动淡出 */
       #rotate {
-        position: fixed;
-        inset: 0;
-        z-index: 10;
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
         display: none;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 16px;
-        background: #0c0e0b;
+        gap: 10px;
+        max-width: calc(100% - 24px);
+        padding: 6px 10px;
+        box-sizing: border-box;
+        background: rgba(12, 14, 11, 0.9);
+        border: 1px solid #8a6a32;
+        border-radius: 6px;
         color: #dedcd0;
         font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-        text-align: center;
+        white-space: nowrap;
+        z-index: 5;
+        pointer-events: none;
+        animation: rotate-hint-fade 9s ease forwards;
       }
       @media (orientation: portrait) {
         #rotate {
@@ -82,22 +106,54 @@
         }
       }
       .rotate-phone {
-        width: 44px;
-        height: 76px;
-        border: 3px solid #c49446;
-        border-radius: 8px;
+        width: 20px;
+        height: 34px;
+        border: 2px solid #c49446;
+        border-radius: 5px;
         box-sizing: border-box;
         display: flex;
         align-items: center;
         justify-content: center;
         animation: rotate-hint 1.8s ease-in-out infinite;
+        flex: none;
       }
       .rotate-phone i {
         display: block;
-        width: 18px;
-        height: 3px;
+        width: 10px;
+        height: 2px;
         background: #c49446;
-        border-radius: 2px;
+        border-radius: 1px;
+      }
+      .rotate-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+      #rotate p {
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: #dedcd0;
+      }
+      #rotate small {
+        color: #8b897c;
+        font-size: 11px;
+      }
+      #rotate-btn {
+        flex: none;
+        pointer-events: auto;
+        min-height: 34px;
+        padding: 0 12px;
+        background: #1c1f1a;
+        color: #e8c98a;
+        border: 1px solid #c49446;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
       }
       @keyframes rotate-hint {
         0%,
@@ -109,44 +165,35 @@
           transform: rotate(90deg);
         }
       }
+      @keyframes rotate-hint-fade {
+        0%,
+        84% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         .rotate-phone {
           animation: none;
           transform: rotate(90deg);
         }
       }
-      #rotate p {
-        margin: 0;
-        font-size: 17px;
-        letter-spacing: 1px;
-      }
-      #rotate small {
-        color: #8b897c;
-        font-size: 13px;
-      }
-      #rotate-btn {
-        margin-top: 2px;
-        min-height: 44px;
-        padding: 0 22px;
-        background: #1c1f1a;
-        color: #e8c98a;
-        border: 1px solid #c49446;
-        border-radius: 4px;
-        font-family: inherit;
-        font-size: 15px;
-        letter-spacing: 1px;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-      }
     </style>
   </head>
   <body>
-    <div id="stage"><canvas id="game" width="1920" height="1080"></canvas></div>
-    <div id="rotate" role="dialog" aria-label="请横屏游玩">
-      <div class="rotate-phone"><i></i></div>
-      <p>请将设备横放游玩</p>
-      <small>横屏可获得完整战场视野</small>
-      <button id="rotate-btn" type="button">进入全屏</button>
+    <div id="stage">
+      <canvas id="game" width="1920" height="1080"></canvas>
+      <div id="rotate" role="note" aria-label="横屏提示">
+        <div class="rotate-phone"><i></i></div>
+        <div class="rotate-text">
+          <p>请将手机横放游玩</p>
+          <small>逆时针横放，画面自动正立</small>
+        </div>
+        <button id="rotate-btn" type="button">进入全屏</button>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
