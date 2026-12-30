@@ -70,7 +70,7 @@
     }
   ],
   "breach": {
-    "zombieCount": 8,
+    "zombieCount": 10,
     "holdSeconds": 5,
     "overflowBandPx": 720,
     "overflowPerSecond": 1.5,

@@ -530,36 +530,14 @@ export class Game {
     if (ok) this.shake = Math.max(this.shake, 5);
   }
 
-  /** 触发第 i 个屋顶重器位（顶部三个绝境武器按钮共用）：有尸山瞄坡面中段，否则默认落点 */
-  private fireHeavySlotAt(i: number): void {
-    const pile = this.world.pile;
-    let tx = Math.round(geo.W * 0.62);
-    let ty = Math.round(geo.groundY - 320);
-    if (pile.volume > 0) {
-      const base = pile.baseCols();
-      let col = Math.max(0, Math.min(geo.maxCols - 1, Math.round((base - 1) * 0.55)));
-      if (pile.heights[col] <= 0) {
-        let best = -1;
-        let bestD = Infinity;
-        for (let c = 0; c < base; c++) {
-          if (pile.heights[c] <= 0) continue;
-          const d = Math.abs(c - col);
-          if (d < bestD) {
-            bestD = d;
-            best = c;
-          }
-        }
-        col = best;
-      }
-      if (col >= 0 && pile.heights[col] > 0) {
-        tx = pile.columnX(col);
-        ty = pile.topY(col) + 6;
-      }
-    }
-    if (this.world.status === 'playing' && !this.paused) {
-      const ok = this.world.fireHeavyAtSlot(i, tx, ty);
-      if (ok) this.shake = Math.max(this.shake, 5);
-    }
+  /** 顶部第 i 个重器按钮：只切换当前选中的绝境武器（不释放）；切换后点击战场才释放 */
+  private selectHeavySlot(i: number): void {
+    if (this.world.status !== 'playing' || this.paused) return;
+    const heavies = this.world.weapons.filter((x) => x.heavy).sort((a, b) => a.x - b.x);
+    const heavy = heavies[i];
+    if (!heavy) return;
+    this.inspectUid = null;
+    if (this.world.selectHeavy(heavy.id)) this.sfx.play('uiTick');
   }
 
   private onPointer(e: PointerEvent): void {
@@ -625,7 +603,7 @@ export class Game {
       return;
     }
     if (bar === 'heavy') {
-      this.fireHeavySlotAt(barIdx);
+      this.selectHeavySlot(barIdx);
       return;
     }
     if (p.y > geo.groundY + 12 || p.y < 84) return;

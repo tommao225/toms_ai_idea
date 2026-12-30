@@ -59,7 +59,7 @@ must(rg.shape === 'circle' && rg.mortarShape === 'ring', '武器射程应为完�
 must(rg.normal === 6840 && rg.mortarMin === 2340, '武器射程应为 6840、迫击炮内径 2340');
 must(rg.special === 'fullscreen' && rg.specialShape === 'fullscreen', '重器（绝境武器）的射程（可攻击范围）应为全屏');
 must(rg.mortarMin < rg.normal, '迫击炮最小射程应小于武器射程');
-must(layout.breach.zombieCount === 8 && layout.breach.holdSeconds === 5, '失守阈值应为 8 只 / 5 秒');
+must(layout.breach.zombieCount === 10 && layout.breach.holdSeconds === 5, '失守阈值应为 10 只 / 5 秒');
 must(layout.breach.overflowBandPx === 720 && layout.breach.overflowPerSecond === 1.5, '越墙带与溢出速度参数缺失');
 
 const weaponIds = weapons.weapons.map((w) => w.id);

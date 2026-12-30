@@ -22,7 +22,7 @@ export const heavyBtns: Rect[] = [
   { x: 540, y: 20, w: 122, h: 36 },
 ];
 
-/** 顶栏左侧（标题/波次文字与武器区块之间）的低饱和钢蓝「阵型」按钮，与顶栏区块同高 60 */
+/** 顶栏左侧（标题/波次文字与武器区块之间）的蓝灰「阵型」按钮，与顶栏区块同高 60 */
 export const arrangeBtn: Rect = { x: 184, y: 8, w: 72, h: 60 };
 
 export function inRect(r: Rect, x: number, y: number): boolean {
@@ -94,7 +94,7 @@ function inlineStat(
 function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   const ui = pal.ui;
 
-  // 屋顶三个重器位的绝境武器：各一个按钮，直接点击就开火；未就绪保持深色，就绪高亮
+  // 屋顶三个重器位的绝境武器：各一个按钮，点击只切换「当前选中」（亮边高亮），再由点击战场释放；未就绪保持深色，就绪高亮
   const heavies = w.weapons.filter((x) => x.heavy).sort((a, b) => a.x - b.x);
   for (let i = 0; i < heavyBtns.length; i++) {
     const btn = heavyBtns[i];
@@ -102,13 +102,13 @@ function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
     const ready = !!heavy && heavy.cd <= 0;
     const active = !!heavy && heavy.id === w.heavyWeapon?.id;
     const charge = heavy ? (heavy.cd <= 0 ? 1 : Math.max(0, Math.min(1, 1 - heavy.cd / heavy.cdMax))) : 0;
-    ctx.fillStyle = ready ? pal.weapon[1] : '#23251f';
+    ctx.fillStyle = active ? (ready ? pal.weapon[2] : '#2b2e24') : ready ? pal.weapon[1] : '#23251f';
     ctx.fillRect(btn.x, btn.y, btn.w, btn.h);
     if (!ready && heavy) {
       ctx.fillStyle = 'rgba(168,134,70,0.34)';
       ctx.fillRect(btn.x + 2, btn.y + 2, Math.round((btn.w - 4) * charge), btn.h - 4);
     }
-    ctx.strokeStyle = ready ? (active ? pal.flash : pal.weapon[3]) : active ? pal.weapon[3] : pal.structure[0];
+    ctx.strokeStyle = active ? pal.flash : ready ? pal.weapon[3] : pal.structure[0];
     ctx.lineWidth = active ? 3 : 2;
     ctx.strokeRect(btn.x + 1, btn.y + 1, btn.w - 2, btn.h - 2);
     text(
@@ -117,9 +117,9 @@ function drawButtons(ctx: CanvasRenderingContext2D, w: World, t: number): void {
       btn.x + btn.w / 2,
       CY,
       14,
-      ready ? '#f2efdc' : ui.muted,
+      active ? pal.flash : ready ? '#f2efdc' : ui.muted,
       'center',
-      ready,
+      active || ready,
     );
   }
 }
@@ -203,17 +203,20 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   void ui;
 }
 
-/** 顶栏左侧的「阵型」按钮（与区块同高 60）：与区块同一套边框语言——1px 细边 + 左侧 4px 粗色条，浅字居中 */
+/** 顶栏左侧的「阵型」按钮（与区块同高 60）：与区块同一套边框语言——淡色叠底 + 1px 细边 + 左侧 4px 粗色条，浅字居中 */
 function drawArrangeButton(ctx: CanvasRenderingContext2D): void {
   const b = arrangeBtn;
   const [base, edge, ink] = pal.items.formation;
+  // 底色只做 24% 透明叠层（与顶栏其它区块 12–20% 的淡底一致），不再整块实心蓝
+  ctx.save();
+  ctx.globalAlpha = 0.24;
   ctx.fillStyle = base;
   ctx.fillRect(b.x, b.y, b.w, b.h);
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.fillRect(b.x + 4, b.y + 1, b.w - 5, 5);
+  ctx.globalAlpha = 0.8;
   ctx.strokeStyle = edge;
   ctx.lineWidth = 1;
   ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+  ctx.restore();
   ctx.fillStyle = ink;
   ctx.fillRect(b.x, b.y, 4, b.h);
   text(ctx, '阵型', b.x + 4 + (b.w - 4) / 2, b.y + b.h / 2, 24, ink, 'center', false);
