@@ -1,4 +1,4 @@
-import { K, geo, weaponDefs } from './config';
+import { K, geo, overclockDef, weaponDefs } from './config';
 import type { Weapon } from './types';
 
 /**
@@ -80,6 +80,13 @@ export function applyWeaponStats(wp: Weapon): void {
     default:
       wp.dmg = d.damage ?? 1;
       wp.cdMax = d.cooldown ?? 1;
+  }
+  // 超频（满级后用废料继续强化）：每层 +10% 伤害（喷火塔/激光塔为持续伤害）
+  const oc = wp.overclock ?? 0;
+  if (oc > 0) {
+    const mult = 1 + (overclockDef.damagePct / 100) * oc;
+    wp.dmg *= mult;
+    wp.dps *= mult;
   }
   if (wp.heavy) {
     wp.reach = geo.range.special;

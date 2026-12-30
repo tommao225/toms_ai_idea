@@ -1,6 +1,7 @@
 import layout from '../../data/layout.json';
 import enemies from '../../data/enemies.json';
 import weaponsData from '../../data/weapons.json';
+import economy from '../../data/economy.json';
 
 
 export const OUT_W = 1920;
@@ -50,6 +51,13 @@ export const geo = {
 
 export const PILE_CELL_HP = 24;
 
+/** 武器满级后的超频强化：每层花费 / 伤害加成 / 最大层数（单一事实源 economy.upgrade.overclock） */
+export const overclockDef = {
+  cost: economy.upgrade.overclock.cost as number,
+  damagePct: economy.upgrade.overclock.damagePct as number,
+  maxStacks: economy.upgrade.overclock.maxStacks as number,
+} as const;
+
 export interface EnemyDef {
   id: string;
   name: string;
@@ -59,8 +67,10 @@ export interface EnemyDef {
   climbSpeed?: number;
   climbMult?: number;
   stopDistancePx?: number;
-  disableEvery?: number;
-  disableSec?: number;
+  /** 喷吐者腐蚀普通武器：间隔 / 持续秒数 / 射速倍率（不会停火） */
+  suppressEvery?: number;
+  suppressSec?: number;
+  suppressFactor?: number;
   spawnEvery?: number;
   spawnCount?: number;
   deathSpawn?: number;

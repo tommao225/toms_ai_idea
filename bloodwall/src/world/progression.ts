@@ -6,9 +6,10 @@ import { getActForWave } from './waves';
 import type { World } from './world';
 
 export type Tier = 'blue' | 'purple' | 'orange';
+export type CardKind = 'weapon' | 'mod' | 'supply';
 
 export interface Card {
-  kind: 'weapon' | 'mod' | 'supply';
+  kind: CardKind;
   tier: Tier;
   id: string;
   name: string;
@@ -34,10 +35,12 @@ export interface RunPicks {
   allBlueStreak: number;
   rerollCount: number;
   rerollFreeUsed: boolean;
+  /** 本局已刷新商店次数（刷新价格递增） */
+  shopRerolls: number;
 }
 
 export function newPicks(): RunPicks {
-  return { orangeSince: 0, allBlueStreak: 0, rerollCount: 0, rerollFreeUsed: false };
+  return { orangeSince: 0, allBlueStreak: 0, rerollCount: 0, rerollFreeUsed: false, shopRerolls: 0 };
 }
 
 interface ModInfo {
@@ -68,9 +71,13 @@ interface ModCand {
   tier: Tier;
 }
 
+/** 可改装池：按武器类型去重（同名多座共享改装），只列尚未装配的改装 */
 function modPool(w: World): ModCand[] {
   const out: ModCand[] = [];
+  const seenType = new Set<string>();
   for (const wp of w.weapons) {
+    if (seenType.has(wp.id)) continue;
+    seenType.add(wp.id);
     const mods = wp.mods.slice();
     const def = weaponsData.weapons.find((x) => x.id === wp.id);
     if (!def) continue;
@@ -95,45 +102,52 @@ function modCard(c: ModCand): Card {
   };
 }
 
-function supplyCard(rng: () => number, excludeId?: string): Card {
+function supplyCard(rng: () => number, used?: Set<string>): Card {
   const options: Card[] = [
     { kind: 'supply', tier: 'blue', id: 'scrap', name: '+40 废料', desc: '立即获得 40 局内废料' },
     { kind: 'supply', tier: 'blue', id: 'scrap_big', name: '+70 废料', desc: '立即获得 70 局内废料' },
   ];
-  const pool = options.filter((c) => c.id !== excludeId);
-  return pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
+  const pool = options.filter((c) => !used?.has(`supply:${c.id}`));
+  return pool.length ? pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))] : rngPick(options, rng);
 }
 
-function weaponCardFor(id: string): Card {
+function weaponCardFor(id: string, dup: boolean): Card {
   const heavy = weaponDefs[id]?.layer === 'heavy';
+  const role = weaponRoleMap[id] ?? '';
   return {
     kind: 'weapon',
     tier: heavy ? 'orange' : 'blue',
     id,
     name: weaponNameMap[id] ?? id,
-    desc: weaponRoleMap[id] ?? '',
+    desc: dup ? `${role} · 同名可再添一座` : role,
   };
 }
 
-interface WeaponRoll {
-  card: Card | null;
-}
-
-function rollWeaponSlot(
+/**
+ * 抽一张武器卡：
+ * - 普通武器可重复（未拥有优先，已拥有也能再出一座同名塔把 12 个武器位放满）；
+ * - 绝境武器按已拥有数 100/60/10/0 出橙，已拥有不再出；
+ * - exclude 用于同一组三选一 / 同一间商店内不重复；
+ * - forceOrange 时若可出绝境武器则必出。
+ */
+function rollWeaponCard(
   w: World,
   meta: MetaSave,
   completedWave: number,
-  picks: RunPicks | null,
-  forceOrange: boolean,
   rng: () => number,
-  exclude: string[] = [],
-): WeaponRoll {
-  const normalPool = economy.basePool.weapons.filter((id) => !w.hasWeapon(id) && !exclude.includes(id));
+  forceOrange: boolean,
+  exclude: string[],
+  allowHeavy = true,
+): Card | null {
+  const excl = new Set(exclude);
+  const allNormal = economy.basePool.weapons.filter((id) => !excl.has(id));
+  const unowned = allNormal.filter((id) => !w.hasWeapon(id));
   const heavyOwned = w.weapons.filter((x) => x.heavy).length;
   const unlockedHeavy = economy.meta.weaponBlueprints
     .map((b) => b.id)
-    .filter((id) => meta.blueprints.includes(id) && !w.hasWeapon(id) && !exclude.includes(id));
+    .filter((id) => meta.blueprints.includes(id) && !w.hasWeapon(id) && !excl.has(id));
   const canHeavy =
+    allowHeavy &&
     completedWave >= economy.draft.heavyEntryWave &&
     heavyOwned < economy.draft.maxHeavyOwned &&
     unlockedHeavy.length > 0;
@@ -143,11 +157,16 @@ function rollWeaponSlot(
     pct = row?.orangePct ?? 0;
     if (forceOrange) pct = 100;
   }
-  const wantOrange = canHeavy && rng() * 100 < pct;
-  if (wantOrange) return { card: weaponCardFor(rngPick(unlockedHeavy, rng)) };
-  if (normalPool.length > 0) return { card: weaponCardFor(rngPick(normalPool, rng)) };
-  if (canHeavy) return { card: weaponCardFor(rngPick(unlockedHeavy, rng)) };
-  return { card: null };
+  const wantOrange = canHeavy && (forceOrange || rng() * 100 < pct);
+  if (wantOrange) return weaponCardFor(rngPick(unlockedHeavy, rng), false);
+  if (allNormal.length > 0) {
+    // 未拥有的优先（约 60%），其余直接出同名副本；两者最终都能出
+    const pool = unowned.length > 0 && (allNormal.length === unowned.length || rng() < 0.6) ? unowned : allNormal;
+    const id = rngPick(pool, rng);
+    return weaponCardFor(id, w.hasWeapon(id));
+  }
+  if (canHeavy) return weaponCardFor(rngPick(unlockedHeavy, rng), false);
+  return null;
 }
 
 function tierWeightsForMod(completedWave: number, atLeastPurple: boolean): Record<Tier, number> {
@@ -183,18 +202,105 @@ function pickModCand(pool: ModCand[], weights: Record<Tier, number>, rng: () => 
   return fallback.length ? rngPick(fallback, rng) : null;
 }
 
-export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWave: number, rng: () => number = Math.random): Card[] {
-  const cards: Card[] = [];
-  const forceOrange = picks.orangeSince >= economy.rarity.pity.orange.afterNonOrangeOffers;
-  const weapon = rollWeaponSlot(w, meta, completedWave, picks, forceOrange, rng);
-  const first = weapon.card ?? supplyCard(rng);
-  cards.push(first);
-  const pool = modPool(w);
-  const minPurple = picks.allBlueStreak >= economy.rarity.pity.purple.afterAllBlueDrafts;
+function rollModCard(
+  w: World,
+  completedWave: number,
+  rng: () => number,
+  minPurple: boolean,
+  usedMods: string[],
+): Card | null {
+  const pool = modPool(w).filter((c) => !usedMods.includes(c.modId));
+  if (pool.length === 0) return null;
   const weights = tierWeightsForMod(completedWave, minPurple);
   const cand = pickModCand(pool, weights, rng, minPurple);
-  cards.push(cand ? modCard(cand) : supplyCard(rng, first.id));
-  cards.push(supplyCard(rng, cards[1].id));
+  return cand ? modCard(cand) : null;
+}
+
+/** 当前幕的三选一类别权重（武器位 / 改装位 / 补给位），缺省回退第一幕 */
+function kindWeightsForWave(completedWave: number): Record<CardKind, number> {
+  const act = getActForWave(Math.min(12, completedWave + 1)).act;
+  const row = economy.draft.kindWeightsByAct.find((r) => r.act === act) ?? economy.draft.kindWeightsByAct[0];
+  return { weapon: row.weapon, mod: row.mod, supply: row.supply };
+}
+
+function rollKind(weights: Record<CardKind, number>, counts: Record<CardKind, number>, rng: () => number): CardKind {
+  const kinds: CardKind[] = ['weapon', 'mod', 'supply'];
+  const pool = kinds.map((k) => ({ k, w: counts[k] < 2 ? weights[k] : 0 })).filter((x) => x.w > 0);
+  if (pool.length === 0) return 'supply';
+  const total = pool.reduce((n, x) => n + x.w, 0);
+  let r = rng() * total;
+  for (const x of pool) {
+    r -= x.w;
+    if (r <= 0) return x.k;
+  }
+  return pool[pool.length - 1].k;
+}
+
+/** Fisher–Yates 洗牌（用传入 rng，保证可复现测试） */
+function shuffle<T>(arr: T[], rng: () => number): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * 军需三选一：3 张卡按当前幕的类别权重随机抽（武器 / 改装 / 补给），再洗牌打乱顺序。
+ * - 至少 1 张武器卡（只要武器池能出）；
+ * - 同类最多 2 张，保证 3 张组合有变化；
+ * - 同组不重复；橙/紫保底照旧；
+ * - 普通武器可重复获得（已拥有的也能再抽到第二座同名塔）。
+ */
+export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWave: number, rng: () => number = Math.random): Card[] {
+  const forceOrange = picks.orangeSince >= economy.rarity.pity.orange.afterNonOrangeOffers;
+  const minPurple = picks.allBlueStreak >= economy.rarity.pity.purple.afterAllBlueDrafts;
+  const weights = kindWeightsForWave(completedWave);
+  const cards: Card[] = [];
+  const counts: Record<CardKind, number> = { weapon: 0, mod: 0, supply: 0 };
+  const usedIds = new Set<string>();
+  const usedMods: string[] = [];
+  const usedWeapons: string[] = [];
+
+  const addCard = (c: Card): void => {
+    if (c.kind === 'weapon') usedWeapons.push(c.id);
+    if (c.kind === 'mod') usedMods.push(c.id);
+    cards.push(c);
+    counts[c.kind]++;
+    usedIds.add(`${c.kind}:${c.id}`);
+  };
+
+  // 1) 至少 1 张武器卡（有可出的武器时）；保底橙也优先在这里落实
+  const firstWeapon = rollWeaponCard(w, meta, completedWave, rng, forceOrange, usedWeapons);
+  if (firstWeapon) addCard(firstWeapon);
+
+  // 2) 其余卡按当前幕权重随机类别（同类最多 2 张），池空就换一类
+  while (cards.length < economy.draft.options) {
+    const hasPurplePool = modPool(w).some(
+      (c) => (c.tier === 'purple' || c.tier === 'orange') && !usedMods.includes(c.modId),
+    );
+    const needPurple = minPurple && hasPurplePool && !cards.some((c) => c.tier === 'purple' || c.tier === 'orange');
+    let kind: CardKind = needPurple ? 'mod' : rollKind(weights, counts, rng);
+    let card: Card | null = null;
+    for (let attempt = 0; attempt < 3 && !card; attempt++) {
+      if (kind === 'weapon') card = rollWeaponCard(w, meta, completedWave, rng, false, usedWeapons);
+      else if (kind === 'mod') card = rollModCard(w, completedWave, rng, needPurple, usedMods);
+      else card = supplyCard(rng, usedIds);
+      if (!card) kind = kind === 'weapon' ? 'mod' : kind === 'mod' ? 'supply' : 'weapon';
+    }
+    if (!card) card = supplyCard(rng);
+    addCard(card);
+  }
+
+  // 3) 橙保底兜底：若当前池子可出橙改装而三张都不是橙，则替换一张非武器装备
+  if (forceOrange && !cards.some((c) => c.tier === 'orange')) {
+    const orangeMod = modPool(w).find((c) => c.tier === 'orange' && !usedMods.includes(c.modId));
+    let swapAt = cards.findIndex((c) => c.kind === 'supply');
+    if (swapAt < 0) swapAt = cards.findIndex((c) => c.kind === 'mod');
+    if (orangeMod && swapAt >= 0) cards[swapAt] = modCard(orangeMod);
+  }
+
+  shuffle(cards, rng);
   const nonOrange = cards.filter((c) => c.tier !== 'orange').length;
   picks.orangeSince = cards.some((c) => c.tier === 'orange') ? 0 : picks.orangeSince + nonOrange;
   const allBlue = cards.every((c) => c.tier === 'blue');
@@ -207,8 +313,7 @@ export function applyCard(w: World, card: Card, slotKey?: string): void {
   if (card.kind === 'weapon') {
     if (slotKey) w.deployWeapon(card.id, slotKey);
     else w.grantWeapon(card.id);
-  }
-  else if (card.kind === 'mod') w.addWeaponMod(card.forWeapon ?? '', card.id);
+  } else if (card.kind === 'mod') w.addWeaponMod(card.forWeapon ?? '', card.id);
   else if (card.kind === 'supply') {
     if (card.id === 'scrap') w.scrap += 40;
     else if (card.id === 'scrap_big') w.scrap += 70;
@@ -216,6 +321,17 @@ export function applyCard(w: World, card: Card, slotKey?: string): void {
   }
 }
 
+export function shopRefreshPrice(picks: RunPicks, meta: MetaSave): number {
+  const r = economy.shop.refresh;
+  const base = r.base + r.step * picks.shopRerolls;
+  return meta.perks.includes(economy.shop.discountPerk) ? Math.round(base * 0.9) : base;
+}
+
+/**
+ * 军需商店：按 economy.shop.slots 随机出 4 格（2 武器 + 2 改装）。
+ * 武器格可重复出售已有类型的第二座（同名多座）；同一次商店内不重复；
+ * 与本次三选一已出现的武器 / 改装互斥，避免两边同时卖同一件。
+ */
 export function makeShop(
   w: World,
   meta: MetaSave,
@@ -226,9 +342,14 @@ export function makeShop(
 ): ShopItem[] {
   const items: ShopItem[] = [];
   const discount = meta.perks.includes(economy.shop.discountPerk) ? 0.9 : 1;
-  // 商店武器不与本次三选一的武器卡重复（避免同一把武器两边同时卖、确认时冲突）
-  const wp = rollWeaponSlot(w, meta, completedWave, null, false, rng, excludeWeapons).card;
-  if (wp) {
+  const usedWeapons = [...excludeWeapons];
+  let firstHeavy = false;
+  const weaponSlots = economy.shop.slots.filter((x) => x === 'weapon').length;
+  for (let k = 0; k < weaponSlots; k++) {
+    const wp = rollWeaponCard(w, meta, completedWave, rng, false, usedWeapons, !firstHeavy);
+    if (!wp) continue;
+    usedWeapons.push(wp.id);
+    if (wp.tier === 'orange') firstHeavy = true;
     const base = wp.tier === 'orange' ? economy.shop.priceByTier.weapon.orange : economy.shop.priceByTier.weapon.blue;
     items.push({ slot: 'weapon', tier: wp.tier, id: wp.id, name: wp.name, desc: wp.desc, price: Math.round(base * discount), sold: false });
   }
@@ -236,7 +357,8 @@ export function makeShop(
   const minPurple = completedWave > 0 && completedWave % 4 === 0;
   const weights = tierWeightsForMod(completedWave, false);
   const used: string[] = [];
-  for (let k = 0; k < 2; k++) {
+  const modSlots = economy.shop.slots.filter((x) => x === 'mod').length;
+  for (let k = 0; k < modSlots; k++) {
     const avail = pool.filter((c) => !used.includes(c.modId));
     if (avail.length === 0) break;
     const cand = pickModCand(avail, weights, rng, minPurple && k === 0);
@@ -289,8 +411,8 @@ export function makeBossLoot(w: World, picks: RunPicks, meta: MetaSave, rng: () 
     const orange = pool.find((c) => c.tier === 'orange' && c.modId !== first?.modId);
     if (orange) second = orange;
   }
-  cards.push(first ? modCard(first) : supplyCard(rng, 'supply_pack'));
-  cards.push(second ? modCard(second) : supplyCard(rng, 'supply_pack'));
+  cards.push(first ? modCard(first) : supplyCard(rng));
+  cards.push(second ? modCard(second) : supplyCard(rng));
   cards.push({
     kind: 'supply',
     tier: 'blue',
@@ -304,10 +426,17 @@ export function makeBossLoot(w: World, picks: RunPicks, meta: MetaSave, rng: () 
   return cards;
 }
 
-export function upgradeCost(w: World, id: string): number | null {
-  const wp = w.weaponById(id);
+export function upgradeCost(w: World, idOrUid: string): number | null {
+  const wp = w.weaponByUid(idOrUid) ?? w.weaponById(idOrUid);
   if (!wp || wp.level >= economy.upgrade.maxLevel) return null;
   return economy.upgrade.costs[wp.level - 1] ?? null;
+}
+
+export function overclockCost(w: World, idOrUid: string): number | null {
+  const wp = w.weaponByUid(idOrUid) ?? w.weaponById(idOrUid);
+  if (!wp || wp.level < economy.upgrade.maxLevel) return null;
+  if ((wp.overclock ?? 0) >= economy.upgrade.overclock.maxStacks) return null;
+  return economy.upgrade.overclock.cost;
 }
 
 export function rerollPrice(picks: RunPicks, meta: MetaSave): number {

@@ -84,7 +84,12 @@ for (const e of enemies.types) {
   must(typeof e.speed === 'number' && e.speed > 0, `${e.name} 的速度非法`);
 }
 must(enemies.types.find((e) => e.id === 'climber').climbSpeed === 324, '攀墙速度应为 324 像素/秒');
-must(enemies.types.find((e) => e.id === 'spitter').stopDistancePx === 4320, '喷吐者停步距离应为 4320 像素');
+{
+  const sp = enemies.types.find((e) => e.id === 'spitter');
+  must(sp.stopDistancePx === 4320, '喷吐者停步距离应为 4320 像素');
+  must(sp.suppressEvery > 0 && sp.suppressSec > 0 && sp.suppressFactor > 0 && sp.suppressFactor < 1, '喷吐者应改为腐蚀普通武器（射速降低，不停火）的参数');
+  must(!('disableEvery' in sp) && !('disableSec' in sp), '喷吐者不应再停用武器（普通武器始终可发射）');
+}
 
 const weaponById = Object.fromEntries(weapons.weapons.map((w) => [w.id, w]));
 // 每把武器都必须显式声明杀伤形状：单体 / 范围 / 穿透
@@ -140,9 +145,21 @@ for (const id of metaWeapons) {
 }
 const unlocked = [...economy.basePool.weapons, ...metaWeapons];
 must(new Set(unlocked).size === 9, '基础池加局外重器蓝图应刚好覆盖 9 种武器');
-must(economy.upgrade.costs.length === 2 && economy.upgrade.costs[0] === 30 && economy.upgrade.costs[1] === 70, '升级费用应为 2 级（30 / 70）');
+must(economy.upgrade.costs.length === 2 && economy.upgrade.costs[0] === 50 && economy.upgrade.costs[1] === 100, '升级费用应为 2 级（50 / 100）');
+{
+  const oc = economy.upgrade.overclock;
+  must(Boolean(oc) && oc.cost > 0 && oc.damagePct > 0 && oc.maxStacks >= 3, '满级后应有超频强化（废料消耗出口）');
+}
 must(economy.draft.heavyEntryWave === 3 && economy.draft.maxHeavyOwned === 3, '重武器入场波次与持有上限应为第 3 波后、最多 3 把');
-must(economy.draft.structure && economy.draft.structure.join(',') === 'weapon,mod,supply', '三选一结构应为 武器位/改装位/补给位');
+must(economy.draft.structure === 'random', '三选一应为随机类别（不再固定 武器+改装+补给 的槽位结构）');
+{
+  const rows = economy.draft.kindWeightsByAct;
+  must(Array.isArray(rows) && rows.length === 3 && rows.every((r, i) => r.act === i + 1), '三选一类别权重应按 1–3 幕给出');
+  for (const r of rows) {
+    must(r.weapon > 0 && r.mod > 0 && r.supply > 0, `第 ${r.act} 幕三选一三类权重都应大于 0`);
+    must(r.weapon + r.mod + r.supply === 100, `第 ${r.act} 幕三选一类别权重合计应为 100`);
+  }
+}
 
 // 稀有度分级、掉落概率与保底：所有可掉落物都要有 tier，概率按幕给出，保底有阈值
 const rarity = economy.rarity;
@@ -194,7 +211,10 @@ const rarity = economy.rarity;
   for (const slot of ['weapon', 'mod']) must(sp[slot] && typeof sp[slot].blue === 'number', `商店缺少 ${slot} 蓝档价格`);
   must(sp.weapon.blue === 90 && sp.mod.blue === 50, '蓝档商店价格应保持 90/50');
   must(sp.mod.purple > sp.mod.blue && sp.mod.orange > sp.mod.purple && sp.weapon.orange > sp.weapon.blue, '商店价格应随稀有度递增');
-  must(economy.shop.slots.join(',') === 'weapon,mod,mod', '商店应为武器 + 两张改装');
+  must(economy.shop.slots.join(',') === 'weapon,weapon,mod,mod', '商店应为两张武器 + 两张改装（4 格）');
+  must(economy.shop.offers === 4, '商店应有 4 个商品位');
+  const rf = economy.shop.refresh;
+  must(Boolean(rf) && rf.base > 0 && rf.step > 0, '商店刷新应可花废料（首刷 + 递增）');
   for (const [slot, map] of Object.entries(sp)) for (const t of Object.keys(map)) must(tierIds.includes(t), `商店 ${slot} 引用了未知稀有度 ${t}`);
 }
 

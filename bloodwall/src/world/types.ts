@@ -50,7 +50,10 @@ export interface Debris {
 export type WeaponKind = 'normal' | 'special';
 
 export interface Weapon {
+  /** 武器类型 id（mg / shotgun / …） */
   id: string;
+  /** 实例唯一 id（同名塔可多座，摆位/选中有靠 uid 区分） */
+  uid: string;
   name: string;
   kind: WeaponKind;
   heavy: boolean;
@@ -71,12 +74,14 @@ export interface Weapon {
   beamOn: boolean;
   pellets: number;
   yell: number;
-  /** 被喷吐者停用的剩余秒数 */
-  disabled: number;
+  /** 被喷吐者腐蚀的剩余秒数（期间射速降低，不会停火） */
+  suppress: number;
   /** 激光塔蓄热进度 0..1（越照越痛） */
   heat: number;
-  /** 局内升级等级 1–3（局末清零） */
+  /** 局内升级等级 1–3（局末清零，按类型共享） */
   level: number;
+  /** 超频层数 0–5：满级后用废料继续强化，每层 +10% 伤害（按类型共享） */
+  overclock: number;
   /** 已装配的武器改装 id（来自本局三选一/商店/战利品） */
   mods: string[];
   /** 由等级与改装算出的当前数值（applyWeaponStats 维护） */

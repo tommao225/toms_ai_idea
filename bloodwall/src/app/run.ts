@@ -7,6 +7,7 @@ import {
   newPicks,
   payReroll,
   applyCard,
+  shopRefreshPrice,
   type Card,
   type RunPicks,
   type ShopItem,
@@ -40,7 +41,7 @@ export interface RunState {
   deploy: PendingDeploy | null;
   /** 阵型部署面板（军需整备内随时可打开调整/交换位置） */
   arrangeOpen: boolean;
-  /** 已选中的待移动武器 id */
+  /** 已选中的待移动武器实例 uid（同名多座时区分是哪一座） */
   arrangeSel: string | null;
 }
 
@@ -147,6 +148,19 @@ export function rerollDraft(run: RunState, world: World, meta: MetaSave): boolea
   return true;
 }
 
+/** 花废料刷新商店（全部未售出商品换新；价格每次刷新后递增） */
+export function refreshShop(run: RunState, world: World, meta: MetaSave): boolean {
+  if (run.deploy) return false;
+  const price = shopRefreshPrice(run.picks, meta);
+  if (world.scrap < price) return false;
+  world.scrap -= price;
+  run.picks.shopRerolls++;
+  const draftWeapons = run.draft.filter((c) => c.kind === 'weapon').map((c) => c.id);
+  const draftMods = run.draft.filter((c) => c.kind === 'mod').map((c) => c.id);
+  run.shop = makeShop(world, meta, run.nextWave - 1, Math.random, draftWeapons, draftMods);
+  return true;
+}
+
 /** 商店：武器格先进入选位，其余格立即结算 */
 export function buyShop(run: RunState, world: World, idx: number): boolean {
   const item = run.shop[idx];
@@ -220,10 +234,10 @@ export function arrangeSlot(run: RunState, world: World, slotKey: string): boole
     return ok;
   }
   if (!run.arrangeSel) {
-    run.arrangeSel = occupant.id;
+    run.arrangeSel = occupant.uid;
     return true;
   }
-  if (run.arrangeSel === occupant.id) {
+  if (run.arrangeSel === occupant.uid) {
     run.arrangeSel = null;
     return true;
   }

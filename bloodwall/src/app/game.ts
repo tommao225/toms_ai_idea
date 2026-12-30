@@ -40,13 +40,14 @@ import {
   confirmLoot,
   prepareLoot,
   prepareQuartermaster,
+  refreshShop,
   rerollDraft,
   selectLoot,
   toggleArrange,
   type RunState,
 } from './run';
 import { ruleForWave } from '../world/waves';
-import { upgradeCost } from '../world/progression';
+import { overclockCost, upgradeCost } from '../world/progression';
 
 const STEP = 1 / 60;
 
@@ -76,6 +77,8 @@ export class Game {
   private realT = 0;
   private hoverX = -1;
   private hoverY = -1;
+  /** 触屏点选查看射程的武器实例 uid（再点任意位置清除） */
+  private inspectUid: string | null = null;
   /** 当前画布缩放（输出宽 / 逻辑 1920），触屏热区容错按它换算 */
   private viewScale = 1;
   /** 画布未旋转时的 CSS 宽高（竖屏旋转 90° 时用于触控坐标逆变换） */
@@ -133,8 +136,9 @@ export class Game {
     this.canvas.style.height = `${this.cssH}px`;
   }
 
-  private resetFx(): void {
-    this.blood.reset();
+  /** keepBlood：波次之间只清手柄反馈，保留墙上的血迹（血迹整局累计，直到开新局才清空） */
+  private resetFx(keepBlood = false): void {
+    if (!keepBlood) this.blood.reset();
     this.paused = false;
     this.hitstop = 0;
     this.flash = 0;
@@ -147,6 +151,7 @@ export class Game {
     this.world = new World();
     this.run = null;
     this.screen = 'playing';
+    this.inspectUid = null;
     this.resetFx();
   }
 
@@ -166,6 +171,7 @@ export class Game {
     this.world.startWave(1);
     this.screen = 'playing';
     this.hits = [];
+    this.inspectUid = null;
     this.resetFx();
   }
 
@@ -192,6 +198,7 @@ export class Game {
     this.result = { victory, clearedWave };
     this.screen = 'settlement';
     this.hits = [];
+    this.inspectUid = null;
   }
 
   private onWaveDone(): void {
@@ -258,6 +265,7 @@ export class Game {
       case 'arrange':
         if (this.run && this.screen === 'quartermaster') toggleArrange(this.run);
         else if (this.run && this.screen === 'playing' && w.status === 'playing') {
+          this.inspectUid = null;
           toggleArrange(this.run);
           this.paused = this.run.arrangeOpen;
         }
@@ -289,6 +297,18 @@ export class Game {
         }
         break;
       }
+      case 'overclock': {
+        const id = String(arg);
+        const cost = overclockCost(w, id);
+        if (cost !== null && w.scrap >= cost) {
+          w.scrap -= cost;
+          w.overclockWeapon(id);
+        }
+        break;
+      }
+      case 'shopReroll':
+        if (this.run) refreshShop(this.run, w, this.meta);
+        break;
       case 'advance':
         if (this.run && draftReady(this.run) && !this.run.deploy && !this.run.arrangeOpen) {
           const idx = this.run.draftChosen;
@@ -304,7 +324,8 @@ export class Game {
           }
           w.startWave(this.run.nextWave);
           this.screen = 'playing';
-          this.resetFx();
+          this.inspectUid = null;
+          this.resetFx(true);
         }
         break;
       case 'loot':
@@ -346,6 +367,7 @@ export class Game {
   private onMove(e: PointerEvent): void {
     // 只有鼠标悬停才显示射程与准星；手指拖动不产生悬停态
     if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (this.inspectUid) this.inspectUid = null; // 鼠标开始悬停时交还给 hover
     const p = this.toLogical(e);
     this.hoverX = p.x;
     this.hoverY = p.y;
@@ -523,6 +545,18 @@ export class Game {
       this.paused = false;
       return;
     }
+    if (touch) {
+      // 触屏看射程：射程已打开时点任意位置只负责关闭；否则先判是否点到武器（点到武器=查看射程，不触发开火）
+      if (this.inspectUid) {
+        this.inspectUid = null;
+        return;
+      }
+      const hitWp = this.weaponAt(p.x, p.y, slop * 0.5);
+      if (hitWp) {
+        this.inspectUid = hitWp.uid;
+        return;
+      }
+    }
     // 顶栏按钮（阵型 + 三个绝境武器）：按到矩形边界的距离取最近；精确命中（距离 0）优先，触屏再外扩 slop
     let bar = '';
     let barIdx = -1;
@@ -613,10 +647,8 @@ export class Game {
     }
   }
 
-  private hoverWeapon(): Weapon | null {
-    if (this.paused || this.world.status !== 'playing') return null;
-    const { hoverX: x, hoverY: y } = this;
-    if (x < 0 || y < 0) return null;
+  /** 命中测试：逻辑坐标 (x,y) 下最近的一座武器（pad 可向外扩热区，触屏用） */
+  private weaponAt(x: number, y: number, pad = 0): Weapon | null {
     let best: Weapon | null = null;
     let bestD = Infinity;
     for (const wp of this.world.weapons) {
@@ -624,7 +656,7 @@ export class Game {
       if (!sp) continue;
       const l = wp.x - sp.width / 2;
       const t = wp.y - sp.height;
-      if (x < l || x > l + sp.width || y < t || y > wp.y) continue;
+      if (x < l - pad || x > l + sp.width + pad || y < t - pad || y > wp.y + pad) continue;
       const d = Math.abs(x - wp.x) + Math.abs(y - (t + sp.height * 0.55));
       if (d < bestD) {
         bestD = d;
@@ -632,6 +664,23 @@ export class Game {
       }
     }
     return best;
+  }
+
+  private hoverWeapon(): Weapon | null {
+    if (this.paused || this.world.status !== 'playing') return null;
+    const { hoverX: x, hoverY: y } = this;
+    if (x < 0 || y < 0) return null;
+    return this.weaponAt(x, y);
+  }
+
+  /** 当前要显示射程的武器：触屏点选的优先，否则取鼠标悬停 */
+  private activeWeapon(): Weapon | null {
+    if (this.paused || this.world.status !== 'playing') return null;
+    if (this.inspectUid) {
+      const wp = this.world.weaponByUid(this.inspectUid);
+      if (wp) return wp;
+    }
+    return this.hoverWeapon();
   }
 
   private drawReticle(hover: Weapon | null): void {
@@ -669,7 +718,7 @@ export class Game {
     const sh = this.shake;
     const sx = sh > 0 ? (Math.random() - 0.5) * sh : 0;
     const sy = sh > 0 ? (Math.random() - 0.5) * sh * 0.7 : 0;
-    const hover = this.screen === 'playing' ? this.hoverWeapon() : null;
+    const hover = this.screen === 'playing' ? this.activeWeapon() : null;
     drawScene(ctx, this.world, { bg: this.bg, sprites: this.sprites, blood: this.blood, pileView: this.pileView }, sx, sy, this.flash, this.realT, hover);
     if (this.screen === 'quartermaster') {
       this.hits = renderQuartermaster(ctx, this.view());

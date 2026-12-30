@@ -10,10 +10,22 @@ function def(id: string) {
   return d;
 }
 
-function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean, level = 1, mods: string[] = []): Weapon {
+let weaponSeq = 0;
+
+function make(
+  id: string,
+  kind: WeaponKind,
+  x: number,
+  y: number,
+  heavy: boolean,
+  level = 1,
+  mods: string[] = [],
+  overclock = 0,
+): Weapon {
   const d = def(id);
   const wp: Weapon = {
     id,
+    uid: `w${++weaponSeq}`,
     name: d.name,
     kind,
     heavy,
@@ -30,9 +42,10 @@ function make(id: string, kind: WeaponKind, x: number, y: number, heavy: boolean
     beamOn: false,
     pellets: d.pellets ?? 1,
     yell: 0,
-    disabled: 0,
+    suppress: 0,
     heat: 0,
     level,
+    overclock,
     mods: [...mods],
     dmg: 0,
     dps: 0,
@@ -79,15 +92,15 @@ export function createWeapons(): Weapon[] {
 }
 
 /** 造一座绝境武器放在指定屋顶重器位 */
-export function createHeavy(id: string, slotIndex = 0, level = 1, mods: string[] = []): Weapon {
+export function createHeavy(id: string, slotIndex = 0, level = 1, mods: string[] = [], overclock = 0): Weapon {
   const slot = specialSlots[Math.max(0, Math.min(specialSlots.length - 1, slotIndex))];
-  return make(id, 'special', slot.x, slot.y, true, level, mods);
+  return make(id, 'special', slot.x, slot.y, true, level, mods, overclock);
 }
 
 /** 造一座武器放在墙内指定武器位（按 normalSlots 顺序） */
-export function createNormal(id: string, slotIndex = 0, level = 1, mods: string[] = []): Weapon {
+export function createNormal(id: string, slotIndex = 0, level = 1, mods: string[] = [], overclock = 0): Weapon {
   const slot = normalSlots[Math.max(0, Math.min(normalSlots.length - 1, slotIndex))];
-  return make(id, 'normal', slot.x, slot.y, false, level, mods);
+  return make(id, 'normal', slot.x, slot.y, false, level, mods, overclock);
 }
 
 export function muzzlePos(wp: Weapon): { x: number; y: number } {
@@ -515,18 +528,13 @@ export function updateWeapons(w: World, dt: number): void {
   for (const wp of w.weapons) {
     wp.flash = Math.max(0, wp.flash - dt);
     wp.yell = Math.max(0, wp.yell - dt);
-    if (wp.disabled > 0) {
-      wp.disabled = Math.max(0, wp.disabled - dt);
-      wp.beamOn = false;
-      if (wp.heavy) wp.cd = Math.max(0, wp.cd - dt);
-      wp.timer = 0.08;
-      continue;
-    }
     if (wp.heavy) {
       wp.cd = Math.max(0, wp.cd - dt);
       continue;
     }
-    wp.timer -= dt;
+    if (wp.suppress > 0) wp.suppress = Math.max(0, wp.suppress - dt);
+    // 被喷吐者腐蚀：只降低射速，不会停火（普通武器始终可以开火）
+    wp.timer -= dt * (wp.suppress > 0 ? (enemyDefs.spitter.suppressFactor ?? 0.7) : 1);
     if (wp.timer > 0) continue;
 
     if (wp.id === 'laser') {

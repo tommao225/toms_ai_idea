@@ -2,6 +2,7 @@ import {
   BURN_DPS,
   DEMO_HP,
   K,
+  overclockDef,
   enemyClimbSpeed,
   enemyDefs,
   enemySpeed,
@@ -163,7 +164,7 @@ export class World {
   private makeZombie(kind: EnemyKind, x: number): Zombie {
     const def = enemyDefs[kind];
     let castT = 0;
-    if (kind === 'spitter') castT = (def.disableEvery ?? 3.5) * this.rule.spitterIntervalMult * (0.4 + Math.random() * 0.6);
+    if (kind === 'spitter') castT = (def.suppressEvery ?? 3.5) * this.rule.spitterIntervalMult * (0.4 + Math.random() * 0.6);
     else if (kind === 'hive') castT = def.spawnEvery ?? 5;
     else if (kind === 'colossus') castT = def.smashEvery ?? 6;
     const waveHp = this.mode === 'run' && this.wave > 0 ? waveHpMult(this.wave) : 1;
@@ -695,23 +696,30 @@ export class World {
     if (this.time - this.waveAllAt >= waveCfg.residualCarrySec) this.waveDone = true;
   }
 
-  /** 发放一把新武器到空槽位（武器位按顺序，绝境武器占屋顶空重器位） */
+  /**
+   * 发放一把新武器到空槽位（武器位按顺序，绝境武器占屋顶空重器位）。
+   * 普通武器允许同名多座（最多填满 12 个武器位）；同名副本继承该类型当前的等级 / 改装 / 超频。
+   */
   grantWeapon(id: string, level = 1, mods: string[] = []): Weapon | null {
-    if (this.hasWeapon(id)) return null;
     const def = weaponDefs[id];
     if (!def) return null;
+    const proto = this.weaponById(id);
+    const lv = proto?.level ?? level;
+    const md = proto ? [...proto.mods] : [...mods];
+    const oc = proto?.overclock ?? 0;
     if (def.layer === 'heavy') {
+      if (this.hasWeapon(id)) return null;
       const occupied = new Set(this.roofHeavies.map((w) => Math.round(w.x)));
       const idx = specialSlots.findIndex((s) => !occupied.has(Math.round(s.x)));
       if (idx < 0) return null;
-      const wp = createHeavy(id, idx, level, mods);
+      const wp = createHeavy(id, idx, lv, md, oc);
       this.weapons.push(wp);
       this.selectedHeavyId = id;
       return wp;
     }
     const idx = normalDeployOrder.find((i) => !this.weaponAtNormalSlot(i));
     if (idx === undefined) return null;
-    const wp = createNormal(id, idx, level, mods);
+    const wp = createNormal(id, idx, lv, md, oc);
     this.weapons.push(wp);
     return wp;
   }
@@ -737,37 +745,39 @@ export class World {
     return p.kind === 'n' ? this.weaponAtNormalSlot(p.index) : this.weaponAtSpecialSlot(p.index);
   }
 
-  /** 新武器部署到玩家指定的空槽位（类型必须匹配：武器→n、绝境武器→s）；占用或类型不符返回 null */
-  /** 校验某把武器能否部署到指定槽位（类型必须匹配：武器→n、绝境武器→s；槽位须为空且未拥有该武器） */
+  /** 校验某把武器能否部署到指定槽位：普通武器→武器位（可为已有类型的第二座），绝境武器→屋顶重器位且每种只能一座 */
   canDeployWeapon(id: string, slotKey: string): boolean {
-    if (this.hasWeapon(id)) return false;
     const def = weaponDefs[id];
     const p = parseSlotKey(slotKey);
     if (!def || !p) return false;
-    if (def.layer === 'heavy') return p.kind === 's' && !!specialSlots[p.index] && !this.weaponAtSpecialSlot(p.index);
+    if (def.layer === 'heavy') return !this.hasWeapon(id) && p.kind === 's' && !!specialSlots[p.index] && !this.weaponAtSpecialSlot(p.index);
     return p.kind === 'n' && !!normalSlots[p.index] && !this.weaponAtNormalSlot(p.index);
   }
 
-  /** 新武器部署到玩家指定的空槽位（类型必须匹配：武器→n、绝境武器→s）；占用或类型不符返回 null */
+  /** 新武器部署到玩家指定的空槽位（类型匹配：武器→n、绝境武器→s）；同名副本继承该类型当前等级/改装/超频 */
   deployWeapon(id: string, slotKey: string, level = 1, mods: string[] = []): Weapon | null {
     if (!this.canDeployWeapon(id, slotKey)) return null;
     const def = weaponDefs[id];
     const p = parseSlotKey(slotKey)!;
+    const proto = this.weaponById(id);
+    const lv = proto?.level ?? level;
+    const md = proto ? [...proto.mods] : [...mods];
+    const oc = proto?.overclock ?? 0;
     if (def.layer === 'heavy') {
-      const wp = createHeavy(id, p.index, level, mods);
+      const wp = createHeavy(id, p.index, lv, md, oc);
       this.weapons.push(wp);
       this.selectedHeavyId = id;
       return wp;
     }
-    const wp = createNormal(id, p.index, level, mods);
+    const wp = createNormal(id, p.index, lv, md, oc);
     this.weapons.push(wp);
     return wp;
   }
 
 
-  /** 挪动/交换已有武器：目标为空则移到该槽位，有同类武器则两者交换；跨类（武器↔屋顶重器）或同一槽返回 false */
+  /** 挪动/交换已有武器：目标为空则移到该槽位，有同类武器则两者交换；跨类（武器↔屋顶重器）或同一槽返回 false（uid 或类型 id 均可） */
   moveWeapon(weaponId: string, slotKey: string): boolean {
-    const wp = this.weaponById(weaponId);
+    const wp = this.resolveWeapon(weaponId);
     const p = parseSlotKey(slotKey);
     if (!wp || !p) return false;
     if ((p.kind === 's') !== wp.heavy) return false;
@@ -794,19 +804,54 @@ export class World {
     return this.weapons.find((w) => w.id === id);
   }
 
-  addWeaponMod(id: string, modId: string): boolean {
-    const wp = this.weaponById(id);
-    if (!wp || wp.mods.includes(modId)) return false;
-    wp.mods.push(modId);
-    applyWeaponStats(wp);
+  /** 按实例 uid 找武器（同名多座时区分是哪一座） */
+  weaponByUid(uid: string): Weapon | undefined {
+    return this.weapons.find((w) => w.uid === uid);
+  }
+
+  private resolveWeapon(idOrUid: string): Weapon | undefined {
+    return this.weaponByUid(idOrUid) ?? this.weaponById(idOrUid);
+  }
+
+  /** 某类型的塔数（同名可多座） */
+  weaponCount(id: string): number {
+    return this.weapons.filter((w) => w.id === id).length;
+  }
+
+  /** 装甲改：同一武器类型的全部塔同步生效（同名副本共享改装） */
+  addWeaponMod(idOrUid: string, modId: string): boolean {
+    const tgt = this.resolveWeapon(idOrUid);
+    if (!tgt) return false;
+    const copies = this.weapons.filter((w) => w.id === tgt.id);
+    if (copies.every((w) => w.mods.includes(modId))) return false;
+    for (const w of copies) {
+      if (!w.mods.includes(modId)) w.mods.push(modId);
+      applyWeaponStats(w);
+    }
     return true;
   }
 
-  upgradeWeapon(id: string): boolean {
-    const wp = this.weaponById(id);
-    if (!wp || wp.level >= 3) return false;
-    wp.level++;
-    applyWeaponStats(wp);
+  /** 升级武器类型（同名塔共享等级，最高 L3）；可传类型 id 或实例 uid */
+  upgradeWeapon(idOrUid: string): boolean {
+    const tgt = this.resolveWeapon(idOrUid);
+    if (!tgt || tgt.level >= 3) return false;
+    for (const w of this.weapons) {
+      if (w.id !== tgt.id) continue;
+      w.level = Math.min(3, w.level + 1);
+      applyWeaponStats(w);
+    }
+    return true;
+  }
+
+  /** 超频强化（满级 L3 后用废料继续强化，同名塔共享）：每层 +10% 伤害，最多 5 层 */
+  overclockWeapon(idOrUid: string): boolean {
+    const tgt = this.resolveWeapon(idOrUid);
+    if (!tgt || tgt.level < 3 || tgt.overclock >= overclockDef.maxStacks) return false;
+    for (const w of this.weapons) {
+      if (w.id !== tgt.id) continue;
+      w.overclock = Math.min(overclockDef.maxStacks, (w.overclock ?? 0) + 1);
+      applyWeaponStats(w);
+    }
     return true;
   }
 
@@ -930,7 +975,7 @@ export class World {
           }
           continue;
         }
-        // 喷吐者：停在距墙 stopDistancePx 处，每 disableEvery 秒停用 1 个随机武器位
+        // 喷吐者：停在距墙 stopDistancePx 处，每 suppressEvery 秒腐蚀 1 座随机普通武器塔（射速 -30%，不会停火）
         if (z.kind === 'spitter') {
           const stopX = geo.wallOuterX + (def.stopDistancePx ?? 4320) * K;
           if (z.x > stopX) {
@@ -938,11 +983,11 @@ export class World {
           } else {
             z.castT -= dt;
             if (z.castT <= 0) {
-              z.castT = (def.disableEvery ?? 3.5) * this.rule.spitterIntervalMult;
-              const cands = this.weapons.filter((w) => w.disabled <= 0);
+              z.castT = (def.suppressEvery ?? 3.5) * this.rule.spitterIntervalMult;
+              const cands = this.weapons.filter((w) => !w.heavy && w.suppress <= 0);
               if (cands.length > 0) {
                 const wp = cands[Math.floor(Math.random() * cands.length)];
-                wp.disabled = def.disableSec ?? 3;
+                wp.suppress = def.suppressSec ?? 3;
               }
             }
           }

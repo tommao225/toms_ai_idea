@@ -164,23 +164,16 @@ function drawWeapons(ctx: CanvasRenderingContext2D, world: World, sprites: Sprit
     const recoil = wp.flash > 0 && wp.id !== 'laser' && wp.id !== 'flamer' ? (wp.id === 'shotgun' || wp.id === 'mortar' ? 3 : 2) : 0;
     const left = Math.round(wp.x - w / 2 - recoil);
     const top = Math.round(wp.y - h);
-    if (wp.disabled > 0) {
-      // 被喷吐者停用：压暗 + 电弧闪烁
-      const dimSp = sprites.weaponsDim[wp.id];
-      ctx.drawImage(dimSp ?? sprite, left, top);
+    // 被喷吐者腐蚀：照常开火不打断，只在塔顶用几颗暗橄榄酸液点提示射速下降（不闪、不变色、不压暗）
+    if (!wp.heavy && wp.suppress > 0) {
       ctx.save();
-      ctx.globalAlpha = 0.5 + 0.35 * Math.sin(t * 22 + wp.x);
-      ctx.fillStyle = pal.brass[2];
-      const j = Math.floor(t * 14 + wp.x) % 3;
-      const cx = left + 26 + j * 12;
-      const cy = top + 10;
-      ctx.fillRect(cx, cy, 2, 7);
-      ctx.fillRect(cx + 5, cy + 4, 2, 6);
-      ctx.fillRect(cx - 3, cy + 8, 5, 2);
-      ctx.fillStyle = pal.flash;
-      ctx.fillRect(cx + 1, cy + 2, 2, 3);
+      ctx.globalAlpha = 0.7;
+      ctx.fillStyle = pal.weapon[2];
+      const j = Math.floor(t * 2 + wp.x) % 3;
+      for (let k = 0; k < 3; k++) {
+        ctx.fillRect(left + 18 + k * 13, top + 8 + ((k + j) % 3) * 4, 4, 4);
+      }
       ctx.restore();
-      continue;
     }
     if (wp.heavy) {
       // 就绪前整体保持深色，就绪后恢复高亮

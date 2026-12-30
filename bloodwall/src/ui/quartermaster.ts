@@ -1,7 +1,7 @@
 import weaponsData from '../../data/weapons.json';
 import { pal } from '../render/palette';
 import { parseSlotKey, specialSlots } from '../world/config';
-import { rerollPrice, upgradeCost, type Tier } from '../world/progression';
+import { overclockCost, rerollPrice, shopRefreshPrice, upgradeCost, type Tier } from '../world/progression';
 import { getActForWave, waveIntel } from '../world/waves';
 import { button, pageBackdrop, panel, rarityFrame, text, tierColor, tierName, type Hit, type UiView } from './widgets';
 
@@ -120,50 +120,81 @@ export function renderQuartermaster(ctx: CanvasRenderingContext2D, view: UiView)
   const chosenCard = run.draftChosen !== null ? run.draft[run.draftChosen] : undefined;
   const canGo = !!chosenCard && (chosenCard.kind !== 'weapon' || run.draftSlot !== null);
 
-  // ── 中（35%）：军需商店 + 武器升级
-  panel(ctx, MX, TOP, MW, 400);
+  // ── 中（35%）：军需商店（4 格 + 刷新） + 武器升级 / 超频
+  panel(ctx, MX, TOP, MW, 486);
   text(ctx, '军需商店', MX + 20, 138, 22, pal.brass[2], 'left', true);
   if (meta.perks.includes('shop_discount_10')) text(ctx, '九折', MX + MW - 20, 138, 14, pal.ui.muted, 'right');
   run.shop.forEach((item, i) => {
-    const sy = 158 + i * 110;
+    const sy = 156 + i * 88;
     const can = !item.sold && w.scrap >= item.price;
     ctx.fillStyle = item.sold ? 'rgba(24,25,21,0.5)' : '#191b16';
-    ctx.fillRect(MX + 16, sy, MW - 32, 98);
+    ctx.fillRect(MX + 16, sy, MW - 32, 80);
     ctx.fillStyle = item.sold ? pal.structure[0] : tierColor(item.tier);
-    ctx.fillRect(MX + 16, sy, 5, 98);
-    rarityFrame(ctx, MX + 16, sy, MW - 32, 98, item.tier, { dim: item.sold });
+    ctx.fillRect(MX + 16, sy, 5, 80);
+    rarityFrame(ctx, MX + 16, sy, MW - 32, 80, item.tier, { dim: item.sold });
     const slotName = item.slot === 'weapon' ? '武器' : '改装';
     const descFirst = wrapLines(item.desc, 30)[0] ?? '';
-    text(ctx, `${slotName} · ${tierName(item.tier)}`, MX + 34, sy + 20, 13, item.sold ? pal.ui.muted : tierColor(item.tier), 'left', true);
-    text(ctx, item.name, MX + 34, sy + 46, 19, item.sold ? '#6c6a60' : pal.ui.text, 'left', true);
-    text(ctx, descFirst, MX + 34, sy + 74, 13, item.sold ? '#5d5c54' : pal.ui.muted);
-    button(ctx, hits, MX + MW - 172, sy + 24, 140, 50, item.sold ? '已售出' : `${item.price} 废料`, 'buyShop', i, {
+    text(ctx, `${slotName} · ${tierName(item.tier)}`, MX + 32, sy + 15, 13, item.sold ? pal.ui.muted : tierColor(item.tier), 'left', true);
+    text(ctx, item.name, MX + 32, sy + 37, 18, item.sold ? '#6c6a60' : pal.ui.text, 'left', true);
+    text(ctx, descFirst, MX + 32, sy + 60, 13, item.sold ? '#5d5c54' : pal.ui.muted);
+    button(ctx, hits, MX + MW - 158, sy + 20, 126, 40, item.sold ? '已售出' : `${item.price} 废料`, 'buyShop', i, {
       small: true,
       disabled: !can,
       primary: can,
     });
   });
+  const refreshCost = shopRefreshPrice(run.picks, meta);
+  const canRefresh = w.scrap >= refreshCost;
+  button(
+    ctx,
+    hits,
+    MX + 16,
+    522,
+    MW - 32,
+    48,
+    `刷新商店 · ${refreshCost} 废料`,
+    'shopReroll',
+    undefined,
+    { small: true, disabled: !canRefresh, primary: canRefresh },
+  );
 
-  panel(ctx, MX, 522, MW, 514);
-  text(ctx, '武器升级', MX + 20, 554, 20, pal.brass[2], 'left', true);
-  const weapons = w.weapons.slice().sort((a, b) => Number(a.heavy) - Number(b.heavy) || a.id.localeCompare(b.id));
-  const dense = weapons.length > 9;
-  const rowH = dense ? 37 : 48;
-  const upBtnH = dense ? 34 : 38;
-  weapons.forEach((wp, i) => {
-    const uy = 576 + i * rowH;
-    const cost = upgradeCost(w, wp.id);
-    const can = cost !== null && w.scrap >= cost;
-    text(ctx, `${wp.name}  Lv.${wp.level}`, MX + 24, uy + rowH / 2, dense ? 15 : 17, pal.ui.text, 'left', true);
-    if (cost === null) {
-      text(ctx, '已满级', MX + MW - 24, uy + rowH / 2, 15, pal.weapon[3], 'right', true);
-    } else {
-      button(ctx, hits, MX + MW - 152, uy + (rowH - upBtnH) / 2, 128, upBtnH, `升级 ${cost}`, 'upgrade', wp.id, {
+  panel(ctx, MX, 604, MW, 432);
+  text(ctx, '武器升级', MX + 20, 634, 20, pal.brass[2], 'left', true);
+  text(ctx, '满级可超频', MX + MW - 20, 634, 13, pal.ui.muted, 'right');
+  const typeIds: string[] = [];
+  for (const def of weaponsData.weapons as { id: string; layer: string }[]) {
+    if (w.hasWeapon(def.id) && !typeIds.includes(def.id)) typeIds.push(def.id);
+  }
+  const rowH = 41;
+  const upBtnH = 30;
+  typeIds.forEach((id, i) => {
+    const copies = w.weapons.filter((x) => x.id === id);
+    const rep = copies[0];
+    const cy = 652 + i * rowH + rowH / 2;
+    const count = copies.length;
+    const lvText = `${rep.name}${count > 1 ? ` ×${count}` : ''}  Lv.${rep.level}${rep.overclock > 0 ? ` 超频${rep.overclock}` : ''}`;
+    text(ctx, lvText, MX + 24, cy, 16, pal.ui.text, 'left', true);
+    const upCost = upgradeCost(w, id);
+    const ocCost = upCost === null ? overclockCost(w, id) : null;
+    if (upCost !== null) {
+      const can = w.scrap >= upCost;
+      button(ctx, hits, MX + MW - 160, cy - upBtnH / 2, 132, upBtnH, `升级 ${upCost}`, 'upgrade', id, {
         small: true,
         disabled: !can,
         primary: can,
       });
+    } else if (ocCost !== null) {
+      const can = w.scrap >= ocCost;
+      button(ctx, hits, MX + MW - 160, cy - upBtnH / 2, 132, upBtnH, `超频 ${ocCost}`, 'overclock', id, {
+        small: true,
+        disabled: !can,
+        primary: can,
+      });
+    } else {
+      text(ctx, '已满级', MX + MW - 24, cy, 15, pal.weapon[3], 'right', true);
     }
+    ctx.fillStyle = pal.background[2];
+    ctx.fillRect(MX + 20, 652 + (i + 1) * rowH - 1, MW - 40, 1);
   });
 
   // ── 右（25%）：下波情报；底部依次为「部署阵型」与其下方的「迎战 第 N 波」
@@ -245,9 +276,9 @@ export function renderDeployOverlay(ctx: CanvasRenderingContext2D, view: UiView,
     const wp = w.weaponAtSlotKey(key);
     const slotEmpty = !wp;
     const wantKind = d ? (d.kind === 'weapon' && weaponLayer(d.id) === 'heavy' ? 's' : 'n') : null;
-    const selectedWp = !d && run.arrangeSel ? w.weaponById(run.arrangeSel) : undefined;
+    const selectedWp = !d && run.arrangeSel ? (w.weaponByUid(run.arrangeSel) ?? w.weaponById(run.arrangeSel)) : undefined;
     const selHeavy = selectedWp ? selectedWp.heavy : null;
-    const isSelected = !!wp && !!run.arrangeSel && wp.id === run.arrangeSel;
+    const isSelected = !!wp && !!run.arrangeSel && wp.uid === run.arrangeSel;
     const kindOk = deploy ? p.kind === wantKind : selHeavy === null ? true : (p.kind === 's') === selHeavy;
     const reserved = slotEmpty && run.draftSlot === key && !(deploy && deploy.source === 'draft');
     const isTarget = deploy ? slotEmpty && p.kind === wantKind && !reserved : !!selectedWp && !isSelected && kindOk && !reserved;

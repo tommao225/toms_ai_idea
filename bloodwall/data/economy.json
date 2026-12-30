@@ -29,19 +29,21 @@
     "currency": "scrap",
     "maxLevel": 3,
     "costs": [
-      30,
-      70
-    ]
+      50,
+      100
+    ],
+    "overclock": {
+      "cost": 120,
+      "damagePct": 10,
+      "maxStacks": 5,
+      "note": "武器满级（L3）后可继续超频：每层 +10% 伤害（喷火塔/激光塔为持续伤害），最多 5 层；同类型所有塔同步"
+    }
   },
   "draft": {
     "options": 3,
-    "structure": [
-      "weapon",
-      "mod",
-      "supply"
-    ],
+    "structure": "random",
     "sources": [
-      "武器位：基础池内未拥有的武器（蓝）或已解锁且到入场时点的绝境武器（橙）",
+      "武器位：基础池任一普通武器（未拥有的优先，已拥有可再出一座同名塔填满 12 个武器位）或已解锁且到入场时点的绝境武器（橙）",
       "改装位：已拥有武器对应的未装配改装（蓝/紫/橙）",
       "补给位：+40 废料 或 +70 废料（固定蓝）"
     ],
@@ -52,7 +54,28 @@
       "step": 10,
       "firstFreePerk": "reroll_first_free",
       "discountPerk": "shop_discount_10"
-    }
+    },
+    "kindWeightsByAct": [
+      {
+        "act": 1,
+        "weapon": 45,
+        "mod": 40,
+        "supply": 15
+      },
+      {
+        "act": 2,
+        "weapon": 35,
+        "mod": 45,
+        "supply": 20
+      },
+      {
+        "act": 3,
+        "weapon": 35,
+        "mod": 40,
+        "supply": 25
+      }
+    ],
+    "guaranteeNote": "每轮 3 张卡按当前幕的类别权重随机抽（武器/改装/补给），顺序洗牌；只要还有可出的武器就至少含 1 张武器卡；同组不重复；橙/紫保底照旧"
   },
   "rarity": {
     "tiers": [
@@ -169,8 +192,9 @@
     }
   },
   "shop": {
-    "offers": 3,
+    "offers": 4,
     "slots": [
+      "weapon",
       "weapon",
       "mod",
       "mod"
@@ -188,7 +212,12 @@
     },
     "discountPerk": "shop_discount_10",
     "weightsFrom": "rarity.modSlot.byAct",
-    "actEndFloor": "第 4、8 波后的商店首个改装格至少紫（第 12 波后直接结算，无商店）；两个改装格不重复；商店不设独立保底"
+    "actEndFloor": "第 4、8 波后的商店首个改装格至少紫（第 12 波后直接结算，无商店）；两个改装格不重复；商店不设独立保底",
+    "refresh": {
+      "base": 30,
+      "step": 15,
+      "note": "军需商店可花废料刷新全部未售出商品；首刷 30，每次 +15（九折暗牌同享），已售出的不退回"
+    }
   },
   "scrap": {
     "perKill": "见 enemies.json 的 scrap 字段，击杀后自动拾取",
