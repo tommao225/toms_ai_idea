@@ -1,0 +1,52 @@
+{
+  "note": "首版比赛日常数；回合制推进共享时间线，顶住/放杠为按住蓄力小手感",
+  "lifts": ["S", "B", "D"],
+  "liftNames": { "S": "深蹲", "B": "卧推", "D": "硬拉" },
+  "attemptsPerLift": 3,
+  "step": 2.5,
+  "openingLoad": 0.90,
+  "minWeight": 20,
+  "powerAxis": { "easy": 0.97, "grind": 1.03 },
+  "style": {
+    "safe": { "name": "稳", "strength": 0.97, "fault": 0.7, "grindWidth": 1.3 },
+    "push": { "name": "拼", "strength": 1.04, "fault": 1.4, "grindWidth": 0.8 }
+  },
+  "techFault": {
+    "base": 0.05,
+    "loadPer": 0.25,
+    "loadFrom": 0.90,
+    "fatiguePer": 0.003,
+    "nervesPer": 0.002,
+    "mobilityPer": -0.002,
+    "stabilityPer": -0.002,
+    "techniquePer": -0.0015,
+    "min": 0.02,
+    "max": 0.6
+  },
+  "faultReasons": ["蹲幅不够", "停顿不足", "未锁定", "口令抢跑", "杠位偏移"],
+  "judges": 3,
+  "redsToFail": 2,
+  "callSeconds": 60,
+  "grind": {
+    "maxTicks": 100,
+    "tickMs": 16,
+    "windowCenter": 62,
+    "windowWidth": 20,
+    "lateFailTicks": 92,
+    "fatigueCost": 5,
+    "note": "按住蓄力，进度进入绿色窗口时松手即顶住成功；窗口宽度乘举法系数并按相对负荷收窄"
+  },
+  "warmup": {
+    "sets": 8,
+    "qualityPerSet": 0.13,
+    "maxQuality": 1,
+    "peoplePerSet": 1,
+    "note": "热身组按航班人数推进，前面还有几人决定能热几组"
+  },
+  "nervesPerAttempt": -1.5,
+  "fatiguePerAttempt": 2,
+  "recordFourthAttempt": true,
+  "fourthAttemptBonus": 0.02,
+  "opponentAttemptNoise": 0.04,
+  "opponentStep": 5
+}

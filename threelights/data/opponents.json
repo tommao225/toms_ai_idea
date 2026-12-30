@@ -1,0 +1,40 @@
+{
+  "note": "opponents 为虚构对手（绝对总成绩随生涯成长）；legends 取自公开赛事参赛名单，游戏内数值为可玩标定（本场达标线的倍数），不代表真实成绩、实力评价或本人背书。界面须标注此说明。",
+  "sources": [
+    "IPF Championships Calendar 2026（SBD Sheffield - Classic Powerlifting）",
+    "SBD Sheffield 2026 / Sheffield V 公开赛事与成绩报道（24 位邀请选手，男女各 12）",
+    "openipf.org 2025 / 2026 Sheffield 成绩页；powerliftiq.com Sheffield 2026 分级别成绩",
+    "FitnessVolt 2026 Sheffield V 结果与选手名单"
+  ],
+  "opponents": [
+    { "id": "chen", "name": "陈屹", "trait": "求稳", "total": 232, "ratio": { "S": 0.36, "B": 0.26, "D": 0.38 }, "aggression": 0.94, "growth": 0.02 },
+    { "id": "lin", "name": "林越", "trait": "敢拼", "total": 246, "ratio": { "S": 0.35, "B": 0.27, "D": 0.38 }, "aggression": 1.03, "growth": 0.03 },
+    { "id": "zhou", "name": "周岩", "trait": "硬顶", "total": 255, "ratio": { "S": 0.37, "B": 0.25, "D": 0.38 }, "aggression": 1.0, "growth": 0.02 }
+  ],
+  "legends": [
+    { "id": "perkins", "name": "Austin Perkins", "nation": "USA", "trait": "74kg级 · 系数怪物 · 第三把敢跳", "standardFactor": 1.04, "ratio": { "S": 0.383, "B": 0.233, "D": 0.384 }, "aggression": 1.05, "growth": 0.006 },
+    { "id": "muluh", "name": "Sonita Muluh", "nation": "BEL", "trait": "84kg+级 · 深蹲起家 · 力量天花板", "standardFactor": 1.03, "ratio": { "S": 0.424, "B": 0.210, "D": 0.366 }, "aggression": 1.02, "growth": 0.005 },
+    { "id": "keenan", "name": "Keenan Lee", "nation": "USA", "trait": "105kg级 · 大心脏 · 末把翻盘", "standardFactor": 1.02, "ratio": { "S": 0.378, "B": 0.230, "D": 0.392 }, "aggression": 1.04, "growth": 0.006 },
+    { "id": "olivares", "name": "Jesus Olivares", "nation": "USA", "trait": "超大级别 · 总成绩纪录 · 深蹲碾压", "standardFactor": 1.02, "ratio": { "S": 0.390, "B": 0.250, "D": 0.360 }, "aggression": 1.01, "growth": 0.004 },
+    { "id": "schlater", "name": "Brittany Schlater", "nation": "CAN", "trait": "84kg+级 · 稳到最后一格", "standardFactor": 1.01, "ratio": { "S": 0.400, "B": 0.220, "D": 0.380 }, "aggression": 0.95, "growth": 0.004 },
+    { "id": "hunte", "name": "Rondel Hunte", "nation": "TTO", "trait": "120kg级 · 三项均衡 · 硬拉收尾", "standardFactor": 1.01, "ratio": { "S": 0.361, "B": 0.259, "D": 0.380 }, "aggression": 1.00, "growth": 0.004 },
+    { "id": "mcnaughton", "name": "Anthony McNaughton", "nation": "USA", "trait": "105kg级 · 深蹲强项 · 敢改把", "standardFactor": 1.00, "ratio": { "S": 0.374, "B": 0.256, "D": 0.370 }, "aggression": 1.03, "growth": 0.005 },
+    { "id": "chapon", "name": "Tiffany Chapon", "nation": "FRA", "trait": "47kg级 · 多次世界纪录 · 极稳", "standardFactor": 1.00, "ratio": { "S": 0.374, "B": 0.238, "D": 0.388 }, "aggression": 0.93, "growth": 0.005 },
+    { "id": "krastev", "name": "Emil Krastev", "nation": "BUL", "trait": "93kg级 · 卧推强项", "standardFactor": 1.00, "ratio": { "S": 0.346, "B": 0.256, "D": 0.398 }, "aggression": 0.99, "growth": 0.004 },
+    { "id": "orhii", "name": "Russel Orhii", "nation": "USA", "trait": "93kg级 · 深蹲爆发", "standardFactor": 1.00, "ratio": { "S": 0.388, "B": 0.233, "D": 0.379 }, "aggression": 1.04, "growth": 0.004 },
+    { "id": "elchaer", "name": "Etienne El Chaer", "nation": "LBN", "trait": "120kg级 · 硬拉强项", "standardFactor": 1.00, "ratio": { "S": 0.351, "B": 0.241, "D": 0.408 }, "aggression": 1.00, "growth": 0.004 },
+    { "id": "bakkelund", "name": "Kjell Egil Bakkelund", "nation": "NOR", "trait": "66kg级 · 小级别巨兽", "standardFactor": 0.99, "ratio": { "S": 0.335, "B": 0.253, "D": 0.412 }, "aggression": 0.98, "growth": 0.004 },
+    { "id": "tongotea", "name": "Karlina Tongotea", "nation": "NZL", "trait": "76kg级 · 后半程发力", "standardFactor": 0.99, "ratio": { "S": 0.368, "B": 0.215, "D": 0.417 }, "aggression": 1.02, "growth": 0.004 },
+    { "id": "omisakin", "name": "Ade Omisakin", "nation": "ENG", "trait": "83kg级 · 硬拉收尾", "standardFactor": 0.99, "ratio": { "S": 0.343, "B": 0.232, "D": 0.425 }, "aggression": 1.03, "growth": 0.005 },
+    { "id": "hedlund", "name": "Gustav Hedlund", "nation": "SWE", "trait": "93kg级 · 稳扎稳打", "standardFactor": 0.98, "ratio": { "S": 0.366, "B": 0.240, "D": 0.394 }, "aggression": 0.96, "growth": 0.004 },
+    { "id": "kengamu", "name": "Jurins Kengamu", "nation": "ENG", "trait": "83kg级 · 硬拉见长", "standardFactor": 0.98, "ratio": { "S": 0.371, "B": 0.224, "D": 0.405 }, "aggression": 0.97, "growth": 0.004 },
+    { "id": "lawrence", "name": "Amanda Lawrence", "nation": "USA", "trait": "84kg级 · 稳中求进", "standardFactor": 0.97, "ratio": { "S": 0.387, "B": 0.208, "D": 0.405 }, "aggression": 0.95, "growth": 0.004 }
+  ],
+  "poolRules": {
+    "rookies": { "legendQuota": 0, "note": "前两档：全部虚构对手" },
+    "mixed": { "legendQuota": 2, "note": "洲际档：虚构与现实选手同台" },
+    "legends": { "legendQuota": 99, "note": "世锦赛与谢菲尔德：航班全为现实选手；终局固定取系数最高的几位" }
+  },
+  "factorBand": { "min": 0.94, "max": 1.06 },
+  "meetCountGrowthCap": 10
+}

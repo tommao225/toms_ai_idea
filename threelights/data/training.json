@@ -1,0 +1,53 @@
+{
+  "note": "首版一个周期 21 天，每周一个计划，关键日停下决策；数值为可玩标定",
+  "cycleDays": 21,
+  "taperDays": 7,
+  "keyDayOfWeek": 3,
+  "baseTrain": 1.0,
+  "mainGain": {
+    "technique": 1.5,
+    "neural": 0.7,
+    "fitness": 1.8,
+    "fatigue": 2.4,
+    "liftFatigue": 2.0
+  },
+  "intensity": {
+    "light": { "pct": 0.50, "stimulus": 0.75, "fatigue": 0.55, "technique": 1.2 },
+    "medium": { "pct": 0.70, "stimulus": 1.0, "fatigue": 1.0, "technique": 1.0 },
+    "heavy": { "pct": 0.85, "stimulus": 1.35, "fatigue": 1.5, "technique": 0.8 },
+    "max": { "pct": 0.95, "stimulus": 1.7, "fatigue": 2.1, "technique": 0.6 }
+  },
+  "volume": { "low": 0.7, "mid": 1.0, "high": 1.35 },
+  "assistance": {
+    "mobility": { "target": "mobility", "gain": 1.3, "fatigue": 0.8 },
+    "hypertrophy": { "target": "muscle", "gain": 1.4, "fatigue": 1.6 },
+    "stability": { "target": "stability", "gain": 1.3, "fatigue": 1.0 },
+    "recovery": { "target": "workCapacity", "gain": 1.2, "fatigue": -0.8 }
+  },
+  "diet": {
+    "deficit": { "weight": -0.09, "muscleEff": 0.75, "fatigueClear": 0.85 },
+    "maintain": { "weight": 0.0, "muscleEff": 1.0, "fatigueClear": 1.0 },
+    "surplus": { "weight": 0.11, "muscleEff": 1.3, "fatigueClear": 1.1 }
+  },
+  "goals": {
+    "hypertrophy": { "name": "增肌块", "technique": 0.85, "fitness": 0.9, "muscle": 1.35, "fatigueClear": 1.0 },
+    "strength": { "name": "力量块", "technique": 1.1, "fitness": 1.3, "muscle": 0.9, "fatigueClear": 0.9 },
+    "peak": { "name": "峰值块", "technique": 1.15, "fitness": 0.8, "muscle": 0.8, "fatigueClear": 1.5 },
+    "cut": { "name": "减重块", "technique": 0.9, "fitness": 0.85, "muscle": 0.85, "fatigueClear": 1.1 }
+  },
+  "deload": { "fitness": 0.3, "fatigueClear": 2.4, "technique": 0.2 },
+  "taper": { "stimulus": 0.35, "fatigueClear": 2.2 },
+  "keyDay": {
+    "advance": { "name": "按计划硬上", "stimulus": 1.25, "fatigue": 1.2, "ego": 1 },
+    "backoff": { "name": "退让降强度", "stimulus": 0.7, "fatigue": 0.7, "ego": 0 }
+  },
+  "extra": {
+    "rest": { "name": "休息一天", "stimulus": 0, "fatigueClear": 2.0 },
+    "extra": { "name": "加练一组", "stimulus": 1.2, "fatigue": 1.5 }
+  },
+  "events": [
+    { "id": "gymClosed", "text": "场馆临时关门，今天只能轻练", "stimulus": -0.4, "fatigue": 0.5 },
+    { "id": "lifeStress", "text": "生活上的琐事让人心累", "stimulus": -0.2, "nerves": 6 },
+    { "id": "goodSleep", "text": "睡了个好觉，热身杠速很顺", "stimulus": 0.3, "fatigue": -1.5 }
+  ]
+}

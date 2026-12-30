@@ -1,0 +1,17 @@
+{
+  "note": "首版伤病常数；伤病是跨天跨赛的持续状态",
+  "base": 0.01,
+  "loadPer": 0.15,
+  "loadFrom": 1.0,
+  "fatiguePer": 0.002,
+  "ego": 0.10,
+  "mobilityPer": -0.0015,
+  "stabilityPer": -0.0015,
+  "warmupPer": -0.05,
+  "min": 0,
+  "max": 0.5,
+  "healthFactor": 0.7,
+  "recoveryDays": 7,
+  "meetLoadPer": 0.10,
+  "grindExtra": 0.04
+}

@@ -1,0 +1,12 @@
+{
+  "note": "赛前急性减重压成一个风险/回报选择；称重后补液恢复部分脱水",
+  "weighInHours": 2,
+  "options": {
+    "none": { "name": "不减", "dehydration": 0, "weightLoss": 0, "failRisk": 0 },
+    "light": { "name": "轻减", "dehydration": 0.03, "weightLoss": 1.2, "failRisk": 0.08 },
+    "hard": { "name": "猛减", "dehydration": 0.09, "weightLoss": 3.0, "failRisk": 0.30 }
+  },
+  "rehydration": 0.6,
+  "failPenaltyNerves": 8,
+  "retryOptions": ["再减一次", "升一个级别", "弃赛"]
+}

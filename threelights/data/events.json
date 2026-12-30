@@ -1,0 +1,79 @@
+{
+  "note": "五档赛事阶梯，达标线与观众数为可玩标定（示意值）；终极目标在 final 里定义，不追求真实赛制复刻",
+  "weightClasses": [
+    { "max": 59, "name": "59kg级" },
+    { "max": 66, "name": "66kg级" },
+    { "max": 74, "name": "74kg级" },
+    { "max": 83, "name": "83kg级" },
+    { "max": 93, "name": "93kg级" },
+    { "max": 105, "name": "105kg级" },
+    { "max": 120, "name": "120kg级" },
+    { "max": 999, "name": "120kg+级" }
+  ],
+  "tiers": [
+    {
+      "id": "local",
+      "name": "城市公开赛",
+      "venue": "市体育馆",
+      "crowd": 320,
+      "standard": { "base": 205, "perKg": 1.2 },
+      "pool": "rookies",
+      "flightSize": 3,
+      "qualifiesTo": "national",
+      "unlock": "全国锦标赛参赛资格"
+    },
+    {
+      "id": "national",
+      "name": "全国锦标赛",
+      "venue": "国家体育中心",
+      "crowd": 2600,
+      "standard": { "base": 285, "perKg": 1.5 },
+      "pool": "rookies",
+      "flightSize": 3,
+      "qualifiesTo": "continental",
+      "unlock": "洲际锦标赛参赛资格"
+    },
+    {
+      "id": "continental",
+      "name": "洲际锦标赛",
+      "venue": "洲际会展中心",
+      "crowd": 5200,
+      "standard": { "base": 330, "perKg": 1.4 },
+      "pool": "mixed",
+      "flightSize": 3,
+      "qualifiesTo": "worlds",
+      "unlock": "世锦赛参赛资格"
+    },
+    {
+      "id": "worlds",
+      "name": "世界锦标赛",
+      "venue": "世界体育宫",
+      "crowd": 8000,
+      "standard": { "base": 380, "perKg": 1.3 },
+      "pool": "legends",
+      "flightSize": 3,
+      "qualifiesTo": "sheffield",
+      "unlock": "谢菲尔德大赛邀请资格"
+    },
+    {
+      "id": "sheffield",
+      "name": "谢菲尔德大赛",
+      "venue": "Utilita Arena Sheffield",
+      "crowd": 10000,
+      "standard": { "base": 400, "perKg": 1.2 },
+      "pool": "legends",
+      "flightSize": 4,
+      "final": true,
+      "qualifiesTo": null,
+      "unlock": "",
+      "note": "参考邀请制顶尖赛事；按好玩优先只渲染同航班选手，不做 24 人全场"
+    }
+  ],
+  "final": {
+    "tierId": "sheffield",
+    "condition": "rank1",
+    "title": "谢菲尔德冠军",
+    "note": "拿到本档第 1 名即达成生涯终极目标；持久生涯不结束，可继续卫冕"
+  },
+  "gl": { "note": "跨级比较系数首版保留字段，暂不参与判定", "coefficients": {} }
+}

@@ -35,7 +35,12 @@ docs/
 │  │  └─ refactor/
 │  └─ reviews/
 ├─ inkblade/
-└─ bloodwall/
+├─ bloodwall/
+│  ├─ README.md
+│  ├─ adr/
+│  └─ plans/
+│     └─ feature/
+└─ threelights/
    ├─ README.md
    ├─ adr/
    └─ plans/
@@ -141,3 +146,4 @@ related: [ADR-0001]
 | films | [docs/films](films/README.md) | 原型转生产（进行中） |
 | inkblade | [docs/inkblade](inkblade/README.md) | 书法档案站立项（进行中，MVP 已跑通） |
 | bloodwall | [docs/bloodwall](bloodwall/README.md) | 立项与首个可玩版本（已确认）；关卡结构与肉鸽融合（草稿，待确认） |
+| threelights | [docs/threelights](threelights/README.md) | 立项与首个可玩版本（完成）；技术栈与首版范围（已确认）；谢菲尔德终局与现实选手阵容（完成） |

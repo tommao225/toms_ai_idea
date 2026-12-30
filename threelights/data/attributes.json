@@ -1,0 +1,33 @@
+{
+  "note": "首版可玩常数，以戏剧张力标定，非生理仿真；试玩后可调",
+  "base": { "S": 50, "B": 35, "D": 70 },
+  "bmi": 22,
+  "start": {
+    "muscle": 20,
+    "neural": 20,
+    "mobility": 20,
+    "stability": 20,
+    "workCapacity": 20,
+    "technique": { "S": 20, "B": 20, "D": 20 },
+    "healthFactor": { "S": 1, "B": 1, "D": 1 },
+    "fitness": 40,
+    "fatigue": 20,
+    "fatigueLifts": { "S": 0, "B": 0, "D": 0 },
+    "nerves": 50,
+    "dehydration": 0
+  },
+  "growth": { "musclePer": 0.01, "neuralPer": 0.01 },
+  "weights": {
+    "S": { "muscle": 1.2, "neural": 1.0 },
+    "B": { "muscle": 1.0, "neural": 0.8 },
+    "D": { "muscle": 1.3, "neural": 1.1 }
+  },
+  "techniqueMult": { "base": 0.9, "per": 0.005 },
+  "readiness": { "offset": 100, "divisor": 200 },
+  "readinessMult": { "base": 0.75, "per": 0.25 },
+  "cut": { "perDehydration": 1.0 },
+  "nerve": { "effectMin": -0.05, "effectMax": 0.03, "calmPerExperience": 0.35 },
+  "fitnessDecay": 0.5,
+  "fatigueClear": { "base": 1.8, "perWorkCapacity": 0.02 },
+  "attributeCap": 100
+}
