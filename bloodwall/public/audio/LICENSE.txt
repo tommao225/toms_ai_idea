@@ -1,0 +1,58 @@
+Audio assets in this directory
+================================
+
+All sound effects are from Kenney's free audio packs, released under
+Creative Commons Zero (CC0 1.0) — public domain. Free for personal and
+commercial use, no attribution required (credit to Kenney is appreciated).
+
+Packs used:
+- Sci-fi Sounds         https://kenney.nl/assets/sci-fi-sounds
+- Interface Sounds      https://kenney.nl/assets/interface-sounds
+- Impact Sounds         https://kenney.nl/assets/impact-sounds
+- UI Audio              https://kenney.nl/assets/ui-audio
+- Digital Audio         https://kenney.nl/assets/digital-audio
+- RPG Audio             https://kenney.nl/assets/rpg-audio
+
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Author: Kenney (www.kenney.nl)
+
+Files were downloaded from the EZ-CC0 mirror (hydecogames.com/art/sounds,
+which repackages Kenney packs) and converted from OGG to mono 48 kbps MP3
+with ffmpeg for small size and broad mobile support. Some looping files
+were trimmed with a short fade-out. No other edits were made.
+
+File mapping (output -> original):
+- ui_click.mp3        <- UI Audio / click1
+- ui_tick.mp3         <- Interface Sounds / tick_004
+- ui_confirm.mp3      <- Interface Sounds / confirmation_001
+- ui_start.mp3        <- Interface Sounds / confirmation_002
+- ui_back.mp3         <- Interface Sounds / back_001
+- ui_open.mp3         <- Interface Sounds / open_001
+- ui_close.mp3        <- Interface Sounds / close_001
+- ui_error.mp3        <- Interface Sounds / error_004
+- ui_coin.mp3         <- RPG Audio / handleCoins2
+- ui_upgrade.mp3      <- Digital Audio / powerUp6
+- ui_overclock.mp3    <- Digital Audio / powerUp2
+- ui_reroll.mp3       <- Interface Sounds / drop_001
+- ui_loot.mp3         <- Interface Sounds / maximize_001
+- ui_wave_clear.mp3   <- Interface Sounds / confirmation_003
+- ui_victory.mp3      <- Digital Audio / threeTone2
+- ui_defeat.mp3       <- Digital Audio / lowDown
+- ui_alarm.mp3        <- Interface Sounds / question_001
+- shot_mg_1.mp3       <- Sci-fi Sounds / laserSmall_001
+- shot_mg_2.mp3       <- Sci-fi Sounds / laserSmall_002
+- shot_ciws.mp3       <- Sci-fi Sounds / laserSmall_003
+- shot_shotgun.mp3    <- Sci-fi Sounds / explosionCrunch_000
+- shot_mortar.mp3     <- Impact Sounds / impactPunch_medium_000
+- mortar_boom.mp3     <- Sci-fi Sounds / explosionCrunch_001
+- shot_flamer.mp3     <- Sci-fi Sounds / thrusterFire_000 (trim 1.0s)
+- laser_hum.mp3       <- Sci-fi Sounds / forceField_000 (trim 0.8s)
+- heavy_missile.mp3   <- Sci-fi Sounds / thrusterFire_001 (trim 1.2s)
+- heavy_metalstorm.mp3<- Sci-fi Sounds / thrusterFire_002 (trim 0.9s)
+- heavy_lasercannon.mp3 <- Sci-fi Sounds / laserLarge_000
+- heavy_explode.mp3   <- Sci-fi Sounds / explosionCrunch_003
+- heavy_explode_low.mp3 <- Sci-fi Sounds / lowFrequency_explosion_000
+- hit_zombie.mp3      <- Impact Sounds / impactSoft_medium_000
+- kill_zombie_1.mp3   <- Sci-fi Sounds / slime_000
+- kill_zombie_2.mp3   <- Impact Sounds / impactSoft_medium_001
+- pile_hit.mp3        <- Impact Sounds / impactSoft_heavy_000

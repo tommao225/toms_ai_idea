@@ -50,6 +50,9 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
     text(ctx, '围城契约 · 首次通关解锁', 164, 788, 16, pal.ui.muted);
   }
 
+  // 音效开关（M 键同样可切换）
+  button(ctx, hits, 164, 900, 200, 44, view.muted ? '音效：关' : '音效：开', 'toggleSound', undefined, { small: true });
+
   // 右侧存档摘要
   ctx.fillStyle = 'rgba(18,19,16,0.9)';
   ctx.fillRect(1180, 150, 620, 440);

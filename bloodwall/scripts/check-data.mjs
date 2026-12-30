@@ -1,5 +1,5 @@
 // 数据事实源交叉校验：几何、引用与关键预算。用法：node scripts/check-data.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -14,6 +14,17 @@ const waves = load('waves.json');
 
 const errors = [];
 const must = (cond, msg) => { if (!cond) errors.push(msg); };
+
+// 音效：sfx.ts 里声明的每个 mp3 都必须存在于 public/audio，且有 CC0 许可说明
+const sfxSrc = readFileSync(join(root, 'src/audio/sfx.ts'), 'utf8');
+const sfxFiles = [...new Set([...sfxSrc.matchAll(/'([a-z0-9_]+\.mp3)'/g)].map((m) => m[1]))];
+must(sfxFiles.length >= 20, `音效清单应至少包含 20 个 MP3（当前 ${sfxFiles.length}）`);
+for (const f of sfxFiles) {
+  const fp = join(root, 'public/audio', f);
+  must(existsSync(fp) && statSync(fp).size > 500, `音效文件缺失或为空：${f}`);
+}
+must(existsSync(join(root, 'public/audio/LICENSE.txt')), '音效许可说明 public/audio/LICENSE.txt 缺失');
+must((readFileSync(join(root, 'public/audio/LICENSE.txt'), 'utf8') || '').includes('CC0'), '音效许可应声明 CC0');
 
 const { width, height } = layout.logicalSize;
 const pile = layout.corpsePile;

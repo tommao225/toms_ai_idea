@@ -555,10 +555,11 @@ export function updateWeapons(w: World, dt: number): void {
     wp.aimX = tgt.x;
     wp.aimY = tgt.y;
     wp.timer = wp.cdMax;
+    const m = muzzlePos(wp);
+    w.events.push({ type: 'fire', weapon: wp.id, x: m.x, y: m.y });
 
     if (wp.id === 'mortar') {
       wp.flash = 0.16;
-      const m = muzzlePos(wp);
       const cluster = wp.mods.includes('mortar_cluster');
       w.shootMortar(m.x, m.y, tgt.x, tgt.y, {
         radius: wp.radius,

@@ -408,6 +408,7 @@ export class World {
     else return false;
     wp.cd = wp.cdMax;
     wp.flash = 0.24;
+    this.events.push({ type: 'fire', weapon: wp.id, x: m.x, y: m.y, heavy: true });
     return true;
   }
 
@@ -673,7 +674,8 @@ export class World {
     this.waveLabel = def.label;
     this.actName = act.name;
     this.ruleName = act.rule.name;
-    this.waveQueue = buildWaveQueue(def, this.contractLevel);
+    // 出怪数与上一波残兵合计对齐到 10 的倍数（击杀目标为整十）
+    this.waveQueue = buildWaveQueue(def, this.contractLevel, Math.random, this.zombies.length);
     this.waveIdx = 0;
     this.waveClock = 0;
     this.waveAllAt = -1;

@@ -174,6 +174,7 @@ export interface HeavyTracer {
 export type WorldEvent =
   | { type: 'explode'; x: number; y: number; radius: number; cells: number; zombieKills: number; heavy?: boolean }
   | { type: 'hit'; x: number; y: number; kind: 'pile' | 'zombie' | 'kill' }
+  | { type: 'fire'; weapon: string; x: number; y: number; heavy?: boolean }
   | { type: 'defeat' };
 
 export type Phase = 'playing' | 'defeat' | 'victory';

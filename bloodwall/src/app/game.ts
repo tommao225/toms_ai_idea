@@ -47,6 +47,7 @@ import {
   type RunState,
 } from './run';
 import { ruleForWave } from '../world/waves';
+import { Sfx } from '../audio/sfx';
 import { overclockCost, upgradeCost } from '../world/progression';
 
 const STEP = 1 / 60;
@@ -57,6 +58,7 @@ export class Game {
   private ctx: CanvasRenderingContext2D;
   private world: World;
   private blood = new BloodSystem();
+  private sfx = new Sfx();
   private pileView = new PileView();
   private bg: HTMLCanvasElement;
   private sprites: SpriteBank;
@@ -100,6 +102,9 @@ export class Game {
       if (!document.hidden) this.last = performance.now();
     });
     window.addEventListener('keydown', (e) => this.onKey(e));
+    // 首次用户手势时解锁 AudioContext（浏览器自动播放策略）
+    window.addEventListener('pointerdown', () => this.sfx.unlock(), { capture: true, passive: true });
+    window.addEventListener('keydown', () => this.sfx.unlock(), { capture: true });
     canvas.addEventListener('pointerdown', (e) => this.onPointer(e));
     canvas.addEventListener('pointermove', (e) => this.onMove(e));
     canvas.addEventListener('pointerleave', () => {
@@ -199,6 +204,7 @@ export class Game {
     this.screen = 'settlement';
     this.hits = [];
     this.inspectUid = null;
+    this.sfx.play(victory ? 'uiVictory' : 'uiDefeat');
   }
 
   private onWaveDone(): void {
@@ -211,8 +217,10 @@ export class Game {
     if ((completed === 4 || completed === 8) && this.run) {
       prepareLoot(this.run, this.world, this.meta);
       this.screen = 'loot';
+      this.sfx.play('uiLoot');
       return;
     }
+    this.sfx.play('uiWaveClear');
     this.enterQuartermaster();
   }
 
@@ -224,6 +232,7 @@ export class Game {
       settle: this.settle,
       result: this.result,
       screen: this.screen,
+      muted: this.sfx.muted,
     };
   }
 
@@ -232,59 +241,84 @@ export class Game {
     switch (act) {
       case 'start':
         this.startRun();
+        this.sfx.play('uiStart');
         break;
       case 'meta':
         this.screen = 'meta';
+        this.sfx.play('uiClick');
         break;
       case 'title':
         this.screen = 'title';
         this.settle = null;
         this.result = null;
         saveMeta(this.meta);
+        this.sfx.play('uiBack');
         break;
       case 'contract+':
-        if (contractUnlocked(this.meta)) setContractLevel(this.meta, this.meta.contractLevel + 1);
+        if (contractUnlocked(this.meta)) {
+          setContractLevel(this.meta, this.meta.contractLevel + 1);
+          this.sfx.play('uiTick');
+        }
         break;
       case 'contract-':
-        if (contractUnlocked(this.meta)) setContractLevel(this.meta, this.meta.contractLevel - 1);
+        if (contractUnlocked(this.meta)) {
+          setContractLevel(this.meta, this.meta.contractLevel - 1);
+          this.sfx.play('uiTick');
+        }
         break;
       case 'buy': {
         const p = arg as Purchase;
-        if (buyMeta(this.meta, p)) this.flash = 0.08;
+        if (buyMeta(this.meta, p)) {
+          this.flash = 0.08;
+          this.sfx.play('uiCoin');
+        } else this.sfx.play('uiError');
         break;
       }
       case 'pick':
-        if (this.run) pickDraft(this.run, w, Number(arg));
+        if (this.run && pickDraft(this.run, w, Number(arg))) this.sfx.play('uiTick');
         break;
       case 'reroll':
-        if (this.run) rerollDraft(this.run, w, this.meta);
+        if (this.run && rerollDraft(this.run, w, this.meta)) this.sfx.play('uiReroll');
+        else this.sfx.play('uiError');
         break;
       case 'buyShop':
-        if (this.run) buyShop(this.run, w, Number(arg));
+        if (this.run && buyShop(this.run, w, Number(arg))) this.sfx.play('uiCoin');
+        else this.sfx.play('uiError');
         break;
       case 'arrange':
-        if (this.run && this.screen === 'quartermaster') toggleArrange(this.run);
-        else if (this.run && this.screen === 'playing' && w.status === 'playing') {
+        if (this.run && this.screen === 'quartermaster') {
+          toggleArrange(this.run);
+          this.sfx.play(this.run.arrangeOpen ? 'uiOpen' : 'uiClose');
+        } else if (this.run && this.screen === 'playing' && w.status === 'playing') {
           this.inspectUid = null;
           toggleArrange(this.run);
           this.paused = this.run.arrangeOpen;
+          this.sfx.play(this.run.arrangeOpen ? 'uiOpen' : 'uiClose');
         }
         break;
       case 'arrangeClose':
         if (this.run) {
           closeArrange(this.run);
           if (this.screen === 'playing') this.paused = false;
+          this.sfx.play('uiClose');
         }
         break;
       case 'deployCancel':
-        if (this.run) cancelDeploy(this.run);
+        if (this.run) {
+          cancelDeploy(this.run);
+          this.sfx.play('uiBack');
+        }
         break;
       case 'slot':
         if (this.run) {
           if (this.run.deploy) {
-            if (deploySlot(this.run, w, String(arg))) this.flash = 0.08;
+            if (deploySlot(this.run, w, String(arg))) {
+              this.flash = 0.08;
+              this.sfx.play('uiConfirm');
+            } else this.sfx.play('uiError');
           } else if (this.run.arrangeOpen) {
-            arrangeSlot(this.run, w, String(arg));
+            if (arrangeSlot(this.run, w, String(arg))) this.sfx.play('uiTick');
+            else this.sfx.play('uiError');
           }
         }
         break;
@@ -294,7 +328,8 @@ export class Game {
         if (cost !== null && w.scrap >= cost) {
           w.scrap -= cost;
           w.upgradeWeapon(id);
-        }
+          this.sfx.play('uiUpgrade');
+        } else this.sfx.play('uiError');
         break;
       }
       case 'overclock': {
@@ -303,11 +338,13 @@ export class Game {
         if (cost !== null && w.scrap >= cost) {
           w.scrap -= cost;
           w.overclockWeapon(id);
-        }
+          this.sfx.play('uiOverclock');
+        } else this.sfx.play('uiError');
         break;
       }
       case 'shopReroll':
-        if (this.run) refreshShop(this.run, w, this.meta);
+        if (this.run && refreshShop(this.run, w, this.meta)) this.sfx.play('uiReroll');
+        else this.sfx.play('uiError');
         break;
       case 'advance':
         if (this.run && draftReady(this.run) && !this.run.deploy && !this.run.arrangeOpen) {
@@ -326,16 +363,22 @@ export class Game {
           this.screen = 'playing';
           this.inspectUid = null;
           this.resetFx(true);
+          this.sfx.play('uiConfirm');
         }
         break;
       case 'loot':
-        if (this.run) selectLoot(this.run, Number(arg));
+        if (this.run && selectLoot(this.run, Number(arg))) this.sfx.play('uiTick');
         break;
       case 'lootConfirm':
         if (this.run && confirmLoot(this.run, w)) {
           this.run.loot = null;
           this.enterQuartermaster();
+          this.sfx.play('uiConfirm');
         }
+        break;
+      case 'toggleSound':
+        this.sfx.toggleMute();
+        if (!this.sfx.muted) this.sfx.play('uiClick');
         break;
       default:
         break;
@@ -399,6 +442,10 @@ export class Game {
   }
 
   private onKey(e: KeyboardEvent): void {
+    if (e.code === 'KeyM') {
+      this.sfx.toggleMute();
+      return;
+    }
     if (this.screen === 'title') {
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
@@ -585,16 +632,36 @@ export class Game {
     this.fireAt(p.x, p.y);
   }
 
+  /** 画面 x 坐标 → 立体声左右声像（-0.6 左 … +0.6 右） */
+  private panFor(x: number): number {
+    return Math.max(-0.6, Math.min(0.6, (x / geo.W - 0.5) * 1.1));
+  }
+
   private handleEvents(): void {
     for (const ev of this.world.consumeEvents()) {
       this.blood.onEvent(ev);
+      if (ev.type === 'fire') {
+        const pan = this.panFor(ev.x);
+        if (ev.weapon === 'mg') this.sfx.play('shotMg', { pan });
+        else if (ev.weapon === 'ciws') this.sfx.play('shotCiws', { pan });
+        else if (ev.weapon === 'shotgun') this.sfx.play('shotShotgun', { pan });
+        else if (ev.weapon === 'mortar') this.sfx.play('shotMortar', { pan });
+        else if (ev.weapon === 'missile') this.sfx.play('heavyMissile', { pan });
+        else if (ev.weapon === 'metalstorm') this.sfx.play('heavyMetalstorm', { pan });
+        else if (ev.weapon === 'lasercannon') this.sfx.play('heavyLasercannon', { pan });
+        continue;
+      }
       if (ev.type === 'explode') {
+        const pan = this.panFor(ev.x);
         const total = ev.cells + ev.zombieKills;
         if (ev.heavy) {
+          this.sfx.play('heavyExplode', { pan });
+          this.sfx.play('heavyExplodeLow', { pan });
           this.flash = Math.max(this.flash, 0.28);
           this.shake = Math.max(this.shake, 15);
           if (total >= 8) this.hitstop = Math.max(this.hitstop, 0.032 + Math.min(0.03, total * 0.0007));
         } else {
+          if (total > 0) this.sfx.play('mortarBoom', { pan });
           // 小规模爆炸（持续武器汇总的 1–2 只）只给轻微反馈，避免连续顿帧拖慢节奏
           const k = Math.min(1, total / 14);
           this.flash = Math.max(this.flash, 0.09 + k * 0.13);
@@ -602,12 +669,38 @@ export class Game {
           if (total >= 6) this.hitstop = Math.max(this.hitstop, 0.02 + Math.min(0.045, total * 0.0012));
         }
       } else if (ev.type === 'hit') {
-        if (ev.kind === 'kill') this.shake = Math.max(this.shake, 1.5);
+        const pan = this.panFor(ev.x);
+        if (ev.kind === 'kill') {
+          this.sfx.play('killZombie', { pan });
+          this.shake = Math.max(this.shake, 1.5);
+        } else if (ev.kind === 'zombie') {
+          this.sfx.play('hitZombie', { pan });
+        } else {
+          this.sfx.play('pileHit', { pan });
+        }
       } else if (ev.type === 'defeat') {
         this.flash = Math.max(this.flash, 0.5);
         this.shake = Math.max(this.shake, 10);
       }
     }
+  }
+
+  /** 持续武器与失守警报：按帧状态驱动（有节流），不逐 tick 发世界事件 */
+  private updateLoopSfx(): void {
+    if (this.screen !== 'playing' || this.paused) return;
+    const w = this.world;
+    for (const wp of w.weapons) {
+      if (!wp.beamOn) continue;
+      const pan = this.panFor(wp.x);
+      if (wp.id === 'flamer') this.sfx.play('shotFlamer', { pan });
+      else if (wp.id === 'laser') this.sfx.play('laserHum', { pan });
+    }
+    for (const st of w.heavyStrikes) {
+      const pan = this.panFor(st.aimX);
+      if (st.kind === 'metalstorm') this.sfx.play('shotMg', { pan, volume: 0.85, rate: 1.15 });
+      else if (st.kind === 'lasercannon') this.sfx.play('laserHum', { pan });
+    }
+    if (w.mode === 'run' && w.insideCount >= w.breachLimit) this.sfx.play('uiAlarm');
   }
 
   private update(dt: number): void {
@@ -631,6 +724,7 @@ export class Game {
       }
       this.world.update(STEP);
       this.handleEvents();
+      this.updateLoopSfx();
       this.blood.update(STEP);
       if (this.screen !== 'playing') break;
       if ((this.world.status as string) === 'defeat') {

@@ -17,6 +17,8 @@ export interface UiView {
   settle: import('../world/meta').SettlementResult | null;
   result: { victory: boolean; clearedWave: number } | null;
   screen: string;
+  /** 音效是否静音（开始页音效开关显示用） */
+  muted: boolean;
 }
 
 const FONT = '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif';
