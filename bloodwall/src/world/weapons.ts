@@ -31,7 +31,7 @@ function make(
     heavy,
     x,
     y,
-    reach: kind === 'special' ? geo.range.special : geo.range.normal,
+    reach: kind === 'special' ? geo.range.special : geo.range.normal * (d.rangeFactor ?? 1),
     minRange: id === 'mortar' ? geo.range.mortarMin : 0,
     timer: 0.15 + Math.random() * 0.1,
     cd: 0,

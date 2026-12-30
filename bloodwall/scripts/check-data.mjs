@@ -103,6 +103,17 @@ must(enemies.types.find((e) => e.id === 'climber').climbSpeed === 324, '攀墙�
 }
 
 const weaponById = Object.fromEntries(weapons.weapons.map((w) => [w.id, w]));
+// 普通武器必须各有射程：0.90（顶楼到墙外脚 670/760≈0.88 的下限）到 1.20，六种各不相同
+{
+  const expect = { mg: 1.1, shotgun: 0.92, ciws: 1, flamer: 0.9, mortar: 1.15, laser: 1.2 };
+  for (const [id, f] of Object.entries(expect)) {
+    must(weaponById[id].rangeFactor === f, `${weaponById[id].name} 的射程系数应为 ${f}`);
+  }
+  must(new Set(Object.values(expect)).size === 6, '六种普通武器的射程系数应各不相同');
+  for (const [id, f] of Object.entries(expect)) {
+    must(f >= 0.9 && f <= 1.2, `${weaponById[id].name} 的射程系数应在 0.90–1.20 内`);
+  }
+}
 // 每把武器都必须显式声明杀伤形状：单体 / 范围 / 穿透
 const killSpec = {
   mg: ['single', 'point'],

@@ -1,6 +1,6 @@
 import economy from '../../data/economy.json';
 import weaponsData from '../../data/weapons.json';
-import { weaponDefs } from './config';
+import { SLOT_COUNT, weaponDefs } from './config';
 import type { MetaSave } from './meta';
 import { getActForWave } from './waves';
 import type { World } from './world';
@@ -63,6 +63,11 @@ const weaponRoleMap: Record<string, string> = Object.fromEntries(
 
 function rngPick<T>(arr: T[], rng: () => number): T {
   return arr[Math.min(arr.length - 1, Math.floor(rng() * arr.length))];
+}
+
+/** 12 个普通武器位是否已摆满：满了以后三选一、重抽与商店不再出售任何普通武器（屋顶还有空位时绝境武器仍按原概率出） */
+function normalWeaponsFull(w: World): boolean {
+  return w.weapons.filter((x) => !x.heavy).length >= SLOT_COUNT;
 }
 
 interface ModCand {
@@ -140,7 +145,8 @@ function rollWeaponCard(
   allowHeavy = true,
 ): Card | null {
   const excl = new Set(exclude);
-  const allNormal = economy.basePool.weapons.filter((id) => !excl.has(id));
+  const full = normalWeaponsFull(w);
+  const allNormal = full ? [] : economy.basePool.weapons.filter((id) => !excl.has(id));
   const unowned = allNormal.filter((id) => !w.hasWeapon(id));
   const heavyOwned = w.weapons.filter((x) => x.heavy).length;
   const unlockedHeavy = economy.meta.weaponBlueprints
@@ -165,7 +171,8 @@ function rollWeaponCard(
     const id = rngPick(pool, rng);
     return weaponCardFor(id, w.hasWeapon(id));
   }
-  if (canHeavy) return weaponCardFor(rngPick(unlockedHeavy, rng), false);
+  // 普通武器位已满时不再补普通武器；没抽中绝境就返回空，由调用方换成改装/补给
+  if (!full && canHeavy) return weaponCardFor(rngPick(unlockedHeavy, rng), false);
   return null;
 }
 
@@ -270,9 +277,10 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
     usedIds.add(`${c.kind}:${c.id}`);
   };
 
-  // 1) 至少 1 张武器卡（有可出的武器时）；保底橙也优先在这里落实
+  // 1) 至少 1 张武器卡（有可出的武器时）；保底橙也优先在这里落实。普通位已满且没有可出的绝境武器时不再出武器卡
   const firstWeapon = rollWeaponCard(w, meta, completedWave, rng, forceOrange, usedWeapons);
   if (firstWeapon) addCard(firstWeapon);
+  else weights.weapon = 0;
 
   // 2) 其余卡按当前幕权重随机类别（同类最多 2 张），池空就换一类
   while (cards.length < economy.draft.options) {
@@ -345,9 +353,14 @@ export function makeShop(
   const usedWeapons = [...excludeWeapons];
   let firstHeavy = false;
   const weaponSlots = economy.shop.slots.filter((x) => x === 'weapon').length;
+  let extraModSlots = 0;
   for (let k = 0; k < weaponSlots; k++) {
     const wp = rollWeaponCard(w, meta, completedWave, rng, false, usedWeapons, !firstHeavy);
-    if (!wp) continue;
+    if (!wp) {
+      // 普通位已满或没有可出的武器：武器格不卖普通武器，位置改出改装，商店仍保持 4 格
+      extraModSlots++;
+      continue;
+    }
     usedWeapons.push(wp.id);
     if (wp.tier === 'orange') firstHeavy = true;
     const base = wp.tier === 'orange' ? economy.shop.priceByTier.weapon.orange : economy.shop.priceByTier.weapon.blue;
@@ -357,7 +370,7 @@ export function makeShop(
   const minPurple = completedWave > 0 && completedWave % 4 === 0;
   const weights = tierWeightsForMod(completedWave, false);
   const used: string[] = [];
-  const modSlots = economy.shop.slots.filter((x) => x === 'mod').length;
+  const modSlots = economy.shop.slots.filter((x) => x === 'mod').length + extraModSlots;
   for (let k = 0; k < modSlots; k++) {
     const avail = pool.filter((c) => !used.includes(c.modId));
     if (avail.length === 0) break;

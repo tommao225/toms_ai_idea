@@ -145,6 +145,8 @@ export interface WeaponDef {
   name: string;
   layer: string;
   slot: string;
+  /** 普通武器射程系数：实际射程 = ranges.normal × rangeFactor（各武器有远近之分） */
+  rangeFactor?: number;
   damage?: number;
   fireRate?: number;
   pellets?: number;

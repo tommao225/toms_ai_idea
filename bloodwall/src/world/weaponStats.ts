@@ -9,7 +9,8 @@ export function applyWeaponStats(wp: Weapon): void {
   const d = weaponDefs[wp.id];
   const has = (m: string): boolean => wp.mods.includes(m);
   const L = wp.level;
-  wp.reach = geo.range.normal;
+  // 普通武器有各自的射程系数（近距爆发 / 中程通用 / 远程曲射与贯穿），不再统一 6840
+  wp.reach = geo.range.normal * (d.rangeFactor ?? 1);
   wp.minRange = wp.id === 'mortar' ? geo.range.mortarMin : 0;
   wp.pierce = 1;
   wp.maxTargets = 1;
@@ -28,34 +29,34 @@ export function applyWeaponStats(wp: Weapon): void {
       wp.cdMax = 1 / ((d.fireRate ?? 12) * (L >= 3 ? 1.3 : 1));
       break;
     case 'shotgun':
-      wp.dmg = d.damage ?? 1.3;
+      wp.dmg = d.damage ?? 1.7;
       wp.cdMax = 1 / (d.fireRate ?? 1.6);
       wp.pellets = (d.pellets ?? 8) + (L >= 2 ? 2 : 0) + (has('shotgun_drum') ? 4 : 0);
       wp.knock = (d.kill.knockback ?? 108) * K * (L >= 3 ? 2 : 1) * (has('shotgun_drum') ? 1.5 : 1);
       wp.maxTargets = d.kill.maxTargets ?? 4;
       break;
     case 'ciws':
-      wp.dmg = d.damage ?? 0.6;
+      wp.dmg = d.damage ?? 0.72;
       wp.cdMax = 1 / ((d.fireRate ?? 25) * (L >= 2 ? 1.25 : 1));
-      wp.reach = geo.range.normal * (has('ciws_radar') ? 1.25 : 1);
+      wp.reach = geo.range.normal * (d.rangeFactor ?? 1) * (has('ciws_radar') ? 1.25 : 1);
       break;
     case 'flamer':
       wp.dmg = 0;
-      wp.dps = d.dps ?? 15;
+      wp.dps = d.dps ?? 16;
       wp.cdMax = 1;
       wp.burnDur = (d.kill.burnSeconds ?? 4) + (L >= 2 ? 1 : 0) + (has('flamer_pressure') ? 1 : 0);
       wp.reach =
-        geo.range.normal * (has('flamer_pressure') ? 1.3 : 1) * (L >= 3 ? 1.3 : 1);
+        geo.range.normal * (d.rangeFactor ?? 1) * (has('flamer_pressure') ? 1.2 : 1) * (L >= 3 ? 1.2 : 1);
       wp.maxTargets = d.kill.maxTargets ?? 3;
       break;
     case 'mortar':
-      wp.dmg = d.damage ?? 18;
-      wp.cdMax = (d.cooldown ?? 3) * (L >= 3 ? 0.75 : 1);
-      wp.radius = (d.kill.radius ?? 810) * K * (L >= 2 ? 1.2 : 1);
+      wp.dmg = d.damage ?? 22;
+      wp.cdMax = (d.cooldown ?? 2.8) * (L >= 3 ? 0.75 : 1);
+      wp.radius = (d.kill.radius ?? 972) * K * (L >= 2 ? 1.2 : 1);
       break;
     case 'laser':
       wp.dmg = 0;
-      wp.dps = d.dps ?? 14;
+      wp.dps = d.dps ?? 11;
       wp.cdMax = 1;
       wp.rampMax = (d.rampMax ?? 2) * (L >= 3 ? 1.5 : 1) * (has('laser_core') ? 1.5 : 1);
       wp.rampSec = (d.rampSeconds ?? 3) / (has('laser_core') ? 1.5 : 1);
