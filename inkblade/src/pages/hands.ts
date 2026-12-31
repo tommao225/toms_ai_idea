@@ -4,12 +4,16 @@ import { asset, escapeHtml } from '../lib/html';
 import type { Hand } from '../types';
 import type { PageResult } from '../router';
 
+function handFontKeys(hand: Hand): string[] {
+  return Array.isArray(hand.font) ? hand.font : [hand.font];
+}
+
 // 一张卡一套字体；庞镇那张给了两套，按句交替，用来表现「同一册里几个人各写各的」。
 function sampleHtml(hand: Hand): string {
-  const keys = Array.isArray(hand.font) ? hand.font : [hand.font];
+  const keys = handFontKeys(hand);
 
   if (keys.length === 1) {
-    return `<blockquote data-hand="${keys[0]}" style="--hand:'Hand-${keys[0]}'">${escapeHtml(hand.sample)}</blockquote>`;
+    return `<blockquote data-hand="${keys[0]}">${escapeHtml(hand.sample)}</blockquote>`;
   }
 
   const parts = hand.sample.match(/[^。！？]*[。！？]?/g)?.filter((part) => part.trim()) ?? [hand.sample];
@@ -45,7 +49,7 @@ export function handsPage(): PageResult {
           .map((hand, index) => {
             const image = handImage(hand);
             return `
-          <article class="hand-card">
+          <article class="hand-card" style="--hand:'Hand-${handFontKeys(hand)[0]}'">
             ${
               image
                 ? `<figure class="hand-visual">

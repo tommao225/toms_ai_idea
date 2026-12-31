@@ -869,7 +869,7 @@
 }
 
 .hand-card h2 {
-  font-family: var(--brush);
+  font-family: var(--hand, var(--brush));
   font-size: 20px;
   font-weight: 400;
 }
