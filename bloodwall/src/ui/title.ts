@@ -1,5 +1,6 @@
 import economy from '../../data/economy.json';
 import { pal } from '../render/palette';
+import { WAVE_COUNT } from '../world/waves';
 import { button, text, type Hit, type UiView } from './widgets';
 
 export const titleHits: Hit[] = [];
@@ -63,7 +64,7 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
   const rows: [string, string][] = [
     ['血晶', String(meta.crystals)],
     ['通关次数', String(meta.victories)],
-    ['最高通过波次', `${meta.highestWave} / 12`],
+    ['最高通过波次', `${meta.highestWave} / ${WAVE_COUNT}`],
     ['围城契约等级', unlocked ? String(meta.contractLevel) : '未解锁'],
     ['已解锁重器蓝图', `${meta.blueprints.length} / ${economy.meta.weaponBlueprints.length}`],
   ];

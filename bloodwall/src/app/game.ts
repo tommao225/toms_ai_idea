@@ -46,7 +46,7 @@ import {
   toggleArrange,
   type RunState,
 } from './run';
-import { ruleForWave } from '../world/waves';
+import { ruleForWave, WAVE_COUNT } from '../world/waves';
 import { Sfx } from '../audio/sfx';
 import { overclockCost, upgradeCost } from '../world/progression';
 
@@ -192,7 +192,7 @@ export class Game {
       this.restart();
       return;
     }
-    const clearedWave = victory ? 12 : Math.max(0, this.world.wave - 1);
+    const clearedWave = victory ? WAVE_COUNT : Math.max(0, this.world.wave - 1);
     const s = settleRun(this.meta, {
       clearedWave,
       victory,
@@ -209,12 +209,13 @@ export class Game {
 
   private onWaveDone(): void {
     const completed = this.world.wave;
-    if (completed >= 12) {
+    if (completed >= WAVE_COUNT) {
       this.world.status = 'victory';
       this.finishRun(true);
       return;
     }
-    if ((completed === 4 || completed === 8) && this.run) {
+    const lootWaves = (economy.rarity.bossLoot.waves as number[]) ?? [];
+    if (lootWaves.includes(completed) && this.run) {
       prepareLoot(this.run, this.world, this.meta);
       this.screen = 'loot';
       this.sfx.play('uiLoot');

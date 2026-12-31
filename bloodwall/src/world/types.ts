@@ -22,8 +22,12 @@ export interface Zombie {
   hitFlash: number;
   /** 燃烧剩余秒数（喷火塔点燃） */
   burn: number;
-  /** 技能冷却（喷吐者停用武器 / 母巢产仔 / 攻墙巨像砸墙） */
+  /** 主技能冷却（喷吐者停用武器 / 母巢产仔 / 攻墙巨像砸墙 / 枢机蚀械 / 本源唤山） */
   castT: number;
+  /** 副技能冷却（枢机催墙 / 本源压城） */
+  cast2T: number;
+  /** 第三技能冷却（本源蚀重器） */
+  cast3T: number;
   /** 被震爆弹减速的剩余秒数 */
   slowT: number;
   /** 是否为首领（计分与击杀统计用） */
@@ -76,6 +80,10 @@ export interface Weapon {
   yell: number;
   /** 被喷吐者腐蚀的剩余秒数（期间射速降低，不会停火） */
   suppress: number;
+  /** 当前腐蚀的射速倍率（喷吐者 0.7、尸语枢机蚀械 0.5；未腐蚀时 1） */
+  suppressFactor: number;
+  /** 被血墙本源蚀重器的剩余秒数（期间仅冷却恢复减速，不锁死发射） */
+  cdSlowT: number;
   /** 激光塔蓄热进度 0..1（越照越痛） */
   heat: number;
   /** 局内升级等级 1–3（局末清零，按类型共享） */

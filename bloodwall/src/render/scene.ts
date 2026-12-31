@@ -155,6 +155,68 @@ function drawHeavyStatus(
   ctx.restore();
 }
 
+/** 武器底座在原精灵坐标系内的实际范围（x0..x1/y0..y1），刻度铭牌贴在其中央 */
+const WEAPON_BASE: Record<string, [number, number, number, number]> = {
+  mg: [28, 62, 62, 70],
+  shotgun: [28, 66, 62, 70],
+  mortar: [20, 76, 64, 71],
+  laser: [28, 64, 63, 70],
+  ciws: [26, 62, 63, 70],
+  flamer: [28, 66, 63, 70],
+  missile: [28, 90, 86, 94],
+  metalstorm: [26, 90, 86, 94],
+  lasercannon: [26, 90, 86, 94],
+};
+
+/** 底座铭牌：L2 1 条 / L3 2 条镀金杠 + 超频>0 时的 5 格灯，整组居中贴底座 */
+export function drawWeaponTier(ctx: CanvasRenderingContext2D, wp: Weapon, left: number, top: number): void {
+  const level = Math.max(1, Math.min(3, Math.floor(wp.level)));
+  const oc = Math.max(0, Math.min(5, Math.floor(wp.overclock ?? 0)));
+  if (level <= 1 && oc <= 0) return;
+  const heavy = wp.heavy;
+  const base = WEAPON_BASE[wp.id] ?? (heavy ? [26, 90, 86, 94] : [28, 66, 62, 70]);
+  const bars = level - 1;
+  const barW = heavy ? 10 : 6;
+  const barH = heavy ? 3 : 2;
+  const barGap = 1;
+  const cell = heavy ? 5 : 4;
+  const gap = heavy ? 3 : 2;
+  const pad = 1;
+  const cellsW = oc > 0 ? 5 * cell + 4 : 0;
+  const groupW = (bars > 0 ? barW : 0) + (bars > 0 && cellsW > 0 ? gap : 0) + cellsW;
+  const plateW = groupW + pad * 2;
+  const plateH = heavy ? 8 : 6;
+  const baseCx = (base[0] + base[1]) / 2;
+  const baseCy = (base[2] + base[3]) / 2;
+  const px = left + Math.round(baseCx - plateW / 2);
+  const py = top + Math.round(baseCy - plateH / 2);
+  // 深橄榄铭牌 + 金属外框；直接覆盖底座正面，不再悬在底座两侧
+  ctx.fillStyle = pal.gunmetal[0];
+  ctx.fillRect(px - 1, py - 1, plateW + 2, plateH + 2);
+  ctx.fillStyle = pal.weapon[0];
+  ctx.fillRect(px, py, plateW, plateH);
+  let x = px + pad;
+  if (bars > 0) {
+    const barsH = bars * barH + (bars - 1) * barGap;
+    const by = py + Math.round((plateH - barsH) / 2);
+    for (let i = 0; i < bars; i++) {
+      ctx.fillStyle = level >= 3 && i === bars - 1 ? pal.brass[2] : pal.brass[1];
+      ctx.fillRect(x, by + i * (barH + barGap), barW, barH);
+    }
+    x += barW + gap;
+  }
+  if (cellsW > 0) {
+    const cy = py + Math.round((plateH - cell) / 2);
+    for (let i = 0; i < 5; i++) {
+      const cx = x + i * (cell + 1);
+      ctx.fillStyle = pal.gunmetal[0];
+      ctx.fillRect(cx - 1, cy - 1, cell + 2, cell + 2);
+      ctx.fillStyle = i < oc ? pal.brass[2] : pal.gunmetal[1];
+      ctx.fillRect(cx, cy, cell, cell);
+    }
+  }
+}
+
 function drawWeapons(ctx: CanvasRenderingContext2D, world: World, sprites: SpriteBank, t: number): void {
   for (const wp of world.weapons) {
     const sprite = sprites.weapons[wp.id];
@@ -188,6 +250,7 @@ function drawWeapons(ctx: CanvasRenderingContext2D, world: World, sprites: Sprit
     } else {
       ctx.drawImage(sprite, left, top);
     }
+    drawWeaponTier(ctx, wp, left, top);
     if (wp.flash > 0 && wp.id !== 'laser' && wp.id !== 'lasercannon') {
       const m = muzzlePos(wp);
       drawWeaponFlame(ctx, m.x + 2, m.y, wp.flash);

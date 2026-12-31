@@ -2,7 +2,7 @@ import economy from '../../data/economy.json';
 import weaponsData from '../../data/weapons.json';
 import { SLOT_COUNT, weaponDefs } from './config';
 import type { MetaSave } from './meta';
-import { getActForWave } from './waves';
+import { getActForWave, WAVE_COUNT, WAVES_PER_ACT } from './waves';
 import type { World } from './world';
 
 export type Tier = 'blue' | 'purple' | 'orange';
@@ -177,7 +177,7 @@ function rollWeaponCard(
 }
 
 function tierWeightsForMod(completedWave: number, atLeastPurple: boolean): Record<Tier, number> {
-  const act = getActForWave(Math.min(12, completedWave + 1)).act;
+  const act = getActForWave(Math.min(WAVE_COUNT, completedWave + 1)).act;
   const row = economy.rarity.modSlot.byAct.find((r) => r.act === act) ?? economy.rarity.modSlot.byAct[0];
   const w: Record<Tier, number> = { blue: row.blue, purple: row.purple, orange: row.orange };
   if (atLeastPurple) {
@@ -225,7 +225,7 @@ function rollModCard(
 
 /** 当前幕的三选一类别权重（武器位 / 改装位 / 补给位），缺省回退第一幕 */
 function kindWeightsForWave(completedWave: number): Record<CardKind, number> {
-  const act = getActForWave(Math.min(12, completedWave + 1)).act;
+  const act = getActForWave(Math.min(WAVE_COUNT, completedWave + 1)).act;
   const row = economy.draft.kindWeightsByAct.find((r) => r.act === act) ?? economy.draft.kindWeightsByAct[0];
   return { weapon: row.weapon, mod: row.mod, supply: row.supply };
 }
@@ -367,7 +367,7 @@ export function makeShop(
     items.push({ slot: 'weapon', tier: wp.tier, id: wp.id, name: wp.name, desc: wp.desc, price: Math.round(base * discount), sold: false });
   }
   const pool = modPool(w).filter((c) => !excludeMods.includes(c.modId));
-  const minPurple = completedWave > 0 && completedWave % 4 === 0;
+  const minPurple = completedWave > 0 && completedWave % WAVES_PER_ACT === 0;
   const weights = tierWeightsForMod(completedWave, false);
   const used: string[] = [];
   const modSlots = economy.shop.slots.filter((x) => x === 'mod').length + extraModSlots;

@@ -3,7 +3,7 @@ import enemiesData from '../../data/enemies.json';
 import type { EnemyKind } from './config';
 
 export interface ActRule {
-  id: 'none' | 'acid_rain' | 'hive';
+  id: 'none' | 'acid_rain' | 'hive' | 'inferno' | 'dawn';
   name: string;
   burnDpsMult: number;
   spitterIntervalMult: number;
@@ -44,6 +44,13 @@ export interface WaveCfg {
 
 const acts = wavesData.acts as unknown as ActDef[];
 export const WAVE_COUNT = acts.reduce((n, a) => n + a.waves.length, 0);
+/** 每幕波数：优先读数据源 wavesPerAct（当前 3），缺失时退回第一幕实际波数，不写死 */
+export const WAVES_PER_ACT =
+  Number.isInteger((wavesData as { wavesPerAct?: number }).wavesPerAct) && (wavesData as { wavesPerAct?: number }).wavesPerAct! > 0
+    ? (wavesData as { wavesPerAct: number }).wavesPerAct
+    : acts.length > 0
+      ? acts[0].waves.length
+      : 3;
 export const waveCfg: WaveCfg = {
   bossAtPct: wavesData.bossAtPct,
   residualCarrySec: wavesData.residualCarrySec,
@@ -57,8 +64,8 @@ export const waveCfg: WaveCfg = {
 /** 波次僵尸血量倍率：按幕抬升 + 幕内逐波微增，抵消后期武器数量与升级的膨胀 */
 export function waveHpMult(wave: number): number {
   const w = Math.max(1, wave);
-  const actIdx = Math.min(waveCfg.hpByAct.length - 1, Math.floor((w - 1) / 4));
-  const within = (w - 1) % 4;
+  const actIdx = Math.min(waveCfg.hpByAct.length - 1, Math.floor((w - 1) / WAVES_PER_ACT));
+  const within = (w - 1) % WAVES_PER_ACT;
   return (waveCfg.hpByAct[actIdx] ?? 1) + waveCfg.hpPerWaveInAct * within;
 }
 

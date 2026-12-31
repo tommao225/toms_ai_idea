@@ -1,5 +1,6 @@
 import { SLOT_COUNT, SPECIAL_SLOT_COUNT, geo } from '../world/config';
 import type { World } from '../world/world';
+import { WAVE_COUNT } from '../world/waves';
 import { pal } from '../render/palette';
 
 export interface Rect {
@@ -133,7 +134,7 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
 
   // 左：标题、波次（数字 + 波名）与计时（含幕名）；右侧紧邻「阵型」按钮（drawHud 内绘制）
   text(ctx, '血墙', 24, 29, 26, ui.text, 'left', true);
-  text(ctx, w.wave > 0 ? `${w.wave}/12 ${w.waveLabel}` : 'W0 演示', 86, 29, 13, ui.accent, 'left', false);
+  text(ctx, w.wave > 0 ? `${w.wave}/${WAVE_COUNT} ${w.waveLabel}` : 'W0 演示', 86, 29, 13, ui.accent, 'left', false);
   text(ctx, `${fmtTime(w.time)}${w.actName ? ` · ${w.actName}` : ''}`, 24, 54, 13, ui.muted, 'left', false, true);
 
   const pulse = Math.floor(t * 6) % 2 === 0;

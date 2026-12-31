@@ -44,7 +44,7 @@ export interface MortarOpts {
 }
 
 const DEMO_RULE: ActRule = { id: 'none', name: '标准', burnDpsMult: 1, spitterIntervalMult: 1, breachHoldSec: 5, note: '' };
-const BOSS_KINDS = new Set(['butcher', 'hive', 'colossus']);
+const BOSS_KINDS = new Set(['butcher', 'hive', 'colossus', 'pontifex', 'wellspring']);
 
 export class World {
   pile = new Pile();
@@ -164,9 +164,19 @@ export class World {
   private makeZombie(kind: EnemyKind, x: number): Zombie {
     const def = enemyDefs[kind];
     let castT = 0;
+    let cast2T = 0;
+    let cast3T = 0;
     if (kind === 'spitter') castT = (def.suppressEvery ?? 3.5) * this.rule.spitterIntervalMult * (0.4 + Math.random() * 0.6);
     else if (kind === 'hive') castT = def.spawnEvery ?? 5;
     else if (kind === 'colossus') castT = def.smashEvery ?? 6;
+    else if (kind === 'pontifex') {
+      castT = def.suppressTowersEvery ?? 6;
+      cast2T = def.breachEvery ?? 6;
+    } else if (kind === 'wellspring') {
+      castT = def.summonEvery ?? 5;
+      cast2T = def.breachEvery ?? 8;
+      cast3T = def.suppressHeavyEvery ?? 10;
+    }
     const waveHp = this.mode === 'run' && this.wave > 0 ? waveHpMult(this.wave) : 1;
     const hpScale = DEMO_HP * waveHp * (BOSS_KINDS.has(kind) ? this.bossHpMult : 1);
     return {
@@ -186,6 +196,8 @@ export class World {
       hitFlash: 0,
       burn: 0,
       castT,
+      cast2T,
+      cast3T,
       slowT: 0,
       boss: BOSS_KINDS.has(kind),
       wave: this.wave,
@@ -253,6 +265,15 @@ export class World {
       for (let i = 0; i < n; i++) {
         const x = Math.max(geo.wallOuterX + 60, Math.min(geo.spawnX - 40, z.x + 10 + i * 22));
         this.spawnZombie('sprinter', x);
+      }
+    } else if (z.kind === 'pontifex') {
+      // 亡语：全场普通塔蚀械（降射速、不停火，绝境武器不受影响）
+      const sec = enemyDefs.pontifex.deathSuppressSec ?? 6;
+      const factor = enemyDefs.pontifex.suppressTowersFactor ?? 0.5;
+      for (const w of this.weapons) {
+        if (w.heavy) continue;
+        w.suppress = Math.max(w.suppress, sec);
+        w.suppressFactor = factor;
       }
     }
   }
@@ -695,6 +716,8 @@ export class World {
       return;
     }
     if (this.waveAllAt < 0) this.waveAllAt = this.time;
+    // 首领是幕末考试：首领未死不得靠 12 秒残兵窗口强行结波，否则会跨波留场持续施放技能
+    if (this.zombies.some((z) => z.boss)) return;
     if (this.time - this.waveAllAt >= waveCfg.residualCarrySec) this.waveDone = true;
   }
 
@@ -952,7 +975,7 @@ export class World {
         }
       }
       if (z.kind === 'brute') z.anim += dt * 2.4;
-      else if (z.kind === 'colossus' || z.kind === 'hive' || z.kind === 'butcher') z.anim += dt * 1.8;
+      else if (z.kind === 'colossus' || z.kind === 'hive' || z.kind === 'butcher' || z.kind === 'pontifex' || z.kind === 'wellspring') z.anim += dt * 1.8;
       else z.anim += dt * (z.state === 'wallclimb' ? 5 : 4.2);
       z.frame = Math.floor(z.anim) % 4;
 
@@ -961,7 +984,7 @@ export class World {
         // 攻墙巨像：不爬尸山，走到墙边停下，每 smashEvery 秒强制 2 只行尸翻入墙内
         if (z.kind === 'colossus') {
           if (z.x > geo.wallOuterX + 36) {
-            z.x -= z.speed * dt;
+            z.x -= z.speed * (def.approachSpeedMult ?? 1) * dt;
           } else {
             z.castT -= dt;
             if (z.castT <= 0) {
@@ -972,6 +995,83 @@ export class World {
                 const nz = this.makeZombie('walker', geo.wallOuterX);
                 this.enterInside(nz, true);
                 this.zombies.push(nz);
+              }
+            }
+          }
+          continue;
+        }
+        // 尸语枢机：走到墙边停下，两套技能各自独立计时
+        // 主技能「蚀械」：每 suppressTowersEvery 秒随机 suppressTowersCount 座未受蚀普通塔（射速 −50%，不停火，不碰绝境武器）
+        // 副技能「催墙」：每 breachEvery 秒 breachCount 只疾行者翻入墙内
+        if (z.kind === 'pontifex') {
+          if (z.x > geo.wallOuterX + 120) {
+            z.x -= z.speed * (def.approachSpeedMult ?? 1) * dt;
+          } else {
+            z.castT -= dt;
+            if (z.castT <= 0) {
+              z.castT = def.suppressTowersEvery ?? 6;
+              const n = def.suppressTowersCount ?? 2;
+              const cands = this.weapons.filter((w) => !w.heavy && w.suppress <= 0);
+              for (let k = 0; k < n && k < cands.length; k++) {
+                const wp = cands[k];
+                wp.suppress = def.suppressTowersSec ?? 3;
+                wp.suppressFactor = def.suppressTowersFactor ?? 0.5;
+              }
+            }
+            z.cast2T -= dt;
+            if (z.cast2T <= 0) {
+              z.cast2T = def.breachEvery ?? 6;
+              const cnt = def.breachCount ?? 3;
+              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              for (let k = 0; k < cnt; k++) {
+                const nz = this.makeZombie('runner', geo.wallOuterX);
+                this.enterInside(nz, true);
+                this.zombies.push(nz);
+              }
+            }
+          }
+          continue;
+        }
+        // 血墙本源：走到墙边停下，三套技能各自独立计时
+        // 主技能「唤山」：召狂奔者；副技能「压城」：攀墙者翻入；第三技能「蚀重器」：只拖慢重器冷却恢复、不锁死发射
+        if (z.kind === 'wellspring') {
+          if (z.x > geo.wallOuterX + 160) {
+            z.x -= z.speed * (def.approachSpeedMult ?? 1) * dt;
+          } else {
+            z.castT -= dt;
+            if (z.castT <= 0) {
+              z.castT = def.summonEvery ?? 5;
+              const cnt = def.summonCount ?? 3;
+              const kind = (def.summonKind ?? 'sprinter') as EnemyKind;
+              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              // 从尸山右脚（而非墙脚）召出，让狂奔者沿尸山斜坡压上去
+              const footX = this.pile.footX() + 24;
+              for (let k = 0; k < cnt; k++) {
+                this.spawnZombie(kind, Math.min(geo.spawnX - 20, footX + k * 24));
+              }
+            }
+            z.cast2T -= dt;
+            if (z.cast2T <= 0) {
+              z.cast2T = def.breachEvery ?? 8;
+              const cnt = def.breachCount ?? 3;
+              const kind = (def.breachKind ?? 'climber') as EnemyKind;
+              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              for (let k = 0; k < cnt; k++) {
+                const nz = this.makeZombie(kind, geo.wallOuterX);
+                this.enterInside(nz, true);
+                this.zombies.push(nz);
+              }
+            }
+            z.cast3T -= dt;
+            if (z.cast3T <= 0) {
+              z.cast3T = def.suppressHeavyEvery ?? 10;
+              const cands = this.weapons.filter((w) => w.heavy && w.cdSlowT <= 0);
+              // 优先挑正在冷却的重器，拖慢恢复才有意义；没有则任选一座未受蚀重器
+              const cooling = cands.filter((w) => w.cd > 0);
+              const pool = cooling.length > 0 ? cooling : cands;
+              if (pool.length > 0) {
+                const wp = pool[Math.floor(Math.random() * pool.length)];
+                wp.cdSlowT = def.suppressHeavySec ?? 4;
               }
             }
           }
@@ -990,6 +1090,7 @@ export class World {
               if (cands.length > 0) {
                 const wp = cands[Math.floor(Math.random() * cands.length)];
                 wp.suppress = def.suppressSec ?? 3;
+                wp.suppressFactor = def.suppressFactor ?? 0.7;
               }
             }
           }

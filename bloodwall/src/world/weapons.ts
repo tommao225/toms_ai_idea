@@ -43,6 +43,8 @@ function make(
     pellets: d.pellets ?? 1,
     yell: 0,
     suppress: 0,
+    suppressFactor: 1,
+    cdSlowT: 0,
     heat: 0,
     level,
     overclock,
@@ -529,12 +531,18 @@ export function updateWeapons(w: World, dt: number): void {
     wp.flash = Math.max(0, wp.flash - dt);
     wp.yell = Math.max(0, wp.yell - dt);
     if (wp.heavy) {
-      wp.cd = Math.max(0, wp.cd - dt);
+      // 蚀重器：只拖慢冷却恢复，不锁死发射（已就绪的武器仍可立即开火）
+      if (wp.cdSlowT > 0) wp.cdSlowT = Math.max(0, wp.cdSlowT - dt);
+      const heavySlow = wp.cdSlowT > 0 ? (enemyDefs.wellspring.heavyCdFactor ?? 0.5) : 1;
+      wp.cd = Math.max(0, wp.cd - dt * heavySlow);
       continue;
     }
-    if (wp.suppress > 0) wp.suppress = Math.max(0, wp.suppress - dt);
-    // 被喷吐者腐蚀：只降低射速，不会停火（普通武器始终可以开火）
-    wp.timer -= dt * (wp.suppress > 0 ? (enemyDefs.spitter.suppressFactor ?? 0.7) : 1);
+    if (wp.suppress > 0) {
+      wp.suppress = Math.max(0, wp.suppress - dt);
+      if (wp.suppress === 0) wp.suppressFactor = 1;
+    }
+    // 被喷吐者/尸语枢机腐蚀：只降低射速，不会停火（普通武器始终可以开火）
+    wp.timer -= dt * (wp.suppress > 0 ? wp.suppressFactor : 1);
     if (wp.timer > 0) continue;
 
     if (wp.id === 'laser') {

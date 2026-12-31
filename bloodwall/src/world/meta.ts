@@ -120,7 +120,7 @@ export function setContractLevel(m: MetaSave, lv: number): void {
 }
 
 export interface RunSummary {
-  /** 已通过波数（0–12） */
+  /** 已通过波数（0–15） */
   clearedWave: number;
   victory: boolean;
   kills: number;
@@ -144,7 +144,10 @@ export function settleRun(m: MetaSave, s: RunSummary): SettlementResult {
   const c = economy.crystal.parts;
   const wavePart = s.clearedWave * c.perWaveCleared;
   const killPart = Math.floor(s.kills / 100) * c.per100Kills;
-  const bossPart = s.bossKills * c.perBossKill;
+  // 首领阶梯血晶：按击杀序取 perBossKill 数组对应档位（第 1–5 幕 3/5/7/10/15），超出封顶最后档
+  const tier = Array.isArray(c.perBossKill) ? (c.perBossKill as number[]) : [c.perBossKill as number];
+  let bossPart = 0;
+  for (let i = 0; i < s.bossKills; i++) bossPart += tier[Math.min(i, tier.length - 1)];
   const victoryBonus = s.victory ? c.victoryBonus : 0;
   const base = wavePart + killPart + bossPart + victoryBonus;
   const threatMult = 1 + 0.15 * m.contractLevel;
@@ -154,7 +157,9 @@ export function settleRun(m: MetaSave, s: RunSummary): SettlementResult {
   for (const ms of economy.crystal.firstTimeMilestones) {
     if (m.milestones[ms.id]) continue;
     const ok =
-      (ms.id === 'first_act1' && s.clearedWave >= 4) ||
+      (ms.id === 'first_act1' && s.clearedWave >= 3) ||
+      (ms.id === 'first_act2' && s.clearedWave >= 6) ||
+      (ms.id === 'first_act3' && s.clearedWave >= 9) ||
       (ms.id === 'first_win' && s.victory);
     if (!ok) continue;
     m.milestones[ms.id] = true;

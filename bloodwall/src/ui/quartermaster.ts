@@ -2,7 +2,7 @@ import weaponsData from '../../data/weapons.json';
 import { pal } from '../render/palette';
 import { parseSlotKey, specialSlots } from '../world/config';
 import { overclockCost, rerollPrice, shopRefreshPrice, upgradeCost, type Tier } from '../world/progression';
-import { getActForWave, waveIntel } from '../world/waves';
+import { getActForWave, waveIntel, WAVE_COUNT } from '../world/waves';
 import { button, pageBackdrop, panel, rarityFrame, text, tierColor, tierName, type Hit, type UiView } from './widgets';
 
 export function wrapLines(s: string, maxChars: number): string[] {
@@ -50,7 +50,7 @@ export function renderQuartermaster(ctx: CanvasRenderingContext2D, view: UiView)
   const act = getActForWave(next);
   const rule = act.rule;
 
-  pageBackdrop(ctx, 1920, 1080, `军需整备 · 第 ${next} / 12 波`, `废料 ${w.scrap}`);
+  pageBackdrop(ctx, 1920, 1080, `军需整备 · 第 ${next} / ${WAVE_COUNT} 波`, `废料 ${w.scrap}`);
 
   // 三栏比例：免费三选一 40% / 商店 35% / 下波情报 25%（各栏统一 106–1036 高）
   const PAD = 40;

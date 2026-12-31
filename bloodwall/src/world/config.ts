@@ -76,9 +76,33 @@ export interface EnemyDef {
   deathSpawn?: number;
   smashEvery?: number;
   smashCount?: number;
+  /** 尸语枢机蚀械：间隔 / 目标塔数 / 持续秒数 / 射速倍率（降速不停火） */
+  suppressTowersEvery?: number;
+  suppressTowersCount?: number;
+  suppressTowersSec?: number;
+  suppressTowersFactor?: number;
+  /** 尸语枢机/血墙本源催墙压城：间隔 / 翻入数量 */
+  breachEvery?: number;
+  breachCount?: number;
+  /** 血墙本源唤山：间隔 / 数量 / 召唤兵种 */
+  summonEvery?: number;
+  summonCount?: number;
+  summonKind?: string;
+  /** 血墙本源压城翻入兵种 */
+  breachKind?: string;
+  /** 血墙本源蚀重器：间隔 / 持续秒数 / 冷却恢复倍率（只减速，不锁死发射） */
+  suppressHeavyEvery?: number;
+  suppressHeavySec?: number;
+  heavyCdFactor?: number;
+  /** 尸语枢机亡语：全场普通塔蚀械秒数 */
+  deathSuppressSec?: number;
   mass: number;
   scrap: number;
   sprite: { width: number; height: number };
+  /** 仅放大视觉渲染画布，不改物理碰撞（缺省 1；首领用于拉开剪影尺寸） */
+  visualScale?: number;
+  /** 抵墙型首领的入场步速倍率（缺省 1）：让技能在波次内有足够时间生效，而非走完整条战场 */
+  approachSpeedMult?: number;
   ability?: string;
 }
 
@@ -96,7 +120,9 @@ export type EnemyKind =
   | 'spitter'
   | 'butcher'
   | 'hive'
-  | 'colossus';
+  | 'colossus'
+  | 'pontifex'
+  | 'wellspring';
 
 /** 喷火塔点燃：每秒 3 伤害，持续 4 秒（燃烧层数按武器数据接入） */
 export const BURN_DPS = 3;

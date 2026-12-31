@@ -23,9 +23,9 @@ export interface PendingDeploy {
 }
 
 export interface RunState {
-  /** 正在准备/即将迎战的波次（1–12） */
+  /** 正在准备/即将迎战的波次（1–15） */
   nextWave: number;
-  /** 上一波结束时是否触发首领战利品（第 4/8 波） */
+  /** 上一波结束时是否触发首领战利品（第 3/6/9/12 波） */
   lastBossKilled: boolean;
   picks: RunPicks;
   draft: Card[];

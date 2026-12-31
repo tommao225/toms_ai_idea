@@ -1,5 +1,6 @@
 import { pal, outline } from './palette';
-import { enemyDefs } from '../world/config';
+import { K, enemyDefs } from '../world/config';
+import { drawBossBase } from './bossSprites';
 
 export function makeCanvas(w: number, h: number): { c: HTMLCanvasElement; g: CanvasRenderingContext2D } {
   const c = document.createElement('canvas');
@@ -94,10 +95,10 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g, f) => {
       // 头上缠着褪色布带，跑动时布尾上下摆
       g.fillStyle = '#7f8a5a';
-      g.fillRect(6, 4, 8, 1);
+      g.fillRect(7, 4, 10, 1);
       g.fillStyle = '#657048';
-      g.fillRect(14, 5, 3, 1);
-      g.fillRect(16, 6, 2, 1 + (f % 2));
+      g.fillRect(17, 5, 3, 1);
+      g.fillRect(20, 6, 2, 1 + (f % 2));
     },
   },
   sprinter: {
@@ -109,12 +110,15 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g, f) => {
       // 赤红头带 + 外露肋骨
       g.fillStyle = '#b23a34';
-      g.fillRect(6, 4, 8, 1);
-      g.fillRect(4, 5, 2, 1);
-      g.fillRect(3, 6 + (f % 2), 2, 1);
+      g.fillRect(7, 4, 10, 1);
+      g.fillRect(4, 5, 3, 1);
+      g.fillRect(3, 6 + (f % 2), 3, 1);
       g.fillStyle = '#d0c6a4';
-      g.fillRect(7, 15, 4, 1);
-      g.fillRect(7, 17, 3, 1);
+      g.fillRect(8, 23, 5, 1);
+      g.fillRect(8, 26, 4, 1);
+      g.fillStyle = '#f0e4c2';
+      g.fillRect(8, 24, 1, 1);
+      g.fillRect(10, 24, 1, 1);
     },
   },
   stout: {
@@ -125,13 +129,15 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g) => {
       // 鼓起的肚子 + 皮带铜扣
       g.fillStyle = '#4a3d2c';
-      g.fillRect(6, 17, 9, 5);
+      g.fillRect(5, 25, 14, 6);
       g.fillStyle = '#665440';
-      g.fillRect(7, 17, 5, 2);
+      g.fillRect(6, 25, 8, 2);
       g.fillStyle = '#2c251c';
-      g.fillRect(6, 22, 9, 1);
+      g.fillRect(5, 31, 14, 1);
       g.fillStyle = '#c9a24a';
-      g.fillRect(9, 22, 2, 1);
+      g.fillRect(11, 31, 2, 1);
+      g.fillStyle = '#2b2f28';
+      g.fillRect(9, 33, 1, 1);
     },
   },
   brute: {
@@ -142,15 +148,20 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g) => {
       // 隆起肩背、肩甲与胸口旧伤
       g.fillStyle = '#3a3f35';
-      g.fillRect(4, 11, 11, 3);
+      g.fillRect(3, 15, 5, 4);
+      g.fillRect(16, 15, 5, 4);
       g.fillStyle = '#55604c';
-      g.fillRect(5, 11, 8, 1);
+      g.fillRect(4, 15, 4, 1);
+      g.fillRect(17, 15, 3, 1);
       g.fillStyle = '#2b2f28';
-      g.fillRect(4, 13, 3, 2);
-      g.fillRect(12, 13, 3, 2);
+      g.fillRect(3, 18, 5, 1);
+      g.fillRect(16, 18, 5, 1);
       g.fillStyle = '#7a1e27';
-      g.fillRect(8, 15, 1, 4);
-      g.fillRect(10, 16, 1, 3);
+      g.fillRect(10, 22, 1, 5);
+      g.fillRect(13, 24, 1, 4);
+      g.fillStyle = '#9b8f6a';
+      g.fillRect(9, 22, 1, 1);
+      g.fillRect(9, 26, 1, 1);
     },
   },
   climber: {
@@ -161,14 +172,15 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g, f, climb) => {
       // 攀爬背带、腰侧绳圈与前爪铁钩
       g.fillStyle = '#5a5f4a';
-      g.fillRect(5, 14, 10, 1);
-      g.fillRect(12, 14, 1, 6);
+      g.fillRect(6, 20, 11, 1);
+      g.fillRect(15, 20, 1, 8);
       g.fillStyle = '#8a6a32';
-      for (let i = 0; i < 3; i++) g.fillRect(13, 20 + i * 2, 3, 1);
+      for (let i = 0; i < 3; i++) g.fillRect(16, 27 + i * 2, 4, 1);
       g.fillStyle = '#959892';
-      const armY = climb ? 11 : 15 + (f % 2);
-      g.fillRect(0, armY, 2, 2);
+      const armY = climb ? 12 : 17 + (f % 2);
+      g.fillRect(0, armY, 3, 2);
       g.fillRect(1, armY - 2, 1, 2);
+      g.fillRect(1, armY - 4, 1, 2);
     },
   },
   spitter: {
@@ -180,79 +192,16 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     extra: (g, f) => {
       // 背上的酸囊与嘴角滴落的酸液
       g.fillStyle = '#5b6b34';
-      g.fillRect(12, 12, 4, 4);
-      g.fillRect(13, 17, 4, 4);
+      g.fillRect(15, 16, 5, 5);
+      g.fillRect(16, 22, 5, 5);
       g.fillStyle = '#a9c24a';
-      g.fillRect(13, 13, 2, 2);
-      g.fillRect(14, 18, 2, 2);
-      g.fillRect(8, 9, 2, 1 + (f % 2));
-    },
-  },
-  butcher: {
-    skin: ['#3f4136', '#555a48', '#6f745c', '#8b8f74'],
-    cloth: '#3a2a26',
-    cloth2: '#5a2a2a',
-    eye: '#f0d8a0',
-    extra: (g, f, climb) => {
-      // 染血围裙与举在身前的砍刀
-      g.fillStyle = '#5b2024';
-      g.fillRect(6, 16, 7, 8);
-      g.fillStyle = '#8f1d2b';
-      g.fillRect(7, 18, 3, 2);
-      g.fillRect(9, 21, 3, 2);
-      const armY = climb ? 11 : 15 + (f % 2);
-      g.fillStyle = '#6a6d68';
-      g.fillRect(0, armY - 8, 4, 6);
-      g.fillStyle = '#b8b8ac';
-      g.fillRect(0, armY - 8, 4, 1);
-      g.fillStyle = '#8a6a32';
-      g.fillRect(3, armY - 2, 2, 3);
-    },
-  },
-  hive: {
-    skin: ['#4a4636', '#666348', '#82805c', '#9d9a74'],
-    cloth: '#3d3a2c',
-    cloth2: '#55503c',
-    eye: '#e0c45a',
-    pants: '#2c2a22',
-    extra: (g) => {
-      // 背腹成串的尸囊
-      g.fillStyle = '#5c5a3a';
-      g.fillRect(11, 11, 5, 5);
-      g.fillRect(13, 18, 5, 5);
-      g.fillRect(9, 24, 4, 4);
-      g.fillStyle = '#b8b060';
-      g.fillRect(12, 12, 2, 2);
-      g.fillRect(14, 19, 2, 2);
-      g.fillRect(10, 25, 2, 2);
-      g.fillStyle = '#e0c45a';
-      g.fillRect(15, 15, 1, 1);
-      g.fillRect(16, 21, 1, 1);
-    },
-  },
-  colossus: {
-    skin: ['#3b3d38', '#54574d', '#707466', '#8e9282'],
-    cloth: '#3e3a32',
-    cloth2: '#56503f',
-    eye: '#e8c98a',
-    extra: (g) => {
-      // 胸甲、肩甲与缝隙里的熔光
-      g.fillStyle = '#43463f';
-      g.fillRect(3, 12, 13, 6);
-      g.fillStyle = '#6d7164';
-      g.fillRect(4, 12, 10, 1);
-      g.fillStyle = '#2b2e29';
-      g.fillRect(4, 17, 4, 1);
-      g.fillRect(10, 17, 5, 1);
-      g.fillStyle = '#e8c98a';
-      g.fillRect(8, 14, 1, 3);
-      g.fillRect(11, 13, 1, 2);
-      g.fillStyle = '#c49446';
-      g.fillRect(7, 19, 3, 1);
-      g.fillRect(11, 20, 2, 1);
-      g.fillStyle = '#565a50';
-      g.fillRect(2, 11, 5, 3);
-      g.fillRect(12, 11, 5, 3);
+      g.fillRect(16, 17, 3, 3);
+      g.fillRect(17, 23, 3, 3);
+      g.fillStyle = '#d4e27a';
+      g.fillRect(17, 18, 1, 1);
+      g.fillRect(18, 24, 1, 1);
+      g.fillStyle = '#a9c24a';
+      g.fillRect(9, 13, 2, 1 + (f % 2));
     },
   },
 };
@@ -261,78 +210,137 @@ function zombieStyle(id: string): ZombieStyle {
   return { ...BASE_STYLE, ...(ZOMBIE_STYLES[id] ?? {}) };
 }
 
-/** 20×36 站立僵尸（朝左），frame 0..3 行走，climb 时双臂上举；配色与配件由种类风格决定 */
+/** 24×43 站立僵尸（朝左），frame 0..3 行走，climb 时双臂上举；五官/肋骨/破衣/四肢都在新像素预算内 */
 function drawZombieBase(g: CanvasRenderingContext2D, frame: number, climb: boolean, st: ZombieStyle): void {
   const S = st.skin;
   const f = ((frame % 4) + 4) % 4;
-  const armY = climb ? [11, 16] : [15 + (f % 2), 19 + (f % 2)];
+  const armY = climb ? [11, 16] : [17 + (f % 2), 22 + (f % 2)];
 
+  // 头部：颅顶/颧骨/眼窝/下颌/牙列
   g.fillStyle = S[0];
-  g.fillRect(6, 3, 8, 8); // 头轮廓底
+  g.fillRect(8, 3, 9, 10);
   g.fillStyle = S[1];
-  g.fillRect(6, 3, 8, 7);
+  g.fillRect(8, 3, 8, 9);
   g.fillStyle = S[2];
-  g.fillRect(6, 3, 7, 2);
+  g.fillRect(8, 3, 7, 2);
   g.fillStyle = S[3];
-  g.fillRect(7, 4, 2, 2);
+  g.fillRect(9, 4, 2, 2);
+  g.fillRect(14, 6, 1, 2);
   g.fillStyle = S[0];
-  g.fillRect(6, 9, 8, 2);
+  g.fillRect(8, 6, 9, 1);
   g.fillStyle = st.eye;
-  g.fillRect(7, 6, 2, 1);
-  g.fillRect(11, 6, 2, 1);
+  g.fillRect(9, 7, 2, 1);
+  g.fillRect(13, 7, 2, 1);
   g.fillStyle = S[0];
-  g.fillRect(8, 8, 4, 1);
-
-  g.fillStyle = S[0];
-  g.fillRect(8, 10, 4, 2); // 颈
-  g.fillStyle = S[1];
-  g.fillRect(5, 12, 10, 12); // 驼背躯干
+  g.fillRect(9, 8, 1, 1);
+  g.fillRect(13, 8, 1, 1);
+  g.fillRect(8, 11, 9, 2);
   g.fillStyle = S[2];
-  g.fillRect(6, 12, 7, 4);
-  g.fillStyle = st.cloth;
-  g.fillRect(6, 16, 7, 7); // 破衣
-  g.fillStyle = st.cloth2;
-  g.fillRect(7, 19, 2, 3);
+  g.fillRect(8, 11, 3, 1);
+  g.fillStyle = '#d8d3a8';
+  g.fillRect(11, 12, 1, 1);
+  g.fillRect(13, 12, 1, 1);
   g.fillStyle = S[0];
-  g.fillRect(12, 17, 3, 7); // 背侧阴影
+  g.fillRect(10, 13, 4, 1);
 
+  // 颈、驼背躯干、胸肋
   g.fillStyle = S[0];
-  g.fillRect(1, armY[0] - 1, 7, 4);
+  g.fillRect(10, 13, 4, 3);
+  g.fillStyle = S[1];
+  g.fillRect(10, 14, 3, 2);
+  g.fillStyle = S[0];
+  g.fillRect(6, 16, 12, 15);
+  g.fillStyle = S[1];
+  g.fillRect(6, 16, 10, 14);
+  g.fillStyle = S[2];
+  g.fillRect(7, 16, 7, 4);
+  g.fillRect(7, 16, 4, 2);
+  g.fillStyle = S[3];
+  g.fillRect(8, 17, 3, 1);
+  g.fillStyle = S[0];
+  g.fillRect(15, 19, 3, 10);
+  g.fillStyle = S[2];
+  g.fillRect(8, 21, 1, 3);
+  g.fillRect(10, 21, 1, 3);
+  g.fillRect(12, 21, 1, 2);
+  g.fillStyle = S[0];
+  g.fillRect(8, 22, 5, 1);
+
+  // 破衣：下摆撕边、破洞与褶皱
+  g.fillStyle = st.cloth;
+  g.fillRect(7, 21, 8, 8);
+  g.fillStyle = st.cloth2;
+  g.fillRect(8, 24, 2, 4);
+  g.fillRect(12, 22, 2, 2);
+  g.fillStyle = S[1];
+  g.fillRect(11, 23, 2, 2);
+  g.fillRect(9, 27, 2, 1);
+  g.fillStyle = st.cloth;
+  g.fillRect(8, 29, 2, 1);
+  g.fillRect(12, 29, 2, 1);
+
+  // 双臂与手指
+  g.fillStyle = S[0];
+  g.fillRect(0, armY[0] - 1, 8, 4);
   g.fillRect(1, armY[1] - 1, 7, 4);
   g.fillStyle = S[1];
-  g.fillRect(2, armY[0], 6, 3);
+  g.fillRect(1, armY[0], 7, 3);
   g.fillRect(2, armY[1] + 1, 6, 3);
   g.fillStyle = S[3];
-  g.fillRect(3, armY[0], 4, 1);
+  g.fillRect(2, armY[0], 4, 1);
   g.fillRect(0, armY[0] + 1, 2, 2);
   g.fillStyle = S[2];
   g.fillRect(0, armY[1] + 2, 2, 2);
+  g.fillStyle = S[3];
+  g.fillRect(0, armY[0] + 3, 1, 1);
+  g.fillRect(0, armY[1] + 4, 1, 1);
 
+  // 双腿：裤腿、膝盖、靴子，按步态前后错开
   const strides = climb ? [[-1, 1], [1, -1], [-1, 1], [1, -1]] : [[-2, 2], [0, 0], [2, -2], [0, 0]];
   const [s1, s2] = strides[f];
   g.fillStyle = st.pants;
-  g.fillRect(7 + s1, 24, 3, 11);
-  g.fillRect(11 + s2, 24, 3, 11);
+  g.fillRect(8 + s1, 30, 4, 11);
+  g.fillRect(13 + s2, 30, 4, 11);
   g.fillStyle = S[0];
-  g.fillRect(7 + s1, 24, 1, 11);
-  g.fillRect(11 + s2, 24, 1, 11);
-  g.fillRect(6 + s1, 34, 4, 2);
-  g.fillRect(10 + s2, 34, 4, 2);
+  g.fillRect(8 + s1, 30, 1, 11);
+  g.fillRect(13 + s2, 30, 1, 11);
+  g.fillStyle = S[2];
+  g.fillRect(10 + s1, 35, 1, 2);
+  g.fillRect(15 + s2, 35, 1, 2);
+  g.fillStyle = S[0];
+  g.fillRect(7 + s1, 39, 5, 4);
+  g.fillRect(12 + s2, 39, 5, 4);
+  g.fillStyle = '#1c1815';
+  g.fillRect(7 + s1, 41, 5, 2);
+  g.fillRect(12 + s2, 41, 5, 2);
   // 种类配件画在底色之后、描边之前
   st.extra?.(g, f, climb);
 }
 
-function makeZombieSet(scale: number, st: ZombieStyle): ZombieSet {
-  const w = Math.round(20 * scale);
-  const h = Math.round(36 * scale);
+function makeZombieSet(w: number, h: number, st: ZombieStyle): ZombieSet {
   const build = (climb: boolean): HTMLCanvasElement[] => {
     const frames: HTMLCanvasElement[] = [];
     for (let f = 0; f < 4; f++) {
       const { c, g } = makeCanvas(w, h);
-      g.save();
-      g.scale(scale, scale);
-      drawZombieBase(g, f, climb, st);
-      g.restore();
+      g.imageSmoothingEnabled = false;
+      const tile = makeCanvas(24, 43);
+      drawZombieBase(tile.g, f, climb, st);
+      g.drawImage(tile.c, 0, 0, w, h);
+      addOutline(c);
+      frames.push(c);
+    }
+    return frames;
+  };
+  return { walk: build(false), climb: build(true), w, h };
+}
+
+function makeBossSet(id: string, w: number, h: number): ZombieSet {
+  const build = (climb: boolean): HTMLCanvasElement[] => {
+    const frames: HTMLCanvasElement[] = [];
+    for (let f = 0; f < 4; f++) {
+      const { c, g } = makeCanvas(w, h);
+      g.imageSmoothingEnabled = false;
+      drawBossBase(id, g, f, climb);
       addOutline(c);
       frames.push(c);
     }
@@ -395,6 +403,11 @@ function corpseHead(g: CanvasRenderingContext2D, x: number, y: number, mode: num
   g.fillStyle = Z[0];
   g.fillRect(x, y + 7, 9, 2);
   g.fillRect(x + 7, y + 2, 2, 5);
+  // 颧骨高光与下颌阴影：与活僵尸 24×43 的五官画法对齐
+  g.fillStyle = Z[3];
+  g.fillRect(x + 2, y + 3, 2, 1);
+  g.fillStyle = Z[0];
+  g.fillRect(x + 4, y + 8, 4, 1);
   // 头发（后脑 / 头顶）
   g.fillStyle = HAIR;
   if (mode === 1) {
@@ -453,6 +466,12 @@ function corpseTorso(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
   // 撕裂处露出皮肤
   g.fillStyle = Z[2];
   g.fillRect(x + 2 + ri(rng, 0, Math.max(0, sw - 5)), y + 3 + ri(rng, 0, Math.max(0, h - 7)), 2 + ri(rng, 0, 1), 2);
+  // 肋骨高光与衣服破洞：与活僵尸的胸肋/撕边对齐
+  g.fillStyle = Z[3];
+  g.fillRect(x + 4, y + 4, 1, 2);
+  g.fillRect(x + 6, y + 4, 1, 2);
+  g.fillStyle = CLOTH;
+  g.fillRect(x + sw - 1, y + 5, 1, 2);
   // 血污
   if (rng() < 0.8) {
     g.fillStyle = rng() < 0.5 ? pal.blood.dark : pal.blood.mid;
@@ -758,6 +777,10 @@ function drawWriggler2(g: CanvasRenderingContext2D, f: number): void {
   g.fillRect(hx + 1, hy + 4, 2, 2);
   g.fillStyle = pal.blood.dark;
   g.fillRect(hx + 2, hy + 7, 4, 1);
+  g.fillStyle = Z[3];
+  g.fillRect(hx + 5, hy + 3, 2, 1);
+  g.fillStyle = Z[0];
+  g.fillRect(hx + 4, hy + 8, 4, 1);
   // 往左扒地的手
   const handY = [22, 19, 15, 11][f];
   const handX = [6, 5, 5, 4][f];
@@ -1838,8 +1861,14 @@ export function createSprites(): SpriteBank {
   }
   const zombies: Record<string, ZombieSet> = {};
   for (const [id, d] of Object.entries(enemyDefs)) {
-    const scale = Math.max(0.5, Math.min(3.5, d.sprite.width / 180));
-    zombies[id] = makeZombieSet(scale, zombieStyle(id));
+    const w = Math.max(8, Math.round(d.sprite.width * K));
+    const h = Math.max(12, Math.round(d.sprite.height * K));
+    if (d.tier === 'boss') {
+      const vs = d.visualScale ?? 1;
+      zombies[id] = makeBossSet(id, Math.round(w * vs), Math.round(h * vs));
+    } else {
+      zombies[id] = makeZombieSet(w, h, zombieStyle(id));
+    }
   }
   return {
     zombies,

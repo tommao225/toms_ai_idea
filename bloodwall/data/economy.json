@@ -73,6 +73,18 @@
         "weapon": 35,
         "mod": 40,
         "supply": 25
+      },
+      {
+        "act": 4,
+        "weapon": 30,
+        "mod": 40,
+        "supply": 30
+      },
+      {
+        "act": 5,
+        "weapon": 30,
+        "mod": 35,
+        "supply": 35
       }
     ],
     "guaranteeNote": "每轮 3 张卡按当前幕的类别权重随机抽（武器/改装/补给），顺序洗牌；只要还有可出的武器就至少含 1 张武器卡；同组不重复；橙/紫保底照旧"
@@ -144,14 +156,28 @@
           "blue": 50,
           "purple": 36,
           "orange": 14
+        },
+        {
+          "act": 4,
+          "blue": 42,
+          "purple": 39,
+          "orange": 19
+        },
+        {
+          "act": 5,
+          "blue": 34,
+          "purple": 42,
+          "orange": 24
         }
       ],
       "note": "从已拥有武器对应的未装配改装中按牌面稀有度抽取；目标档位池空则降一档"
     },
     "bossLoot": {
       "waves": [
-        4,
-        8
+        3,
+        6,
+        9,
+        12
       ],
       "slots": [
         "mod",
@@ -166,7 +192,7 @@
         "tier": "blue",
         "scrap": 60
       },
-      "guarantee": "每次至少 1 张紫及以上，两张改装格不出蓝且不重复（第 12 波后直接结算，不出战利品）"
+      "guarantee": "每次至少 1 张紫及以上，两张改装格不出蓝且不重复（第 15 波后直接结算，不出战利品）"
     },
     "globalBuffs": {
       "tier": "orange",
@@ -174,8 +200,10 @@
       "dropFrom": "bossLoot",
       "chancePct": 10,
       "secondChancePct": 20,
+      "thirdChancePct": 30,
+      "fourthChancePct": 40,
       "maxPerRun": 1,
-      "note": "全局 buff 只在第 4、8 波首领战利品的橙位替换出现：第一次 10%，未出则第二次 20%；不进入三选一与商店，每局最多 1 张",
+      "note": "全局 buff 只在第 3、6、9、12 波首领战利品的橙位替换出现：依次 10%/20%/30%/40% 递增保底；不进入三选一与商店，每局最多 1 张",
       "items": []
     },
     "pity": {
@@ -212,7 +240,7 @@
     },
     "discountPerk": "shop_discount_10",
     "weightsFrom": "rarity.modSlot.byAct",
-    "actEndFloor": "第 4、8 波后的商店首个改装格至少紫（第 12 波后直接结算，无商店）；两个改装格不重复；商店不设独立保底",
+    "actEndFloor": "第 3、6、9、12 波后的商店首个改装格至少紫（第 15 波后直接结算，无商店）；两个改装格不重复；商店不设独立保底",
     "refresh": {
       "base": 30,
       "step": 15,
@@ -233,16 +261,32 @@
     "parts": {
       "perWaveCleared": 2,
       "per100Kills": 1,
-      "perBossKill": 5,
+      "perBossKill": [
+        3,
+        5,
+        7,
+        10,
+        15
+      ],
       "victoryBonus": 30
     },
-    "formula": "floor(波次×2 + floor(击杀÷100)×1 + 首领击杀×5 + 通关×30) × 围城倍率 × (1 + 血晶提纯)",
+    "formula": "floor(波次×2 + floor(击杀÷100)×1 + Σ首领阶梯血晶 + 通关×30) × 围城倍率 × (1 + 血晶提纯)；首领阶梯血晶按击杀序取 3/5/7/10/15（第 1–5 幕），首领部分每局最多 40",
     "gainBuff": "crystal_refine",
     "firstTimeMilestones": [
       {
         "id": "first_act1",
         "name": "首次通过第一幕",
         "crystal": 20
+      },
+      {
+        "id": "first_act2",
+        "name": "首次通过第二幕",
+        "crystal": 30
+      },
+      {
+        "id": "first_act3",
+        "name": "首次通过第三幕",
+        "crystal": 40
       },
       {
         "id": "first_win",

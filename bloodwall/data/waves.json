@@ -1,9 +1,9 @@
 {
-  "actCount": 3,
-  "wavesPerAct": 4,
+  "actCount": 5,
+  "wavesPerAct": 3,
   "targetMinutes": [
-    15,
-    20
+    18,
+    22
   ],
   "acts": [
     {
@@ -23,40 +23,22 @@
         {
           "wave": 2,
           "label": "疾行",
-          "spawnCount": 170,
-          "durationSec": 45,
+          "spawnCount": 180,
+          "durationSec": 42,
           "mix": {
-            "walker": 120,
-            "runner": 40,
-            "sprinter": 10
+            "walker": 128,
+            "runner": 52
           },
-          "note": "速度差：狂奔者先到，索敌与减速"
+          "note": "速度差：疾行者先到，索敌与减速"
         },
         {
           "wave": 3,
-          "label": "攀墙",
-          "spawnCount": 210,
-          "durationSec": 50,
-          "mix": {
-            "walker": 118,
-            "runner": 34,
-            "sprinter": 16,
-            "stout": 17,
-            "climber": 25
-          },
-          "note": "攀墙者不进尸山：失守条与墙内威胁；第 3 波后绝境武器进池"
-        },
-        {
-          "wave": 4,
           "label": "屠夫",
-          "spawnCount": 190,
-          "durationSec": 55,
+          "spawnCount": 200,
+          "durationSec": 40,
           "mix": {
-            "walker": 108,
-            "runner": 26,
-            "sprinter": 16,
-            "stout": 20,
-            "climber": 19,
+            "walker": 164,
+            "runner": 35,
             "butcher": 1
           },
           "note": "免疫击退：单体输出与手动绝境武器"
@@ -76,66 +58,41 @@
       "name": "第二幕·酸雨",
       "waves": [
         {
-          "wave": 5,
+          "wave": 4,
           "label": "混流",
-          "spawnCount": 260,
-          "durationSec": 50,
+          "spawnCount": 150,
+          "durationSec": 40,
           "mix": {
-            "walker": 150,
-            "runner": 40,
-            "sprinter": 20,
-            "stout": 30,
-            "climber": 20
+            "walker": 110,
+            "runner": 40
           },
-          "note": "第二幕规则生效：适应酸雨与喷吐者前的过渡"
+          "note": "第二幕规则生效：酸雨助燃，提前铺燃烧收益"
+        },
+        {
+          "wave": 5,
+          "label": "悍尸",
+          "spawnCount": 260,
+          "durationSec": 42,
+          "mix": {
+            "walker": 178,
+            "runner": 42,
+            "stout": 40
+          },
+          "note": "悍尸首次出现：血厚体大，靠持续火力与减速"
         },
         {
           "wave": 6,
-          "label": "喷吐者",
-          "spawnCount": 280,
-          "durationSec": 50,
-          "mix": {
-            "walker": 148,
-            "runner": 40,
-            "sprinter": 20,
-            "stout": 37,
-            "climber": 15,
-            "spitter": 20
-          },
-          "note": "喷吐者腐蚀普通武器（射速 -30%）：冗余、优先点杀喷吐者"
-        },
-        {
-          "wave": 7,
-          "label": "壮尸",
-          "spawnCount": 300,
-          "durationSec": 55,
-          "mix": {
-            "walker": 150,
-            "runner": 40,
-            "sprinter": 20,
-            "stout": 45,
-            "climber": 15,
-            "spitter": 10,
-            "brute": 20
-          },
-          "note": "壮尸血厚、死在墙脚会压实尸山：持续输出与清场时机"
-        },
-        {
-          "wave": 8,
           "label": "母巢",
-          "spawnCount": 310,
-          "durationSec": 60,
+          "spawnCount": 300,
+          "durationSec": 38,
           "mix": {
-            "walker": 150,
-            "runner": 40,
-            "sprinter": 25,
-            "stout": 45,
-            "climber": 15,
-            "spitter": 15,
-            "brute": 19,
+            "walker": 160,
+            "runner": 50,
+            "sprinter": 33,
+            "stout": 56,
             "hive": 1
           },
-          "note": "清群与亡语（6 只狂奔者）：范围伤害、留好绝境武器"
+          "note": "狂奔者首次出现 + 亡语（6 只狂奔者）：范围伤害、留好绝境武器"
         }
       ],
       "rule": {
@@ -152,69 +109,47 @@
       "name": "第三幕·母巢",
       "waves": [
         {
-          "wave": 9,
+          "wave": 7,
           "label": "潮涌",
-          "spawnCount": 340,
-          "durationSec": 55,
+          "spawnCount": 210,
+          "durationSec": 40,
           "mix": {
-            "walker": 170,
-            "runner": 50,
-            "sprinter": 35,
-            "stout": 50,
-            "climber": 20,
-            "spitter": 15
+            "walker": 100,
+            "runner": 35,
+            "sprinter": 30,
+            "stout": 45
           },
           "note": "第三幕规则生效：失守倒计时变短，必须靠武器守住缺口"
         },
         {
-          "wave": 10,
-          "label": "壮尸潮",
-          "spawnCount": 380,
-          "durationSec": 60,
+          "wave": 8,
+          "label": "壮尸",
+          "spawnCount": 350,
+          "durationSec": 42,
           "mix": {
             "walker": 170,
-            "runner": 50,
-            "sprinter": 35,
-            "stout": 60,
-            "climber": 20,
-            "spitter": 20,
-            "brute": 25
-          },
-          "note": "高压下的腐蚀与肉山：构筑是否成型的检查"
-        },
-        {
-          "wave": 11,
-          "label": "围城",
-          "spawnCount": 420,
-          "durationSec": 60,
-          "mix": {
-            "walker": 190,
             "runner": 55,
-            "sprinter": 40,
-            "stout": 70,
-            "climber": 30,
-            "spitter": 20,
-            "brute": 15
+            "sprinter": 50,
+            "stout": 55,
+            "brute": 20
           },
-          "note": "最厚混编：爆发窗口与资源存量，为双首领留手段"
+          "note": "壮尸首次出现：血厚、死在墙脚会压实尸山，持续输出与清场时机"
         },
         {
-          "wave": 12,
+          "wave": 9,
           "label": "攻墙巨像",
-          "spawnCount": 460,
-          "durationSec": 70,
+          "spawnCount": 400,
+          "durationSec": 38,
           "mix": {
             "walker": 200,
-            "runner": 60,
-            "sprinter": 45,
-            "stout": 80,
-            "climber": 35,
-            "spitter": 25,
-            "brute": 13,
-            "hive": 1,
+            "runner": 55,
+            "sprinter": 50,
+            "stout": 70,
+            "spitter": 20,
+            "brute": 4,
             "colossus": 1
           },
-          "note": "墙内 2 只/6 秒 + 溢出 + 双首领：综合考试"
+          "note": "喷吐者首次出现 + 墙内 2 只/6 秒 + 溢出：综合考试"
         }
       ],
       "rule": {
@@ -225,17 +160,142 @@
         "breachHoldSec": 4,
         "note": "失守判定 5→4 秒"
       }
+    },
+    {
+      "act": 4,
+      "name": "第四幕·燎原",
+      "waves": [
+        {
+          "wave": 10,
+          "label": "燎原",
+          "spawnCount": 280,
+          "durationSec": 40,
+          "mix": {
+            "walker": 145,
+            "runner": 45,
+            "sprinter": 35,
+            "stout": 35,
+            "spitter": 20
+          },
+          "note": "第四幕规则生效：燃烧翻倍 + 腐蚀更急，但墙喘回 5 秒"
+        },
+        {
+          "wave": 11,
+          "label": "攀墙",
+          "spawnCount": 450,
+          "durationSec": 42,
+          "mix": {
+            "walker": 210,
+            "runner": 60,
+            "sprinter": 45,
+            "stout": 70,
+            "climber": 30,
+            "spitter": 20,
+            "brute": 15
+          },
+          "note": "攀墙者首次出现：绕过尸山直击失守，墙内压力与分兵"
+        },
+        {
+          "wave": 12,
+          "label": "尸语枢机",
+          "spawnCount": 520,
+          "durationSec": 38,
+          "mix": {
+            "walker": 240,
+            "runner": 70,
+            "sprinter": 55,
+            "stout": 80,
+            "climber": 35,
+            "spitter": 25,
+            "brute": 14,
+            "pontifex": 1
+          },
+          "note": "蚀械 + 催墙：火力与墙内双线压制，换装或绝境武器破局"
+        }
+      ],
+      "rule": {
+        "id": "inferno",
+        "name": "燎原",
+        "burnDpsMult": 2.0,
+        "spitterIntervalMult": 0.7,
+        "breachHoldSec": 5,
+        "note": "燃烧翻倍 + 腐蚀更急，但墙喘回 5 秒"
+      }
+    },
+    {
+      "act": 5,
+      "name": "第五幕·破晓",
+      "waves": [
+        {
+          "wave": 13,
+          "label": "破晓",
+          "spawnCount": 360,
+          "durationSec": 40,
+          "mix": {
+            "walker": 200,
+            "runner": 60,
+            "sprinter": 40,
+            "stout": 40,
+            "climber": 10,
+            "spitter": 10
+          },
+          "note": "第五幕规则生效：墙到极限 3.5 秒 + 喷吐变钝，终极翻盘"
+        },
+        {
+          "wave": 14,
+          "label": "围城",
+          "spawnCount": 560,
+          "durationSec": 42,
+          "mix": {
+            "walker": 260,
+            "runner": 75,
+            "sprinter": 60,
+            "stout": 85,
+            "climber": 35,
+            "spitter": 25,
+            "brute": 20
+          },
+          "note": "最厚混编：爆发窗口与资源存量，为终幕首领留手段"
+        },
+        {
+          "wave": 15,
+          "label": "血墙本源",
+          "spawnCount": 600,
+          "durationSec": 36,
+          "mix": {
+            "walker": 280,
+            "runner": 80,
+            "sprinter": 70,
+            "stout": 90,
+            "climber": 40,
+            "spitter": 25,
+            "brute": 14,
+            "wellspring": 1
+          },
+          "note": "唤山 + 压城 + 蚀重器：三重压迫，规则化身"
+        }
+      ],
+      "rule": {
+        "id": "dawn",
+        "name": "破晓",
+        "burnDpsMult": 2.0,
+        "spitterIntervalMult": 1.3,
+        "breachHoldSec": 3.5,
+        "note": "墙到极限（3.5 秒）+ 喷吐变钝，终极翻盘"
+      }
     }
   ],
   "bossAtPct": 0.55,
   "residualCarrySec": 12,
   "hpByAct": [
     1,
-    4.0,
-    5.0
+    3.0,
+    6.0,
+    10.0,
+    16.0
   ],
-  "hpPerWaveInAct": 0.08,
-  "countPerWave": 0.08,
+  "hpPerWaveInAct": 0.12,
+  "countPerWave": 0,
   "regularWindow": [
     0,
     0.9
