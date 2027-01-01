@@ -10,7 +10,7 @@ export function renderSettlement(ctx: CanvasRenderingContext2D, view: UiView): H
   const meta = view.meta;
   if (!s || !r) return hits;
 
-  pageBackdrop(ctx, 1920, 1080, '结算', `血晶 ${meta.crystals}`);
+  pageBackdrop(ctx, 1920, 1080, '结算', `血晶 ${meta.crystals}`, true);
   const pw = 1160;
   const ph = 860;
   const x = (1920 - pw) / 2;

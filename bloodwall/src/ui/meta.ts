@@ -50,7 +50,7 @@ function buyRow(
 export function renderMetaScreen(ctx: CanvasRenderingContext2D, view: UiView): Hit[] {
   const hits: Hit[] = [];
   const m = view.meta;
-  pageHeader(ctx, 1920, '局外整备');
+  pageHeader(ctx, 1920, '局外整备', undefined, true);
   text(ctx, `血晶 ${m.crystals}`, 1548, 66, 28, pal.brass[2], 'right', true);
   button(ctx, hits, 1592, 10, 280, 112, '返回主页', 'title', undefined, { primary: true, fontSize: 28 });
 

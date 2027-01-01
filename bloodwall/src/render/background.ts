@@ -13,13 +13,120 @@ function rng(seed: number): () => number {
   };
 }
 
+/** 4×4 有序抖动矩阵（像素抖动渐变与暗角用） */
+const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+/** 天幕色阶：天顶冷暗 → 中段烟灰绿 → 地平线暖烟/余烬（全部 r≥g≥b，不引入蓝色） */
+const SKY_RAMP = ['#0e100e', '#141712', '#1a1e18', '#21241d', '#2a2921', '#342a22', '#412920', '#50291f'];
+/** 烟柱色阶：柱底被火映暖 → 柱顶灰暗 */
+const SMOKE_RAMP = ['#191410', '#221b16', '#2c221b', '#382920'];
+/** 右侧楼群的窗口火光（限黄铜琥珀与暗赭，不引入高饱和红/橙） */
+const FIRE_COLS = ['#c49446', '#e8c98a', '#9c5a2a', '#8a6a32'];
+
+function hexToRgb(hex: string): [number, number, number] {
+  return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+}
+const SKY_RGB = SKY_RAMP.map(hexToRgb);
+const SMOKE_RGB = SMOKE_RAMP.map(hexToRgb);
+
+/** 三缕从右侧火场升起的烟柱（柱底藏进楼群后面，向左上方飘散） */
+const SMOKE_PLUMES = [
+  { x: 1050, y: 952, h: 560, w0: 9, w1: 68, lean: 120 },
+  { x: 1360, y: 952, h: 460, w0: 8, w1: 56, lean: 92 },
+  { x: 1680, y: 952, h: 620, w0: 10, w1: 76, lean: 140 },
+];
+
+/**
+ * 天幕：按像素铺有序抖动渐变。上冷下暖、左冷右暖——
+ * 地平线附近靠右（尸潮方向）叠加余烬辉光与烟柱，左侧保持冷暗；
+ * 整幅天空不再是一两条硬边平涂。
+ */
+function paintSky(g: CanvasRenderingContext2D): void {
+  const W = geo.W;
+  const H = geo.groundY;
+  const img = g.createImageData(W, H);
+  const data = img.data;
+  for (let y = 0; y < H; y++) {
+    const hn = y / geo.groundY; // 0=天顶 1=地平线
+    const base = hn * hn * 2.1 + hn * 1.05;
+    const glowK = Math.exp(-(1 - hn) * 2.4);
+    const washK = 0.3 + 0.7 * hn;
+    const brow = (y & 3) * 4;
+    for (let x = 0; x < W; x++) {
+      // 右侧（威胁方）偏暖：x 从 34% 画宽起平滑升到 1
+      let rb = (x - 0.34 * geo.W) / (0.66 * geo.W);
+      rb = rb < 0 ? 0 : rb > 1 ? 1 : rb * rb * (3 - 2 * rb);
+      const v = base + glowK * (0.25 + 3.4 * rb) + washK * rb;
+      const b = (BAYER4[brow + (x & 3)] + 0.5) / 16;
+      let c = SKY_RGB[Math.max(0, Math.min(SKY_RGB.length - 1, Math.floor(v + b)))];
+      // 烟柱：柱底被火映暖、柱顶灰暗，边缘用抖动过渡
+      let dens = 0;
+      let tTop = 0;
+      for (const p of SMOKE_PLUMES) {
+        const t = (p.y - y) / p.h;
+        if (t <= 0 || t >= 1) continue;
+        const cx = p.x - p.lean * t * t;
+        const wid = p.w0 + p.w1 * t;
+        const d = (x - cx) / wid;
+        if (d < -1.5 || d > 1.5) continue;
+        const k = Math.exp(-d * d * 2.4) * (1 - t) * 1.55;
+        if (k > dens) {
+          dens = k;
+          tTop = t;
+        }
+      }
+      if (dens > 0) {
+        const th = (BAYER4[((y + 1) & 3) * 4 + ((x + 2) & 3)] + 0.5) / 16;
+        if (dens > th) {
+          const lvl = Math.max(0, Math.min(SMOKE_RGB.length - 1, Math.floor((1 - tTop) * 2.4 + dens * 1.2 + th * 0.8)));
+          c = SMOKE_RGB[lvl];
+        }
+      }
+      const o = (y * W + x) * 4;
+      data[o] = c[0];
+      data[o + 1] = c[1];
+      data[o + 2] = c[2];
+      data[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+}
+
+/** 暗角：四周向画面中心收束压暗（有序抖动分档，保留像素颗粒） */
+function applyVignette(g: CanvasRenderingContext2D): void {
+  const W = geo.W;
+  const H = geo.H;
+  const img = g.getImageData(0, 0, W, H);
+  const d = img.data;
+  const cx = W * 0.5;
+  const cy = H * 0.6;
+  const rx = W * 0.66;
+  const ry = H * 0.66;
+  const LEVELS = [1, 0.9, 0.8, 0.7, 0.6, 0.52];
+  for (let y = 0; y < H; y++) {
+    const ny = (y - cy) / ry;
+    const brow = (y & 3) * 4;
+    for (let x = 0; x < W; x++) {
+      const nx = (x - cx) / rx;
+      const dist = Math.sqrt(nx * nx + ny * ny);
+      if (dist <= 0.62) continue;
+      let s = (dist - 0.62) / (1.05 - 0.62);
+      if (s > 1) s = 1;
+      const b = (BAYER4[brow + (x & 3)] + 0.5) / 16;
+      const li = Math.min(LEVELS.length - 1, Math.floor(s * (LEVELS.length - 1) + b));
+      const f = LEVELS[li];
+      if (f >= 1) continue;
+      const o = (y * W + x) * 4;
+      d[o] = Math.round(d[o] * f);
+      d[o + 1] = Math.round(d[o + 1] * f);
+      d[o + 2] = Math.round(d[o + 2] * f);
+    }
+  }
+  g.putImageData(img, 0, 0);
+}
+
 function drawSkyline(g: CanvasRenderingContext2D, rand: () => number): void {
   const bg = pal.background;
-  // 夜空：上深下浅两段
-  g.fillStyle = bg[0];
-  g.fillRect(0, 0, geo.W, 180);
-  g.fillStyle = bg[1];
-  g.fillRect(0, 180, geo.W, geo.groundY - 180);
   // 远层剪影（更暗、更高）：给墙顶之上的夜空一点纵深
   g.fillStyle = bg[0];
   let fx = -30;
@@ -30,27 +137,49 @@ function drawSkyline(g: CanvasRenderingContext2D, rand: () => number): void {
     if (rand() < 0.4) g.fillRect(fx + Math.floor(fw * 0.38), geo.groundY - fh - 26, 4, 26);
     fx += fw + 10 + Math.floor(rand() * 38);
   }
-  // 近层楼群
+  // 近层楼群：右侧（尸潮方向）被火光映暖并有明火；左侧保持冷暗
   let x = -20;
   while (x < geo.W) {
     const bw = 34 + Math.floor(rand() * 70);
     const maxH = x < 650 ? 330 : 190;
     const bh = 40 + Math.floor(rand() * maxH);
     const top = geo.groundY - bh;
-    g.fillStyle = bg[2];
+    const rightness = Math.max(0, Math.min(1, (x - geo.W * 0.42) / (geo.W * 0.58)));
+    g.fillStyle = rightness > 0.25 ? '#29231e' : bg[2];
     g.fillRect(x, top, bw, bh);
     g.fillStyle = bg[1];
     g.fillRect(x + 3, top + 4, Math.max(2, bw - 12), 3);
     if (rand() < 0.55) {
-      g.fillStyle = bg[2];
+      g.fillStyle = rightness > 0.25 ? '#29231e' : bg[2];
       g.fillRect(x + Math.floor(rand() * (bw - 8)), top - 14 - Math.floor(rand() * 16), 5, 20);
     }
-    g.fillStyle = bg[3];
-    for (let k = 0; k < 3; k++) {
-      if (rand() < 0.5) continue;
-      const wx = x + 6 + Math.floor(rand() * Math.max(1, bw - 14));
-      const wy = top + 14 + Math.floor(rand() * Math.max(1, bh - 30));
-      g.fillRect(wx, wy, 4, 5);
+    if (rightness > 0.3 && rand() < 0.35 + rightness * 0.45) {
+      // 火场一侧：多扇暖橙黄窗 + 屋顶受火光勾边 + 偶尔的楼顶火苗
+      const lit = 3 + Math.floor(rand() * 3);
+      for (let k = 0; k < lit; k++) {
+        const wx = x + 5 + Math.floor(rand() * Math.max(1, bw - 14));
+        const wy = top + 12 + Math.floor(rand() * Math.max(1, bh - 28));
+        g.fillStyle = FIRE_COLS[Math.floor(rand() * FIRE_COLS.length)];
+        g.fillRect(wx, wy, 4, 5);
+      }
+      g.fillStyle = '#5c3524';
+      g.fillRect(x, top, bw, 2);
+      if (rand() < 0.35) {
+        const fx2 = x + 4 + Math.floor(rand() * Math.max(1, bw - 12));
+        g.fillStyle = '#c49446';
+        g.fillRect(fx2, top - 6, 5, 6);
+        g.fillStyle = '#e8c98a';
+        g.fillRect(fx2 + 1, top - 8, 3, 4);
+      }
+    } else {
+      // 冷区：稀疏几盏暖黄窗
+      for (let k = 0; k < 2; k++) {
+        if (rand() < 0.68) continue;
+        const wx = x + 6 + Math.floor(rand() * Math.max(1, bw - 14));
+        const wy = top + 14 + Math.floor(rand() * Math.max(1, bh - 30));
+        g.fillStyle = rand() < 0.5 ? '#8a6a32' : bg[3];
+        g.fillRect(wx, wy, 4, 5);
+      }
     }
     if (bh > 120 && rand() < 0.5) {
       g.fillStyle = bg[3];
@@ -58,8 +187,6 @@ function drawSkyline(g: CanvasRenderingContext2D, rand: () => number): void {
     }
     x += bw + 4 + Math.floor(rand() * 26);
   }
-  g.fillStyle = bg[2];
-  g.fillRect(0, 1000, geo.W, 56);
 }
 
 function drawGround(g: CanvasRenderingContext2D, rand: () => number): void {
@@ -67,14 +194,23 @@ function drawGround(g: CanvasRenderingContext2D, rand: () => number): void {
   const gy = geo.groundY;
   g.fillStyle = bg[2];
   g.fillRect(0, gy, geo.W, geo.H - gy);
+  // 地平线：左侧冷色、右侧受余烬微光反照偏暖
   g.fillStyle = bg[3];
-  g.fillRect(0, gy, geo.W, 2);
+  g.fillRect(0, gy, Math.round(geo.W * 0.45), 2);
+  g.fillStyle = '#3f2c21';
+  g.fillRect(Math.round(geo.W * 0.45), gy, geo.W - Math.round(geo.W * 0.45), 3);
   for (let i = 0; i < 90; i++) {
     const x = Math.floor(rand() * geo.W);
     const y = gy + 3 + Math.floor(rand() * 18);
     const w = 2 + Math.floor(rand() * 9);
     g.fillStyle = rand() < 0.5 ? bg[1] : bg[3];
     g.fillRect(x, y, w, 1 + Math.floor(rand() * 2));
+  }
+  // 右侧地面上的几点余烬/火星反光
+  for (let i = 0; i < 14; i++) {
+    const x = Math.round(geo.W * 0.5 + rand() * geo.W * 0.48);
+    g.fillStyle = rand() < 0.5 ? '#9c5a2a' : '#c49446';
+    g.fillRect(x, gy + 2 + Math.floor(rand() * 6), 1 + Math.floor(rand() * 2), 1);
   }
 }
 
@@ -123,11 +259,31 @@ function drawShelter(g: CanvasRenderingContext2D, rand: () => number): void {
   g.fillStyle = S[2];
   g.fillRect(x + 44, top + 88, 72, 2);
   g.fillRect(x + 44, top + 178, 72, 2);
+  // 棚内暖灯窗：左侧冷区的一点人气（黄铜色窗格，不引入蓝色）
+  for (const [wx, wy] of [
+    [x + 146, top + 42],
+    [x + 204, top + 42],
+  ] as const) {
+    g.fillStyle = S[2];
+    g.fillRect(wx - 3, wy - 3, 36, 42);
+    g.fillStyle = pal.brass[0];
+    g.fillRect(wx, wy, 30, 36);
+    g.fillStyle = pal.brass[1];
+    g.fillRect(wx + 3, wy + 3, 10, 13);
+    g.fillRect(wx + 17, wy + 3, 10, 13);
+    g.fillRect(wx + 3, wy + 20, 10, 13);
+    g.fillRect(wx + 17, wy + 20, 10, 13);
+    g.fillStyle = pal.background[0];
+    g.fillRect(wx + 14, wy, 2, 36);
+    g.fillRect(wx, wy + 17, 30, 2);
+  }
   // 天线
   g.fillStyle = pal.gunmetal[1];
   g.fillRect(x + w - 10, top - 92, 3, 80);
-  g.fillStyle = pal.brass[1];
+  g.fillStyle = pal.brass[2];
   g.fillRect(x + w - 13, top - 98, 9, 6);
+  g.fillStyle = pal.brass[1];
+  g.fillRect(x + w - 11, top - 96, 5, 2);
   // 屋顶重器位底座（按布局数量，空位只留底座）
   for (const slot of specialSlots) {
     const cx = slot.x;
@@ -330,11 +486,11 @@ function drawWall(g: CanvasRenderingContext2D, rand: () => number): void {
 export function buildBackground(): HTMLCanvasElement {
   const { c, g } = makeCanvas(geo.W, geo.H);
   const rand = rng(20261222);
-  g.fillStyle = pal.background[0];
-  g.fillRect(0, 0, geo.W, geo.H);
+  paintSky(g);
   drawSkyline(g, rand);
   drawGround(g, rand);
   drawShelter(g, rand);
   drawWall(g, rand);
+  applyVignette(g);
   return c;
 }

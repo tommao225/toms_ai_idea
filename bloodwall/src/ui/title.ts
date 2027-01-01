@@ -1,5 +1,6 @@
 import economy from '../../data/economy.json';
 import { pal } from '../render/palette';
+import { drawTitleEmbers, getTitleBackdrop } from '../render/titleBackdrop';
 import { WAVE_COUNT } from '../world/waves';
 import { button, text, type Hit, type UiView } from './widgets';
 
@@ -8,26 +9,10 @@ export const titleHits: Hit[] = [];
 export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] {
   const hits: Hit[] = [];
   const { meta } = view;
-  const W = 1920;
-  const H = 1080;
-
-  ctx.fillStyle = pal.background[0];
-  ctx.fillRect(0, 0, W, H);
-  // 背景：远墙与尸山剪影（纯色块，不用图片）
-  ctx.fillStyle = pal.background[1];
-  ctx.fillRect(0, 720, W, 360);
-  ctx.fillStyle = pal.background[2];
-  ctx.fillRect(0, 860, W, 220);
-  ctx.fillStyle = pal.structure[0];
-  ctx.fillRect(120, 300, 150, 600);
-  ctx.fillStyle = pal.structure[1];
-  for (let i = 0; i < 5; i++) ctx.fillRect(128, 330 + i * 112, 134, 78);
-  ctx.fillStyle = pal.blood.dark;
-  for (let i = 0; i < 16; i++) {
-    ctx.fillRect(280 + i * 34, 900 - Math.min(240, i * 15), 34, 240);
-  }
-  ctx.fillStyle = 'rgba(8,9,7,0.55)';
-  ctx.fillRect(0, 0, W, H);
+  // 主视觉（一次性缓存）：天幕、燃烧的楼群、高墙、45° 尸山、尸群与首领剪影，左侧已压暗幕
+  ctx.drawImage(getTitleBackdrop(), 0, 0);
+  // 余烬火星微动态（约 26 个像素点，逐帧轻量绘制）
+  drawTitleEmbers(ctx, performance.now());
 
   // 标题
   ctx.fillStyle = pal.blood.mid;

@@ -1,4 +1,5 @@
 import { pal } from '../render/palette';
+import { getPageBackdrop } from '../render/pageBackdrop';
 import type { Tier } from '../world/progression';
 
 export interface Hit {
@@ -236,10 +237,14 @@ export function bar(ctx: CanvasRenderingContext2D, x: number, y: number, w: numb
   ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
 }
 
-/** 页面通用底板 */
-export function pageBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number, title: string, subtitle?: string): void {
-  ctx.fillStyle = pal.background[0];
-  ctx.fillRect(0, 0, w, h);
+/** 页面通用底板；ambient=true 时用局外轻底板（底部远景剪影 + 极淡余烬）代替纯色 */
+export function pageBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number, title: string, subtitle?: string, ambient = false): void {
+  if (ambient) {
+    ctx.drawImage(getPageBackdrop(), 0, 0);
+  } else {
+    ctx.fillStyle = pal.background[0];
+    ctx.fillRect(0, 0, w, h);
+  }
   ctx.fillStyle = 'rgba(18,19,16,0.92)';
   ctx.fillRect(0, 0, w, 86);
   ctx.fillStyle = pal.brass[1];
@@ -248,10 +253,14 @@ export function pageBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number
   if (subtitle) text(ctx, subtitle, w - 48, 44, 16, pal.ui.muted, 'right');
 }
 
-/** 大页头（手机触控页面用）：高 132，标题 44px，右侧可放副标题 */
-export function pageHeader(ctx: CanvasRenderingContext2D, w: number, title: string, subtitle?: string): void {
-  ctx.fillStyle = pal.background[0];
-  ctx.fillRect(0, 0, w, 1080);
+/** 大页头（手机触控页面用）：高 132，标题 44px，右侧可放副标题；ambient=true 时用局外轻底板 */
+export function pageHeader(ctx: CanvasRenderingContext2D, w: number, title: string, subtitle?: string, ambient = false): void {
+  if (ambient) {
+    ctx.drawImage(getPageBackdrop(), 0, 0);
+  } else {
+    ctx.fillStyle = pal.background[0];
+    ctx.fillRect(0, 0, w, 1080);
+  }
   ctx.fillStyle = 'rgba(18,19,16,0.92)';
   ctx.fillRect(0, 0, w, 132);
   ctx.fillStyle = pal.brass[1];
