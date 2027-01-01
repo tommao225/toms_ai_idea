@@ -58,6 +58,33 @@ export const overclockDef = {
   maxStacks: economy.upgrade.overclock.maxStacks as number,
 } as const;
 
+export interface BoostDef {
+  id: string;
+  name: string;
+  tier: 'purple' | 'orange';
+  desc: string;
+}
+
+/** 后备强化池：武器位与改装池抽空后使用（单一事实源 economy.boosts） */
+const boostsRaw = (economy as unknown as {
+  boosts: {
+    items: BoostDef[];
+    damagePctPerStack: number;
+    heavyCdPctPerStack: number;
+    heavyCdMaxStacks: number;
+    heavyCdMinMult: number;
+    shopPriceByTier: Record<string, number>;
+  };
+}).boosts;
+export const boostDefs: BoostDef[] = boostsRaw.items;
+export const boostCfg = {
+  damagePctPerStack: boostsRaw.damagePctPerStack,
+  heavyCdPctPerStack: boostsRaw.heavyCdPctPerStack,
+  heavyCdMaxStacks: boostsRaw.heavyCdMaxStacks,
+  heavyCdMinMult: boostsRaw.heavyCdMinMult,
+  shopPriceByTier: boostsRaw.shopPriceByTier,
+} as const;
+
 export interface EnemyDef {
   id: string;
   name: string;

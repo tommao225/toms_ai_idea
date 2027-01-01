@@ -11,6 +11,7 @@ const CARD_GAP = 32;
 const CARD_Y = 250;
 
 function tagFor(card: Card, mode: RewardMode): string {
+  if (card.kind === 'boost') return '后备强化';
   if (mode === 'boss') return card.kind === 'mod' ? '改装' : '补给包';
   return card.kind === 'weapon' ? '武器位' : card.kind === 'mod' ? '改装位' : '补给位';
 }

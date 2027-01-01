@@ -266,6 +266,18 @@ const rarity = economy.rarity;
   const rf = economy.shop.refresh;
   must(Boolean(rf) && rf.base > 0 && rf.step > 0, '商店刷新应可花废料（首刷 + 递增）');
   for (const [slot, map] of Object.entries(sp)) for (const t of Object.keys(map)) must(tierIds.includes(t), `商店 ${slot} 引用了未知稀有度 ${t}`);
+  // 后备强化池：满配后波次奖励 / 首领战利品 / 商店的兜底，必须有至少 3 张可重复拿的卡，且数值合法
+  const bo = economy.boosts;
+  must(bo && Array.isArray(bo.items) && bo.items.length >= 3, '后备强化池至少需要 3 张卡（保证满配后三选一仍有得选）');
+  const unbounded = bo.items.filter((x) => x.id !== 'heavy_cooldown');
+  must(unbounded.length >= 3, '后备强化池除有层数上限的卡外，至少还要有 3 张可无限重复的卡');
+  for (const b of bo.items) {
+    must(typeof b.id === 'string' && typeof b.name === 'string' && typeof b.desc === 'string', '后备强化卡缺少 id/名称/说明');
+    must(['purple', 'orange'].includes(b.tier), `后备强化 ${b.name} 的稀有度应为紫或橙`);
+  }
+  must(bo.damagePctPerStack > 0 && bo.damagePctPerStack <= 20, '军械精研每层增伤应在合理区间');
+  must(bo.heavyCdPctPerStack > 0 && bo.heavyCdMaxStacks >= 1 && bo.heavyCdMinMult > 0 && bo.heavyCdMinMult < 1, '极速整备的冷却参数应合法（有下限，不会归零）');
+  must(bo.shopPriceByTier && bo.shopPriceByTier.purple > 0 && bo.shopPriceByTier.orange > bo.shopPriceByTier.purple, '后备强化在商店的售价应随稀有度递增');
 }
 
 must(!economy.carryItems || Object.keys(economy.carryItems).length === 0, '城墙清算移除后不应再有封存毁灭等带出道具');

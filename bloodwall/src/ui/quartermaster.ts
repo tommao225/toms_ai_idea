@@ -38,7 +38,7 @@ function drawShop(ctx: CanvasRenderingContext2D, hits: Hit[], view: UiView, run:
     ctx.fillStyle = item.sold ? pal.structure[0] : tierColor(item.tier);
     ctx.fillRect(ROW_X, y, 8, 122);
     rarityFrame(ctx, ROW_X, y, ROW_W, 122, item.tier, { dim: item.sold });
-    const slotName = item.slot === 'weapon' ? '武器' : '改装';
+    const slotName = item.slot === 'weapon' ? '武器' : item.slot === 'boost' ? '后备强化' : '改装';
     text(ctx, `${slotName} · ${tierName(item.tier)}`, ROW_X + 44, y + 34, 20, item.sold ? pal.ui.muted : tierColor(item.tier), 'left', true);
     text(ctx, item.name, ROW_X + 44, y + 70, 30, item.sold ? '#6c6a60' : pal.ui.text, 'left', true);
     text(ctx, wrapLines(item.desc, 48)[0] ?? '', ROW_X + 44, y + 102, 22, item.sold ? '#5d5c54' : pal.ui.muted);

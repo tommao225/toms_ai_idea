@@ -1,12 +1,13 @@
 import economy from '../../data/economy.json';
 import weaponsData from '../../data/weapons.json';
-import { SLOT_COUNT, weaponDefs } from './config';
+import { SLOT_COUNT, boostCfg, boostDefs, weaponDefs, type BoostDef } from './config';
 import type { MetaSave } from './meta';
 import { getActForWave, WAVE_COUNT, WAVES_PER_ACT } from './waves';
 import type { World } from './world';
 
 export type Tier = 'blue' | 'purple' | 'orange';
-export type CardKind = 'weapon' | 'mod' | 'supply';
+export type CardKind = 'weapon' | 'mod' | 'supply' | 'boost';
+type WeightKind = 'weapon' | 'mod' | 'supply';
 
 export interface Card {
   kind: CardKind;
@@ -18,7 +19,7 @@ export interface Card {
 }
 
 export interface ShopItem {
-  slot: 'weapon' | 'mod';
+  slot: 'weapon' | 'mod' | 'boost';
   tier: Tier;
   id: string;
   name: string;
@@ -128,6 +129,27 @@ function weaponCardFor(id: string, dup: boolean): Card {
   };
 }
 
+function boostCard(def: BoostDef): Card {
+  return { kind: 'boost', tier: def.tier, id: def.id, name: def.name, desc: def.desc };
+}
+
+/** 强化是否还能被抽到：极速整备有层数上限，其余三张可一直叠加/重复拿 */
+function boostAvailable(w: World, def: BoostDef): boolean {
+  if (def.id === 'heavy_cooldown') return w.heavyCdStacks < boostCfg.heavyCdMaxStacks;
+  return true;
+}
+
+/** 从后备强化池取一张未用过的（可选优先橙卡以满足橙保底） */
+function pickBoostDef(w: World, used: string[], rng: () => number, preferOrange = false): BoostDef | null {
+  const pool = boostDefs.filter((d) => boostAvailable(w, d) && !used.includes(d.id));
+  if (pool.length === 0) return null;
+  if (preferOrange) {
+    const orange = pool.filter((d) => d.tier === 'orange');
+    if (orange.length) return rngPick(orange, rng);
+  }
+  return rngPick(pool, rng);
+}
+
 /**
  * 抽一张武器卡：
  * - 普通武器可重复（未拥有优先，已拥有也能再出一座同名塔把 12 个武器位放满）；
@@ -224,14 +246,14 @@ function rollModCard(
 }
 
 /** 当前幕的三选一类别权重（武器位 / 改装位 / 补给位），缺省回退第一幕 */
-function kindWeightsForWave(completedWave: number): Record<CardKind, number> {
+function kindWeightsForWave(completedWave: number): Record<WeightKind, number> {
   const act = getActForWave(Math.min(WAVE_COUNT, completedWave + 1)).act;
   const row = economy.draft.kindWeightsByAct.find((r) => r.act === act) ?? economy.draft.kindWeightsByAct[0];
   return { weapon: row.weapon, mod: row.mod, supply: row.supply };
 }
 
-function rollKind(weights: Record<CardKind, number>, counts: Record<CardKind, number>, rng: () => number): CardKind {
-  const kinds: CardKind[] = ['weapon', 'mod', 'supply'];
+function rollKind(weights: Record<WeightKind, number>, counts: Record<WeightKind, number>, rng: () => number): WeightKind {
+  const kinds: WeightKind[] = ['weapon', 'mod', 'supply'];
   const pool = kinds.map((k) => ({ k, w: counts[k] < 2 ? weights[k] : 0 })).filter((x) => x.w > 0);
   if (pool.length === 0) return 'supply';
   const total = pool.reduce((n, x) => n + x.w, 0);
@@ -264,7 +286,7 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
   const minPurple = picks.allBlueStreak >= economy.rarity.pity.purple.afterAllBlueDrafts;
   const weights = kindWeightsForWave(completedWave);
   const cards: Card[] = [];
-  const counts: Record<CardKind, number> = { weapon: 0, mod: 0, supply: 0 };
+  const counts: Record<WeightKind, number> = { weapon: 0, mod: 0, supply: 0 };
   const usedIds = new Set<string>();
   const usedMods: string[] = [];
   const usedWeapons: string[] = [];
@@ -273,7 +295,7 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
     if (c.kind === 'weapon') usedWeapons.push(c.id);
     if (c.kind === 'mod') usedMods.push(c.id);
     cards.push(c);
-    counts[c.kind]++;
+    if (c.kind !== 'boost') counts[c.kind]++;
     usedIds.add(`${c.kind}:${c.id}`);
   };
 
@@ -288,7 +310,7 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
       (c) => (c.tier === 'purple' || c.tier === 'orange') && !usedMods.includes(c.modId),
     );
     const needPurple = minPurple && hasPurplePool && !cards.some((c) => c.tier === 'purple' || c.tier === 'orange');
-    let kind: CardKind = needPurple ? 'mod' : rollKind(weights, counts, rng);
+    let kind: WeightKind = needPurple ? 'mod' : rollKind(weights, counts, rng);
     let card: Card | null = null;
     for (let attempt = 0; attempt < 3 && !card; attempt++) {
       if (kind === 'weapon') card = rollWeaponCard(w, meta, completedWave, rng, false, usedWeapons);
@@ -308,6 +330,18 @@ export function makeDraft(w: World, picks: RunPicks, meta: MetaSave, completedWa
     if (orangeMod && swapAt >= 0) cards[swapAt] = modCard(orangeMod);
   }
 
+  // 3.5) 武器位已满且改装池抽空：把原本会退化成废料的补给卡换成后备强化卡（可重复强化，永不枯竭）
+  if (normalWeaponsFull(w) && modPool(w).length === 0) {
+    const usedBoosts: string[] = [];
+    for (let i = 0; i < cards.length; i++) {
+      if (cards[i].kind !== 'supply') continue;
+      const def = pickBoostDef(w, usedBoosts, rng, forceOrange && !cards.some((c) => c.tier === 'orange'));
+      if (!def) break;
+      usedBoosts.push(def.id);
+      cards[i] = boostCard(def);
+    }
+  }
+
   shuffle(cards, rng);
   const nonOrange = cards.filter((c) => c.tier !== 'orange').length;
   picks.orangeSince = cards.some((c) => c.tier === 'orange') ? 0 : picks.orangeSince + nonOrange;
@@ -322,6 +356,7 @@ export function applyCard(w: World, card: Card, slotKey?: string): void {
     if (slotKey) w.deployWeapon(card.id, slotKey);
     else w.grantWeapon(card.id);
   } else if (card.kind === 'mod') w.addWeaponMod(card.forWeapon ?? '', card.id);
+  else if (card.kind === 'boost') w.applyBoost(card.id);
   else if (card.kind === 'supply') {
     if (card.id === 'scrap') w.scrap += 40;
     else if (card.id === 'scrap_big') w.scrap += 70;
@@ -390,15 +425,26 @@ export function makeShop(
       sold: false,
     });
   }
+  // 武器与改装都不够填满 4 格时，空位用后备强化补齐（满配后商店也不空）
+  const usedBoosts: string[] = [];
+  const offers = economy.shop.offers ?? 4;
+  while (items.length < offers) {
+    const def = pickBoostDef(w, usedBoosts, rng);
+    if (!def) break;
+    usedBoosts.push(def.id);
+    const base = boostCfg.shopPriceByTier[def.tier] ?? 90;
+    items.push({ slot: 'boost', tier: def.tier, id: def.id, name: def.name, desc: def.desc, price: Math.round(base * discount), sold: false });
+  }
   return items;
 }
 
 export function buyShopItem(w: World, item: ShopItem): boolean {
   if (item.sold || w.scrap < item.price) return false;
+  if (item.slot === 'boost' && !w.applyBoost(item.id)) return false;
   w.scrap -= item.price;
   item.sold = true;
   if (item.slot === 'weapon') w.grantWeapon(item.id);
-  else w.addWeaponMod(item.forWeapon ?? '', item.id);
+  else if (item.slot === 'mod') w.addWeaponMod(item.forWeapon ?? '', item.id);
   return true;
 }
 
@@ -424,8 +470,15 @@ export function makeBossLoot(w: World, picks: RunPicks, meta: MetaSave, rng: () 
     const orange = pool.find((c) => c.tier === 'orange' && c.modId !== first?.modId);
     if (orange) second = orange;
   }
-  cards.push(first ? modCard(first) : supplyCard(rng));
-  cards.push(second ? modCard(second) : supplyCard(rng));
+  const usedBoosts: string[] = [];
+  const nextBoost = (): Card => {
+    const def = pickBoostDef(w, usedBoosts, rng, forceOrange);
+    if (!def) return supplyCard(rng);
+    usedBoosts.push(def.id);
+    return boostCard(def);
+  };
+  cards.push(first ? modCard(first) : nextBoost());
+  cards.push(second ? modCard(second) : nextBoost());
   cards.push({
     kind: 'supply',
     tier: 'blue',

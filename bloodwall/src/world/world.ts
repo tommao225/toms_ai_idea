@@ -2,6 +2,7 @@ import {
   BURN_DPS,
   DEMO_HP,
   K,
+  boostCfg,
   overclockDef,
   enemyClimbSpeed,
   enemyDefs,
@@ -80,6 +81,10 @@ export class World {
   bossHpMult = 1;
   breachHoldBonusSec = 0;
   emergencySealUsed = false;
+  /** 后备强化池累计：全武器伤害层数、绝境冷却层数、应急封堵充能次数 */
+  armoryStacks = 0;
+  heavyCdStacks = 0;
+  sealCharges = 0;
   /** 波次驱动状态 */
   wave = 0;
   waveLabel = '';
@@ -134,6 +139,38 @@ export class World {
 
   get breachLimit(): number {
     return geo.breachCount;
+  }
+
+  /** 后备强化「军械精研」的全局伤害倍率（1 + 层数 × 每层百分比） */
+  get damageMult(): number {
+    return 1 + (boostCfg.damagePctPerStack / 100) * this.armoryStacks;
+  }
+
+  /** 后备强化「极速整备」的绝境武器冷却倍率（有下限，不会归零） */
+  get heavyCdMult(): number {
+    return Math.max(boostCfg.heavyCdMinMult, 1 - (boostCfg.heavyCdPctPerStack / 100) * this.heavyCdStacks);
+  }
+
+  /** 应用一张后备强化卡（波次奖励 / 首领战利品 / 商店共用）；失败返回 false */
+  applyBoost(id: string): boolean {
+    if (id === 'armory_damage') {
+      this.armoryStacks += 1;
+      return true;
+    }
+    if (id === 'heavy_cooldown') {
+      if (this.heavyCdStacks >= boostCfg.heavyCdMaxStacks) return false;
+      this.heavyCdStacks += 1;
+      return true;
+    }
+    if (id === 'heavy_charge') {
+      for (const wp of this.weapons) if (wp.heavy) wp.cd = 0;
+      return true;
+    }
+    if (id === 'seal_charge') {
+      this.sealCharges += 1;
+      return true;
+    }
+    return false;
   }
 
   get breachHold(): number {
@@ -297,7 +334,7 @@ export class World {
   /** silent 只静音未致命的命中血花（持续伤害防刷屏）；击杀永远在目标位置推 hit kill */
   hitZombie(z: Zombie, dmg: number, silent = false): void {
     if (!this.zombies.includes(z)) return;
-    z.hp -= dmg;
+    z.hp -= dmg * this.damageMult;
     z.hitFlash = Math.max(z.hitFlash, 0.1);
     if (!silent) this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'zombie' });
     if (z.hp <= 0) this.killZombie(z);
@@ -310,7 +347,7 @@ export class World {
   hurtPileUnit(u: PileUnit, dmg: number, silent = false): boolean {
     if (u.cells <= 0 || u.hp <= 0) return false;
     const pos = this.pile.unitCenter(u) ?? { x: geo.wallOuterX, y: geo.groundY };
-    u.hp -= dmg;
+    u.hp -= dmg * this.damageMult;
     u.hitFlash = Math.max(u.hitFlash, 0.1);
     if (u.hp > 0) {
       if (!silent) this.events.push({ type: 'hit', x: pos.x, y: pos.y, kind: 'pile' });
@@ -372,10 +409,11 @@ export class World {
   private blastAll(x: number, y: number, radius: number, dmg: number): { cells: number; zombieKills: number } {
     let zombieKills = 0;
     let cells = 0;
+    const scaled = dmg * this.damageMult;
     for (const z of [...this.zombies]) {
       if (!this.zombies.includes(z)) continue;
       if (Math.hypot(z.x - x, z.y - 18 - y) > radius + 8) continue;
-      z.hp -= dmg;
+      z.hp -= scaled;
       z.hitFlash = Math.max(z.hitFlash, 0.12);
       if (z.hp <= 0) {
         this.killZombie(z);
@@ -386,7 +424,7 @@ export class World {
     let changed = false;
     for (const u of units) {
       if (u.cells <= 0 || u.hp <= 0) continue;
-      u.hp -= dmg;
+      u.hp -= scaled;
       u.hitFlash = Math.max(u.hitFlash, 0.12);
       if (u.hp > 0) continue;
       const pos = this.pile.unitCenter(u) ?? { x, y };
@@ -475,7 +513,7 @@ export class World {
     else if (wp.id === 'metalstorm') this.startMetalstorm(wp, m, ax, ay);
     else if (wp.id === 'lasercannon') this.startLasercannon(wp, m, ax, ay);
     else return false;
-    wp.cd = wp.cdMax;
+    wp.cd = wp.cdMax * this.heavyCdMult;
     wp.flash = 0.24;
     this.events.push({ type: 'fire', weapon: wp.id, x: m.x, y: m.y, heavy: true });
     return true;
@@ -1104,7 +1142,7 @@ export class World {
       const slow = z.slowT > 0 && (z.state === 'climb' || z.state === 'wallclimb') ? 0.5 : 1;
       if (z.burn > 0) {
         z.burn = Math.max(0, z.burn - dt);
-        z.hp -= BURN_DPS * this.rule.burnDpsMult * dt;
+        z.hp -= BURN_DPS * this.rule.burnDpsMult * this.damageMult * dt;
         if (z.hp <= 0) {
           this.killZombie(z);
           continue;
@@ -1378,16 +1416,24 @@ export class World {
     }
   }
 
+  /** 应急封堵：清空墙内僵尸并重置失守计时（局外暗牌与局内强化共用） */
+  private clearInside(): void {
+    for (const z of [...this.zombies]) {
+      if (z.state === 'inside') this.removeZombie(z);
+    }
+    this.breachTimer = 0;
+  }
+
   private updateBreach(dt: number): void {
     if (this.insideCount >= this.breachLimit) {
       this.breachTimer += dt;
       if (this.breachTimer >= this.breachHold) {
         if (this.perks.has('emergency_seal') && !this.emergencySealUsed) {
           this.emergencySealUsed = true;
-          for (const z of [...this.zombies]) {
-            if (z.state === 'inside') this.removeZombie(z);
-          }
-          this.breachTimer = 0;
+          this.clearInside();
+        } else if (this.sealCharges > 0) {
+          this.sealCharges -= 1;
+          this.clearInside();
         } else {
           this.status = 'defeat';
           this.events.push({ type: 'defeat' });

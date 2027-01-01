@@ -219,6 +219,43 @@
       "noDuplicateNote": "同一组三选一不出重复物品；已拥有的武器、改装不再进入池"
     }
   },
+  "boosts": {
+    "note": "武器位与改装池抽空后的后备奖励池：波次奖励、首领战利品与军需商店通用；仅在对应池确实无货时启用",
+    "items": [
+      {
+        "id": "armory_damage",
+        "name": "军械精研",
+        "tier": "purple",
+        "desc": "本局所有武器伤害 +6%（可多次叠加）"
+      },
+      {
+        "id": "heavy_cooldown",
+        "name": "极速整备",
+        "tier": "purple",
+        "desc": "本局绝境武器冷却 -10%（最多 5 层）"
+      },
+      {
+        "id": "heavy_charge",
+        "name": "绝境预充",
+        "tier": "purple",
+        "desc": "立即完成全部绝境武器装填"
+      },
+      {
+        "id": "seal_charge",
+        "name": "应急封堵",
+        "tier": "orange",
+        "desc": "获得 1 次应急封堵：失守判定时清空墙内僵尸并重置计时"
+      }
+    ],
+    "damagePctPerStack": 6,
+    "heavyCdPctPerStack": 10,
+    "heavyCdMaxStacks": 5,
+    "heavyCdMinMult": 0.5,
+    "shopPriceByTier": {
+      "purple": 90,
+      "orange": 130
+    }
+  },
   "shop": {
     "offers": 4,
     "slots": [
