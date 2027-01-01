@@ -1,5 +1,6 @@
-import { enemyDefs, geo, muzzleOffset, normalSlots, specialSlots, weaponDefs, weaponRadius } from './config';
+import { enemyDefs, geo, isBigZombie, muzzleOffset, normalSlots, specialSlots, weaponDefs, weaponRadius } from './config';
 import { K } from './config';
+import type { PileUnit } from './pile';
 import type { Weapon, WeaponKind, Zombie } from './types';
 import type { World } from './world';
 import { applyWeaponStats } from './weaponStats';
@@ -127,6 +128,7 @@ export function inWeaponRange(wp: Weapon, x: number, y: number): boolean {
  * - 正沿墙面上爬（state=wallclimb）：再 +150 分，马上翻入墙内；
  * - 在尸山坡面向上爬（state=climb）：+20 分，更接近山顶溢出；
  * - 已翻入墙内（state=inside）：+220 分，直接计入失守倒计时。
+ * - 首领：+120 分（高于普通潮，仍低于翻墙/墙内威胁），让首领不会在残局里排在最后被无限拖延。
  */
 export function threatScore(z: Zombie): number {
   const base = enemyDefs.walker?.speed ?? 360;
@@ -135,6 +137,7 @@ export function threatScore(z: Zombie): number {
   if (z.state === 'wallclimb') score += 150;
   else if (z.state === 'climb') score += 20;
   if (z.state === 'inside') score += 220;
+  if (z.boss) score += 120;
   return score;
 }
 
@@ -143,6 +146,16 @@ interface Target {
   y: number;
   col?: number;
   z?: Zombie;
+  /** 尸山里的某个个体（与活动僵尸共用同一套伤害结算） */
+  unit?: PileUnit;
+}
+
+/** 某列尸山顶上的个体作为目标（没有则 null） */
+function pileTargetAt(w: World, col: number, jitter = 0): Target | null {
+  const unit = w.pile.topUnit(col);
+  if (!unit) return null;
+  const c = w.pile.topCenter(col);
+  return { x: c.x + jitter, y: c.y, unit, col };
 }
 
 /**
@@ -168,12 +181,12 @@ export function pickTarget(w: World, wp: Weapon): Target | null {
   }
   if (best) return { x: best.x, y: best.y - 18, z: best };
 
-  // 射程内没有僵尸：削射程内最高的几列尸山表层（削顶）
+  // 射程内没有僵尸：削射程内最高的几列尸山表层（按列顶个体结算，种类血量各自计算）
   const cols: number[] = [];
   for (let i = 0; i < geo.maxCols; i++) {
-    if (w.pile.heights[i] <= 0) continue;
+    if (w.pile.heights[i] <= 0 || !w.pile.topUnit(i)) continue;
     const cx = w.pile.columnX(i);
-    const cy = w.pile.topY(i) + 8;
+    const cy = w.pile.topCenter(i).y;
     if (!inWeaponRange(wp, cx, cy)) continue;
     cols.push(i);
   }
@@ -181,17 +194,14 @@ export function pickTarget(w: World, wp: Weapon): Target | null {
   cols.sort((a, b) => w.pile.heights[b] - w.pile.heights[a]);
   const pool = cols.slice(0, Math.min(5, cols.length));
   const col = pool[Math.floor(Math.random() * pool.length)];
-  return {
-    x: w.pile.columnX(col) + (Math.random() - 0.5) * 14,
-    y: w.pile.topY(col) + 8,
-    col,
-  };
+  return pileTargetAt(w, col, (Math.random() - 0.5) * 14);
 }
 
-/** 杀伤形状内的一个命中目标：移动中的僵尸，或尸山的一列 */
+/** 杀伤形状内的一个命中目标：移动中的僵尸，或尸山里的个体 */
 interface Hit {
   proj: number;
   z?: Zombie;
+  unit?: PileUnit;
   col?: number;
 }
 
@@ -289,10 +299,18 @@ function coneTargets(w: World, wp: Weapon, aimX: number, aimY: number, halfAngle
   for (let c = 0; c < geo.maxCols; c++) {
     if (w.pile.heights[c] <= 0) continue;
     const proj = columnInConeProj(m.x, m.y, ux, uy, tan, wp.reach, w.pile.columnX(c), w.pile.topY(c), geo.groundY);
-    if (proj >= 0) hits.push({ col: c, proj });
+    if (proj < 0) continue;
+    const unit = w.pile.topUnit(c);
+    if (unit) hits.push({ unit, col: c, proj });
   }
   hits.sort((a, b) => a.proj - b.proj);
-  return hits;
+  const seen = new Set<PileUnit>();
+  return hits.filter((h) => {
+    if (!h.unit) return true;
+    if (seen.has(h.unit)) return false;
+    seen.add(h.unit);
+    return true;
+  });
 }
 
 /** 直线贯穿查询：沿瞄准方向的光束带内 zombies 与尸山列按距离排序（同一把尺子量两类目标） */
@@ -315,10 +333,18 @@ function lineTargets(w: World, wp: Weapon, aimX: number, aimY: number, halfWidth
   for (let c = 0; c < geo.maxCols; c++) {
     if (w.pile.heights[c] <= 0) continue;
     const proj = columnInLineProj(m.x, m.y, ux, uy, halfWidth, wp.reach, w.pile.columnX(c), w.pile.topY(c), geo.groundY);
-    if (proj >= 0) hits.push({ col: c, proj });
+    if (proj < 0) continue;
+    const unit = w.pile.topUnit(c);
+    if (unit) hits.push({ unit, col: c, proj });
   }
   hits.sort((a, b) => a.proj - b.proj);
-  return hits;
+  const seen = new Set<PileUnit>();
+  return hits.filter((h) => {
+    if (!h.unit) return true;
+    if (seen.has(h.unit)) return false;
+    seen.add(h.unit);
+    return true;
+  });
 }
 
 /** 射程内按威胁评分从高到低（同分取更近）的 n 只僵尸（可排除某只），供双联/穿甲等追加目标使用 */
@@ -338,9 +364,9 @@ function nearestZombies(w: World, wp: Weapon, n: number, exclude?: Zombie): Zomb
 function highestCols(w: World, wp: Weapon, n: number, skip: number[] = []): number[] {
   const cols: number[] = [];
   for (let i = 0; i < geo.maxCols; i++) {
-    if (skip.includes(i) || w.pile.heights[i] <= 0) continue;
+    if (skip.includes(i) || w.pile.heights[i] <= 0 || !w.pile.topUnit(i)) continue;
     const cx = w.pile.columnX(i);
-    const cy = w.pile.topY(i) + 8;
+    const cy = w.pile.topCenter(i).y;
     if (!inWeaponRange(wp, cx, cy)) continue;
     cols.push(i);
   }
@@ -369,9 +395,9 @@ function updateLaser(w: World, wp: Weapon): void {
   const pierce = wp.pierce;
   const apply = (h: Hit, amount: number) => {
     if (h.z) w.hitZombie(h.z, amount);
-    else if (h.col !== undefined) {
-      w.damagePile(h.col, amount);
-      if (wp.mods.includes('laser_split')) w.ignitePile(h.col, 1);
+    else if (h.unit) {
+      w.hurtPileUnit(h.unit, amount);
+      if (wp.mods.includes('laser_split') && h.col !== undefined) w.ignitePile(h.col, 1);
     }
   };
   if (hits.length > 0) {
@@ -380,8 +406,9 @@ function updateLaser(w: World, wp: Weapon): void {
     if (wp.mods.includes('laser_split')) {
       for (const h of hits.slice(pierce, pierce + 2)) apply(h, dmg * 0.65);
     }
-  } else if (tgt.col !== undefined) {
-    w.damagePile(tgt.col, dmg);
+  } else if (tgt.unit) {
+    w.hurtPileUnit(tgt.unit, dmg);
+    if (wp.mods.includes('laser_split') && tgt.col !== undefined) w.ignitePile(tgt.col, 1);
   }
 }
 
@@ -406,13 +433,15 @@ function updateFlamer(w: World, wp: Weapon): void {
     if (h.z) {
       w.hitZombie(h.z, tick);
       h.z.burn = Math.max(h.z.burn, burn);
-    } else if (h.col !== undefined) {
-      w.damagePile(h.col, tick);
-      w.ignitePile(h.col, burn);
-      if (dragon || white) w.ignitePile(h.col, burn);
-      if (white) {
-        if (h.col > 0) w.ignitePile(h.col - 1, burn * 0.5);
-        if (h.col + 1 < geo.maxCols) w.ignitePile(h.col + 1, burn * 0.5);
+    } else if (h.unit) {
+      w.hurtPileUnit(h.unit, tick);
+      if (h.col !== undefined) {
+        w.ignitePile(h.col, burn);
+        if (dragon || white) w.ignitePile(h.col, burn);
+        if (white) {
+          if (h.col > 0) w.ignitePile(h.col - 1, burn * 0.5);
+          if (h.col + 1 < geo.maxCols) w.ignitePile(h.col + 1, burn * 0.5);
+        }
       }
     }
   }
@@ -432,14 +461,14 @@ function fireShotgun(w: World, wp: Weapon, tgt: Target): void {
     }
   };
   if (slug) {
-    // 独头弹：穿透 3 只并击退 2 格，不溅射
+    // 独头弹：穿透 3 个个体并击退 2 格，不溅射
     const hits = lineTargets(w, wp, tgt.x, tgt.y, 30);
     for (const h of hits.slice(0, 3)) {
       if (h.z) {
         w.hitZombie(h.z, total);
         push(h.z, geo.cell * 2);
-      } else if (h.col !== undefined) {
-        w.damagePile(h.col, total);
+      } else if (h.unit) {
+        w.hurtPileUnit(h.unit, total);
       }
     }
     return;
@@ -452,9 +481,9 @@ function fireShotgun(w: World, wp: Weapon, tgt: Target): void {
     if (h.z) {
       w.hitZombie(h.z, dmg);
       push(h.z, wp.knock);
-    } else if (h.col !== undefined) {
-      w.damagePile(h.col, dmg);
-      if (dragon) w.ignitePile(h.col, 4);
+    } else if (h.unit) {
+      w.hurtPileUnit(h.unit, dmg);
+      if (dragon && h.col !== undefined) w.ignitePile(h.col, 4);
     }
   });
 }
@@ -463,36 +492,35 @@ function fireMg(w: World, wp: Weapon, tgt: Target): void {
   wp.flash = 0.07;
   wp.yell = 0.05;
   const dmg = wp.dmg;
+  const incendiary = wp.mods.includes('mg_incendiary');
   const hit = (t: Target, amount: number) => {
     if (t.z) {
       w.hitZombie(t.z, amount);
-      if (wp.mods.includes('mg_incendiary') && Math.random() < 0.3) t.z.burn = Math.max(t.z.burn, 4);
-    } else if (t.col !== undefined) {
-      w.damagePile(t.col, amount);
-      if (wp.mods.includes('mg_incendiary') && Math.random() < 0.3) w.ignitePile(t.col, 4);
+      if (incendiary && Math.random() < 0.3) t.z.burn = Math.max(t.z.burn, 4);
+    } else if (t.unit) {
+      w.hurtPileUnit(t.unit, amount);
+      if (incendiary && Math.random() < 0.3 && t.col !== undefined) w.ignitePile(t.col, 4);
     }
   };
   hit(tgt, dmg);
+  const hitExtraCol = (c: number | undefined) => {
+    if (c === undefined) return;
+    const t = pileTargetAt(w, c);
+    if (t) hit(t, dmg);
+  };
   if (wp.mods.includes('mg_twin')) {
     if (tgt.z) {
       const z2 = nearestZombies(w, wp, 1, tgt.z)[0];
       if (z2) hit({ x: z2.x, y: z2.y - 18, z: z2 }, dmg);
-      else if (tgt.col !== undefined) {
-        const c = highestCols(w, wp, 1, [tgt.col])[0];
-        if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
-      }
     } else if (tgt.col !== undefined) {
-      const c = highestCols(w, wp, 1, [tgt.col])[0];
-      if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
+      hitExtraCol(highestCols(w, wp, 1, [tgt.col])[0]);
     }
   }
   if (wp.mods.includes('mg_ap')) {
     if (tgt.z) {
       for (const z2 of nearestZombies(w, wp, 2, tgt.z)) hit({ x: z2.x, y: z2.y - 18, z: z2 }, dmg);
     } else if (tgt.col !== undefined) {
-      for (const c of highestCols(w, wp, 2, [tgt.col])) {
-        hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, dmg);
-      }
+      for (const c of highestCols(w, wp, 2, [tgt.col])) hitExtraCol(c);
     }
   }
 }
@@ -504,10 +532,13 @@ function fireCiws(w: World, wp: Weapon, tgt: Target): void {
     if (t.z) {
       let d = amount;
       if (wp.level >= 3 && (t.z.kind === 'climber' || t.z.state === 'inside')) d *= 2;
-      if (wp.mods.includes('ciws_du') && (t.z.kind === 'brute' || t.z.kind === 'butcher' || t.z.kind === 'hive' || t.z.kind === 'colossus')) d *= 1.5;
+      if (wp.mods.includes('ciws_du') && isBigZombie(t.z.kind)) d *= 1.5;
       w.hitZombie(t.z, d);
-    } else if (t.col !== undefined) {
-      w.damagePile(t.col, wp.level >= 3 ? amount * 2 : amount);
+    } else if (t.unit) {
+      let d = amount;
+      if (wp.level >= 3 && t.unit.kind === 'climber') d *= 2;
+      if (wp.mods.includes('ciws_du') && isBigZombie(t.unit.kind)) d *= 1.5;
+      w.hurtPileUnit(t.unit, d);
     }
   };
   hit(tgt, wp.dmg);
@@ -515,13 +546,12 @@ function fireCiws(w: World, wp: Weapon, tgt: Target): void {
     if (tgt.z) {
       const z2 = nearestZombies(w, wp, 1, tgt.z)[0];
       if (z2) hit({ x: z2.x, y: z2.y - 18, z: z2 }, wp.dmg);
-      else if (tgt.col !== undefined) {
-        const c = highestCols(w, wp, 1, [tgt.col])[0];
-        if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, wp.dmg);
-      }
     } else if (tgt.col !== undefined) {
       const c = highestCols(w, wp, 1, [tgt.col])[0];
-      if (c !== undefined) hit({ x: w.pile.columnX(c), y: w.pile.topY(c), col: c }, wp.dmg);
+      if (c !== undefined) {
+        const t2 = pileTargetAt(w, c);
+        if (t2) hit(t2, wp.dmg);
+      }
     }
   }
 }

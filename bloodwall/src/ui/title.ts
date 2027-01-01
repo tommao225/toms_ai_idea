@@ -36,23 +36,29 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
   text(ctx, 'BLOODWALL', 164, 310, 26, pal.brass[2], 'left', true);
   text(ctx, '2D像素肉鸽塔防', 164, 356, 22, pal.ui.muted);
 
-  // 主按钮
-  button(ctx, hits, 164, 590, 380, 70, '开始游戏', 'start', undefined, { primary: true });
-  button(ctx, hits, 164, 678, 380, 58, '局外整备', 'meta');
+  // 主按钮：开始游戏与局外整备统一尺寸（加宽到 420，给围城契约的 −/+ 与文字留出间距）
+  const BTN_X = 164;
+  const BTN_W = 420;
+  button(ctx, hits, BTN_X, 560, BTN_W, 112, '开始游戏', 'start', undefined, { primary: true, fontSize: 30 });
+  button(ctx, hits, BTN_X, 686, BTN_W, 112, '局外整备', 'meta', undefined, { fontSize: 30 });
 
-  // 围城契约（首次通关后解锁，默认 0 级、最高 5 级）
+  // 围城契约（首次通关后解锁，默认 0 级、最高 5 级）：− 左边框与 + 右边框分别对齐主按钮的左右边框
   const unlocked = meta.victories > 0;
   const maxContract = economy.meta.contracts.maxLevel;
   if (unlocked) {
-    button(ctx, hits, 164, 766, 48, 44, '−', 'contract-', undefined, { small: true, disabled: meta.contractLevel <= 0 });
-    text(ctx, `围城契约 Lv.${meta.contractLevel} / ${maxContract}`, 372, 788, 20, pal.brass[2], 'center', true);
-    button(ctx, hits, 532, 766, 48, 44, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= maxContract });
+    const side = 88;
+    button(ctx, hits, BTN_X, 824, side, side, '−', 'contract-', undefined, { small: true, disabled: meta.contractLevel <= 0, fontSize: 32 });
+    text(ctx, `围城契约 Lv.${meta.contractLevel} / ${maxContract}`, BTN_X + BTN_W / 2, 868, 22, pal.brass[2], 'center', true);
+    button(ctx, hits, BTN_X + BTN_W - side, 824, side, side, '+', 'contract+', undefined, { small: true, disabled: meta.contractLevel >= maxContract, fontSize: 32 });
   } else {
-    text(ctx, '围城契约 · 首次通关解锁', 164, 788, 16, pal.ui.muted);
+    text(ctx, '围城契约 · 首次通关解锁', BTN_X, 868, 18, pal.ui.muted);
   }
 
-  // 音效开关（M 键同样可切换）
-  button(ctx, hits, 164, 900, 200, 44, view.muted ? '音效：关' : '音效：开', 'toggleSound', undefined, { small: true });
+  // 音效开关：右下角图标按钮（扬声器 / 静音扬声器），M 键同样可切换
+  const Sx = 1760;
+  const Sy = 920;
+  button(ctx, hits, Sx, Sy, 112, 112, '', 'toggleSound', undefined, {});
+  drawSoundIcon(ctx, Sx + 56, Sy + 56, view.muted);
 
   // 右侧存档摘要
   ctx.fillStyle = 'rgba(18,19,16,0.9)';
@@ -76,4 +82,37 @@ export function renderTitle(ctx: CanvasRenderingContext2D, view: UiView): Hit[] 
     ctx.fillRect(1212, y + 24, 556, 1);
   });
   return hits;
+}
+
+/** 音效图标：开启=扬声器 + 两道声波；静音=扬声器 + 叉号（常见网页静音图标） */
+function drawSoundIcon(ctx: CanvasRenderingContext2D, cx: number, cy: number, muted: boolean): void {
+  const col = muted ? pal.ui.muted : pal.ui.text;
+  ctx.fillStyle = col;
+  ctx.fillRect(cx - 24, cy - 8, 11, 16);
+  ctx.beginPath();
+  ctx.moveTo(cx - 13, cy - 8);
+  ctx.lineTo(cx + 2, cy - 20);
+  ctx.lineTo(cx + 2, cy + 20);
+  ctx.lineTo(cx - 13, cy + 8);
+  ctx.closePath();
+  ctx.fill();
+  if (!muted) {
+    ctx.strokeStyle = pal.brass[2];
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx + 2, cy, 15, -Math.PI / 4, Math.PI / 4);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + 2, cy, 27, -Math.PI / 4, Math.PI / 4);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx + 12, cy - 11);
+    ctx.lineTo(cx + 30, cy + 11);
+    ctx.moveTo(cx + 30, cy - 11);
+    ctx.lineTo(cx + 12, cy + 11);
+    ctx.stroke();
+  }
 }

@@ -7,6 +7,7 @@ import {
   enemyDefs,
   enemySpeed,
   geo,
+  isBigZombie,
   normalDeployOrder,
   normalSlots,
   parseSlotKey,
@@ -15,8 +16,9 @@ import {
   weaponDefs,
 } from './config';
 import { Pile } from './pile';
+import type { PileUnit } from './pile';
 import type { EnemyKind } from './config';
-import type { BlastFx, HeavyStrike, HeavyTracer, Phase, Projectile, WorldEvent, Zombie, Debris } from './types';
+import type { BlastFx, CastFx, HeavyStrike, HeavyTracer, Phase, Projectile, WorldEvent, Zombie, Debris } from './types';
 import { createHeavy, createNormal, createWeapons, muzzlePos, updateWeapons } from './weapons';
 import { weaponRadius } from './config';
 import type { Weapon } from './types';
@@ -59,6 +61,8 @@ export class World {
   heavyTracers: HeavyTracer[] = [];
   /** 导弹落点 / 迫击炮落点的爆炸冲击环，纯视觉 */
   blasts: BlastFx[] = [];
+  /** 首领施法起手特效（只看表现，不参与伤害） */
+  bossFx: CastFx[] = [];
   events: WorldEvent[] = [];
 
   time = 0;
@@ -161,7 +165,7 @@ export class World {
 
   // ---------- 生成 ----------
 
-  private makeZombie(kind: EnemyKind, x: number): Zombie {
+  private makeZombie(kind: EnemyKind, x: number, counted = true): Zombie {
     const def = enemyDefs[kind];
     let castT = 0;
     let cast2T = 0;
@@ -201,11 +205,15 @@ export class World {
       slowT: 0,
       boss: BOSS_KINDS.has(kind),
       wave: this.wave,
+      counted,
+      castAnim: 0,
+      castKind: '',
+      castDur: 0,
     };
   }
 
-  spawnZombie(kind: EnemyKind, x = geo.spawnX): void {
-    this.zombies.push(this.makeZombie(kind, x + (Math.random() - 0.5) * 12));
+  spawnZombie(kind: EnemyKind, x = geo.spawnX, counted = true): void {
+    this.zombies.push(this.makeZombie(kind, x + (Math.random() - 0.5) * 12, counted));
   }
 
   private spawnOne(): void {
@@ -246,7 +254,7 @@ export class World {
     this.removeZombie(z);
     this.kills++;
     this.scrap += z.scrap;
-    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave) this.waveKills++;
+    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave && z.counted) this.waveKills++;
     if (z.boss) {
       this.bossKills++;
       this.bossKilledThisWave = true;
@@ -258,13 +266,15 @@ export class World {
   /** 死亡时触发的特性：壮尸死在尸山脚附近时原地补 4 格尸山；母巢死亡释放 6 只狂奔者 */
   private onZombieDeath(z: Zombie): void {
     if (z.kind === 'brute') {
-      if (z.x <= this.pile.footX() + geo.cell * 0.75) this.pile.addMass(4);
+      // 壮尸倒在尸山脚：尸体本身并入尸山（保留种类，血量按尸块折算），不是凭空 4 个白板格
+      if (z.x <= this.pile.footX() + geo.cell * 0.75) {
+        this.pile.addCorpse('brute', Math.max(1, z.maxHp * 0.3), z.maxHp, 4);
+      }
     } else if (z.kind === 'hive') {
       const n = enemyDefs.hive.deathSpawn ?? 6;
-      if (this.mode === 'run' && this.wave > 0) this.waveTotal += n;
       for (let i = 0; i < n; i++) {
         const x = Math.max(geo.wallOuterX + 60, Math.min(geo.spawnX - 40, z.x + 10 + i * 22));
-        this.spawnZombie('sprinter', x);
+        this.spawnZombie('sprinter', x, false);
       }
     } else if (z.kind === 'pontifex') {
       // 亡语：全场普通塔蚀械（降射速、不停火，绝境武器不受影响）
@@ -293,22 +303,45 @@ export class World {
     if (z.hp <= 0) this.killZombie(z);
   }
 
-  /** silent 只静音没削掉格子的轻命中（持续伤害防刷屏）；削掉格子时总在该列实际位置推 hit kill */
+  /**
+   * 尸山里的个体吃伤害：血量、种类与废料都跟移动中那只僵尸保持同一套规则。
+   * 打死的是「一只僵尸」，不是一格抽象尸体；溅落位置在该个体当前所在格。
+   */
+  hurtPileUnit(u: PileUnit, dmg: number, silent = false): boolean {
+    if (u.cells <= 0 || u.hp <= 0) return false;
+    const pos = this.pile.unitCenter(u) ?? { x: geo.wallOuterX, y: geo.groundY };
+    u.hp -= dmg;
+    u.hitFlash = Math.max(u.hitFlash, 0.1);
+    if (u.hp > 0) {
+      if (!silent) this.events.push({ type: 'hit', x: pos.x, y: pos.y, kind: 'pile' });
+      return false;
+    }
+    this.pile.removeUnit(u);
+    this.pile.reorganize();
+    this.kills++;
+    this.scrap += u.scrap;
+    this.events.push({ type: 'hit', x: pos.x, y: pos.y, kind: 'kill' });
+    // 被削下来的尸体从坡面滚落，给武器削顶一点实感
+    const lx = Math.min(geo.W - 30, pos.x + 26 + Math.random() * 54);
+    const ly = Math.min(geo.groundY - 4, this.pile.surfaceY(lx) - 4);
+    this.pushDebris(pos.x + (Math.random() - 0.5) * 10, pos.y - 6, lx, ly);
+    return true;
+  }
+
+  /** silent 只静音未致死的命中提示；击杀永远推 hit kill */
   damagePile(col: number, dmg: number, silent = false): void {
-    if (this.pile.heights[col] === 0) return;
-    const x = this.pile.columnX(col);
-    const y = this.pile.topY(col) + 8;
-    const popped = this.pile.damageTop(col, dmg);
-    if (!silent || popped > 0) this.events.push({ type: 'hit', x, y, kind: popped > 0 ? 'kill' : 'pile' });
-    if (popped > 0) {
-      this.kills += popped;
-      this.scrap += popped;
-      // 被削下来的尸体从坡面滚落，给武器削顶一点实感
-      const n = Math.min(popped, 2);
-      for (let k = 0; k < n; k++) {
-        const lx = Math.min(geo.W - 30, x + 26 + Math.random() * 54);
-        const ly = Math.min(geo.groundY - 4, this.pile.surfaceY(lx) - 4);
-        this.pushDebris(x + (Math.random() - 0.5) * 10, y - 6, lx, ly);
+    const u = this.pile.topUnit(col);
+    if (!u) return;
+    this.hurtPileUnit(u, dmg, silent);
+  }
+
+  /** 尸山个体受击闪光衰减 */
+  private updatePileUnits(dt: number): void {
+    for (let c = 0; c < geo.maxCols; c++) {
+      const arr = this.pile.columns[c];
+      for (let i = 0; i < arr.length; i++) {
+        const u = arr[i];
+        if (u.hitFlash > 0) u.hitFlash = Math.max(0, u.hitFlash - dt);
       }
     }
   }
@@ -332,28 +365,43 @@ export class World {
     });
   }
 
-  damageZombiesArea(x: number, y: number, radius: number, dmg: number): number {
-    let killed = 0;
+  /**
+   * 范围爆炸：对圆内每个「个体」结算一次（活动僵尸与尸山个体使用同一套距离与伤害）。
+   * 尸山不再按抽象格算血量，也不会出现同一只多格尸个体被重复命中。
+   */
+  private blastAll(x: number, y: number, radius: number, dmg: number): { cells: number; zombieKills: number } {
+    let zombieKills = 0;
+    let cells = 0;
     for (const z of [...this.zombies]) {
+      if (!this.zombies.includes(z)) continue;
       if (Math.hypot(z.x - x, z.y - 18 - y) > radius + 8) continue;
       z.hp -= dmg;
       z.hitFlash = Math.max(z.hitFlash, 0.12);
       if (z.hp <= 0) {
-        // 每只被炸死的僵尸都在自己的位置推 hit kill；爆炸事件只负责被清掉的尸山格（cells）与镜头反馈
         this.killZombie(z);
-        killed++;
+        zombieKills++;
       }
     }
-    return killed;
-  }
-
-  damageArea(x: number, y: number, radius: number, dmg: number): number {
-    const popped = this.pile.blast(x, y, radius, dmg);
-    if (popped > 0) {
-      this.kills += popped;
-      this.scrap += popped;
+    const units = this.pile.unitsInCircle(x, y, radius);
+    let changed = false;
+    for (const u of units) {
+      if (u.cells <= 0 || u.hp <= 0) continue;
+      u.hp -= dmg;
+      u.hitFlash = Math.max(u.hitFlash, 0.12);
+      if (u.hp > 0) continue;
+      const pos = this.pile.unitCenter(u) ?? { x, y };
+      cells += u.cells;
+      this.pile.removeUnit(u);
+      this.kills++;
+      this.scrap += u.scrap;
+      zombieKills++;
+      changed = true;
+      const lx = Math.min(geo.W - 30, pos.x + 40 + Math.random() * 180);
+      const ly = Math.min(geo.groundY - 8, this.pile.surfaceY(lx) - 6);
+      this.pushDebris(pos.x + (Math.random() - 0.5) * 14, Math.min(geo.groundY - 8, y), lx, ly);
     }
-    return popped;
+    if (changed) this.pile.reorganize();
+    return { cells, zombieKills };
   }
 
   /** 仅切换选中：只改 selectedHeavyId，不改屋顶装配、不触发开火 */
@@ -556,34 +604,68 @@ export class World {
     };
   }
 
-  /** 金属风暴单发命中：带内最近僵尸优先，否则削命中的尸山列顶格 */
-  private damageAtPoint(x: number, y: number, dmg: number, du = false, tracer = false): { cells: number; kills: number } {
-    let target: Zombie | null = null;
-    let best = 34;
+  /** 落点附近最近的一个「个体」：活动僵尸（任意状态）与尸山里的个体用同一套命中半径 */
+  private nearestIndividual(
+    x: number,
+    y: number,
+    maxDist: number,
+  ): { z?: Zombie; unit?: PileUnit; d: number } | null {
+    let best = maxDist;
+    let bz: Zombie | null = null;
+    let bu: PileUnit | null = null;
     for (const z of this.zombies) {
-      if (z.state === 'inside') continue;
-      const d = Math.hypot(z.x - x, z.y - 18 - y);
+      const def = enemyDefs[z.kind];
+      const body = Math.max(0, def.sprite.width * K * (def.visualScale ?? 1) * 0.25 - 6);
+      const d = Math.hypot(z.x - x, z.y - 18 - y) - body;
       if (d < best) {
         best = d;
-        target = z;
+        bz = z;
+        bu = null;
       }
     }
-    if (target) {
-      const was = this.zombies.includes(target);
+    for (let col = 0; col < geo.maxCols; col++) {
+      const arr = this.pile.columns[col];
+      if (arr.length === 0) continue;
+      const cx = this.pile.columnX(col);
+      if (Math.abs(cx - x) > maxDist) continue;
+      for (let row = arr.length - 1; row >= 0; row--) {
+        const cy = this.pile.cellY(row);
+        const d = Math.hypot(cx - x, cy - y) - geo.cell * 0.15;
+        if (d < best) {
+          best = d;
+          bu = arr[row];
+          bz = null;
+        }
+      }
+    }
+    if (bz) return { z: bz, d: best };
+    if (bu) return { unit: bu, d: best };
+    return null;
+  }
+
+  /** 金属风暴单发命中：落点附近的个体（活动僵尸或尸山个体）统一判定 */
+  private damageAtPoint(x: number, y: number, dmg: number, du = false, tracer = false): { cells: number; kills: number } {
+    const hit = this.nearestIndividual(x, y, 34);
+    if (!hit) return { cells: 0, kills: 0 };
+    if (hit.z) {
+      const z = hit.z;
+      const was = this.zombies.includes(z);
       let d = dmg;
-      if (du && (target.kind === 'brute' || target.kind === 'butcher' || target.kind === 'hive' || target.kind === 'colossus')) d *= 1.6;
-      this.hitZombie(target, d, true);
-      if (tracer && this.zombies.includes(target) && Math.random() < 0.25) target.burn = Math.max(target.burn, 4);
-      return { cells: 0, kills: was && !this.zombies.includes(target) ? 1 : 0 };
+      if (du && isBigZombie(z.kind)) d *= 1.6;
+      this.hitZombie(z, d, true);
+      if (tracer && this.zombies.includes(z) && Math.random() < 0.25) z.burn = Math.max(z.burn, 4);
+      return { cells: 0, kills: was && !this.zombies.includes(z) ? 1 : 0 };
     }
-    const col = Math.floor((x - geo.wallOuterX) / geo.cell);
-    if (col >= 0 && col < geo.maxCols && this.pile.heights[col] > 0) {
-      const before = this.kills;
-      this.damagePile(col, dmg, true);
-      if (tracer && Math.random() < 0.25) this.ignitePile(col, 4);
-      return { cells: this.kills - before, kills: 0 };
+    const u = hit.unit!;
+    const before = u.cells;
+    let d = dmg;
+    if (du && isBigZombie(u.kind)) d *= 1.6;
+    const died = this.hurtPileUnit(u, d, true);
+    if (tracer && !died && Math.random() < 0.25) {
+      const pos = this.pile.unitCenter(u);
+      if (pos) this.ignitePile(pos.col, 4);
     }
-    return { cells: 0, kills: 0 };
+    return { cells: died ? before : 0, kills: died ? 1 : 0 };
   }
 
   /** 推进绝境武器持续打击：金属风暴弹幕带、激光炮直线贯穿光束，都只结算各自杀伤形状内的目标 */
@@ -631,8 +713,8 @@ export class World {
           const ux = Math.cos(ang);
           const uy = Math.sin(ang);
           const step = st.dps * mul * dt;
+          // 活动僵尸：墙内、攀爬、行走一视同仁（同一套命中形状）
           for (const z of [...this.zombies]) {
-            if (z.state === 'inside') continue;
             const rx = z.x - st.mx;
             const ry = z.y - 18 - st.my;
             const proj = rx * ux + ry * uy;
@@ -640,6 +722,8 @@ export class World {
             if (Math.abs(rx * uy - ry * ux) > st.hw) continue;
             this.hitZombie(z, step, true);
           }
+          // 尸山个体：光束穿过的列，取列顶个体；同一只多格个体每条光束每次只算一次
+          const seen = new Set<PileUnit>();
           for (let c = 0; c < geo.maxCols; c++) {
             if (this.pile.heights[c] <= 0) continue;
             const cx = this.pile.columnX(c);
@@ -651,7 +735,11 @@ export class World {
             else if (uy < -1e-6) hi = Math.min(hi, st.my - (dx * ux) / uy);
             else if (dx * ux < 0) continue;
             if (hi < topY || lo > geo.groundY) continue;
-            this.damagePile(c, step, true);
+            const u = this.pile.topUnit(c);
+            if (u && !seen.has(u)) {
+              seen.add(u);
+              this.hurtPileUnit(u, step, true);
+            }
             if (st.ember) this.ignitePile(c, 4);
           }
         };
@@ -682,7 +770,43 @@ export class World {
     this.drainPileMoves();
     this.updateDebris(dt);
     this.updateBreach(dt);
+    this.updatePileUnits(dt);
+    this.updateBossFx(dt);
+    this.syncPileRevivals();
     if (this.mode === 'run') this.checkWaveDone();
+  }
+
+  /** 首领施法特效的寿命推进（纯表现） */
+  private updateBossFx(dt: number): void {
+    for (let i = this.bossFx.length - 1; i >= 0; i--) {
+      const f = this.bossFx[i];
+      f.t += dt;
+      if (f.t >= f.dur) this.bossFx.splice(i, 1);
+    }
+  }
+
+  /** 把尸山坍塌后失去墙侧支撑的个体恢复成活动僵尸（不算进波次击杀统计） */
+  private syncPileRevivals(): void {
+    const list = this.pile.drainRevived();
+    if (list.length === 0) return;
+    for (const rv of list) {
+      const u = rv.unit;
+      const x = this.pile.columnX(rv.col);
+      const z = this.makeZombie(u.kind, x, false);
+      z.hp = Math.max(1, u.hp > 0 ? u.hp : u.maxHp);
+      z.maxHp = Math.max(1, u.maxHp);
+      z.scrap = u.scrap;
+      if (this.pile.volume > 0 && x <= this.pile.footX()) {
+        z.state = 'climb';
+        z.x = Math.min(x, this.pile.footX());
+        z.y = this.pile.surfaceY(z.x);
+      } else {
+        z.state = 'walk';
+        z.y = geo.groundY;
+      }
+      this.zombies.push(z);
+      this.events.push({ type: 'hit', x: z.x, y: z.y - 18, kind: 'pile' });
+    }
   }
 
   /** 开始指定波次：装配该幕规则并按 mix 生成出怪队列 */
@@ -695,16 +819,15 @@ export class World {
     this.waveLabel = def.label;
     this.actName = act.name;
     this.ruleName = act.rule.name;
-    // 出怪数与上一波残兵合计对齐到 10 的倍数（击杀目标为整十）
-    this.waveQueue = buildWaveQueue(def, this.contractLevel, Math.random, this.zombies.length);
+    // 每波目标只由本波队列决定：与上一波杀了多少、留了多少、召唤了多少都无关
+    this.waveQueue = buildWaveQueue(def, this.contractLevel, Math.random);
     this.waveIdx = 0;
     this.waveClock = 0;
     this.waveAllAt = -1;
     this.waveDone = false;
     this.bossKilledThisWave = false;
-    for (const z of this.zombies) z.wave = n;
     this.waveKills = 0;
-    this.waveTotal = this.waveQueue.length + this.zombies.length;
+    this.waveTotal = this.waveQueue.length;
   }
 
   private checkWaveDone(): void {
@@ -941,8 +1064,9 @@ export class World {
   }
 
   private absorb(z: Zombie): void {
-    this.pile.addMass(z.mass);
-    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave) this.waveKills++;
+    // 进入尸山的每只僵尸作为独立个体压进堆里：保留种类、剩余血量、废料与 block 数
+    this.pile.addZombie(z.kind, z.hp, z.maxHp, z.scrap, z.mass);
+    if (this.mode === 'run' && this.wave > 0 && z.wave === this.wave && z.counted) this.waveKills++;
     this.removeZombie(z);
   }
 
@@ -958,11 +1082,23 @@ export class World {
     }
   }
 
+  /** 首领技能起手：记录动画类型与时长（渲染用，技能效果本身即时结算） */
+  private startCast(z: Zombie, kind: string, dur = 0.6): void {
+    z.castKind = kind;
+    z.castDur = dur;
+    z.castAnim = dur;
+  }
+
+  private castFx(kind: string, x: number, y: number, tx: number, ty: number, dur = 0.6): void {
+    this.bossFx.push({ kind, x, y, tx, ty, t: 0, dur });
+  }
+
   private updateZombies(dt: number): void {
     for (let i = this.zombies.length - 1; i >= 0; i--) {
       const z = this.zombies[i];
       if (!z) continue;
       if (z.hitFlash > 0) z.hitFlash = Math.max(0, z.hitFlash - dt);
+      if (z.castAnim > 0) z.castAnim = Math.max(0, z.castAnim - dt);
       // 燃烧伤害（喷火塔点燃）
       if (z.slowT > 0) z.slowT = Math.max(0, z.slowT - dt);
       const slow = z.slowT > 0 && (z.state === 'climb' || z.state === 'wallclimb') ? 0.5 : 1;
@@ -990,9 +1126,10 @@ export class World {
             if (z.castT <= 0) {
               z.castT = def.smashEvery ?? 6;
               const cnt = def.smashCount ?? 2;
-              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              this.startCast(z, 'smash', 0.65);
+              this.castFx('smash', z.x, z.y - 70, geo.wallOuterX - 30, geo.wallTopY + 70, 0.65);
               for (let k = 0; k < cnt; k++) {
-                const nz = this.makeZombie('walker', geo.wallOuterX);
+                const nz = this.makeZombie('walker', geo.wallOuterX, false);
                 this.enterInside(nz, true);
                 this.zombies.push(nz);
               }
@@ -1012,19 +1149,22 @@ export class World {
               z.castT = def.suppressTowersEvery ?? 6;
               const n = def.suppressTowersCount ?? 2;
               const cands = this.weapons.filter((w) => !w.heavy && w.suppress <= 0);
+              this.startCast(z, 'suppress', 0.55);
               for (let k = 0; k < n && k < cands.length; k++) {
                 const wp = cands[k];
                 wp.suppress = def.suppressTowersSec ?? 3;
                 wp.suppressFactor = def.suppressTowersFactor ?? 0.5;
+                this.castFx('suppress', z.x, z.y - 80, wp.x, wp.y - 34, 0.55);
               }
             }
             z.cast2T -= dt;
             if (z.cast2T <= 0) {
               z.cast2T = def.breachEvery ?? 6;
               const cnt = def.breachCount ?? 3;
-              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              this.startCast(z, 'breach', 0.55);
+              this.castFx('breach', z.x, z.y - 70, geo.wallOuterX - 26, geo.wallTopY + 40, 0.55);
               for (let k = 0; k < cnt; k++) {
-                const nz = this.makeZombie('runner', geo.wallOuterX);
+                const nz = this.makeZombie('runner', geo.wallOuterX, false);
                 this.enterInside(nz, true);
                 this.zombies.push(nz);
               }
@@ -1043,11 +1183,12 @@ export class World {
               z.castT = def.summonEvery ?? 5;
               const cnt = def.summonCount ?? 3;
               const kind = (def.summonKind ?? 'sprinter') as EnemyKind;
-              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
               // 从尸山右脚（而非墙脚）召出，让狂奔者沿尸山斜坡压上去
               const footX = this.pile.footX() + 24;
+              this.startCast(z, 'summon', 0.6);
+              this.castFx('summon', z.x, z.y - 80, footX, geo.groundY - 12, 0.6);
               for (let k = 0; k < cnt; k++) {
-                this.spawnZombie(kind, Math.min(geo.spawnX - 20, footX + k * 24));
+                this.spawnZombie(kind, Math.min(geo.spawnX - 20, footX + k * 24), false);
               }
             }
             z.cast2T -= dt;
@@ -1055,9 +1196,10 @@ export class World {
               z.cast2T = def.breachEvery ?? 8;
               const cnt = def.breachCount ?? 3;
               const kind = (def.breachKind ?? 'climber') as EnemyKind;
-              if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+              this.startCast(z, 'pressure', 0.6);
+              this.castFx('pressure', z.x, z.y - 80, geo.wallOuterX - 26, geo.wallTopY + 40, 0.6);
               for (let k = 0; k < cnt; k++) {
-                const nz = this.makeZombie(kind, geo.wallOuterX);
+                const nz = this.makeZombie(kind, geo.wallOuterX, false);
                 this.enterInside(nz, true);
                 this.zombies.push(nz);
               }
@@ -1072,6 +1214,8 @@ export class World {
               if (pool.length > 0) {
                 const wp = pool[Math.floor(Math.random() * pool.length)];
                 wp.cdSlowT = def.suppressHeavySec ?? 4;
+                this.startCast(z, 'heavy', 0.6);
+                this.castFx('heavy', z.x, z.y - 90, wp.x, wp.y - 34, 0.6);
               }
             }
           }
@@ -1102,9 +1246,10 @@ export class World {
           if (z.castT <= 0) {
             z.castT = def.spawnEvery ?? 5;
             const cnt = def.spawnCount ?? 2;
-            if (this.mode === 'run' && this.wave > 0) this.waveTotal += cnt;
+            this.startCast(z, 'spawn', 0.5);
+            this.castFx('spawn', z.x, z.y - 40, z.x, z.y - 40, 0.5);
             for (let k = 0; k < cnt; k++) {
-              this.spawnZombie('walker', Math.min(geo.spawnX, z.x + 16 + k * 14));
+              this.spawnZombie('walker', Math.min(geo.spawnX, z.x + 16 + k * 14), false);
             }
           }
         }
@@ -1180,20 +1325,19 @@ export class World {
       if (u < 1) continue;
       this.projectiles.splice(i, 1);
       if (p.kind === 'missile') {
-        let cells = this.damageArea(p.tx, p.ty, p.radius, p.damage);
-        let zombieKills = this.damageZombiesArea(p.tx, p.ty, p.radius, p.damage);
+        let res = this.blastAll(p.tx, p.ty, p.radius, p.damage);
         if (p.thermo) this.igniteArea(p.tx, p.radius, 4);
         if (p.cluster) {
           for (let k = 0; k < 4; k++) {
             const ox = Math.max(20, Math.min(geo.W - 20, p.tx + (Math.random() - 0.5) * p.radius * 0.9));
             const oy = Math.max(80, Math.min(geo.groundY - 20, p.ty + (Math.random() - 0.5) * p.radius * 0.7));
-            cells += this.damageArea(ox, oy, p.radius * 0.45, p.damage * 0.35);
-            zombieKills += this.damageZombiesArea(ox, oy, p.radius * 0.45, p.damage * 0.35);
+            const sub = this.blastAll(ox, oy, p.radius * 0.45, p.damage * 0.35);
+            res = { cells: res.cells + sub.cells, zombieKills: res.zombieKills + sub.zombieKills };
             this.blasts.push({ x: ox, y: oy, r: p.radius * 0.5, t: 0, dur: 0.35, heavy: true });
           }
         }
         this.blasts.push({ x: p.tx, y: p.ty, r: p.radius * 1.08, t: 0, dur: 0.5, heavy: true });
-        this.events.push({ type: 'explode', x: p.tx, y: p.ty, radius: p.radius, cells, zombieKills, heavy: true });
+        this.events.push({ type: 'explode', x: p.tx, y: p.ty, radius: p.radius, cells: res.cells, zombieKills: res.zombieKills, heavy: true });
       } else if (p.cluster && !p.sub) {
         // 集束弹：主弹落地分裂为 3 枚子弹（各 60% 伤害）
         for (let k = 0; k < 3; k++) {
@@ -1208,8 +1352,7 @@ export class World {
           });
         }
       } else {
-        const cells = this.damageArea(p.tx, p.ty, p.radius, p.damage);
-        const zombieKills = this.damageZombiesArea(p.tx, p.ty, p.radius, p.damage);
+        const res = this.blastAll(p.tx, p.ty, p.radius, p.damage);
         if (p.white) this.igniteArea(p.tx, p.radius, 5);
         if (p.stun) {
           for (const z of this.zombies) {
@@ -1217,7 +1360,7 @@ export class World {
           }
         }
         this.blasts.push({ x: p.tx, y: p.ty, r: p.radius * 1.5, t: 0, dur: 0.4, heavy: false });
-        this.events.push({ type: 'explode', x: p.tx, y: p.ty, radius: p.radius, cells, zombieKills, heavy: false });
+        this.events.push({ type: 'explode', x: p.tx, y: p.ty, radius: p.radius, cells: res.cells, zombieKills: res.zombieKills, heavy: false });
       }
     }
   }
@@ -1258,10 +1401,9 @@ export class World {
       this.overflowTimer -= dt;
       if (this.overflowTimer <= 0) {
         this.overflowTimer = 1 / geo.overflowPerSec;
-        const z = this.makeZombie('walker', geo.wallOuterX);
+        const z = this.makeZombie('walker', geo.wallOuterX, false);
         this.enterInside(z, true);
         this.zombies.push(z);
-        if (this.mode === 'run' && this.wave > 0) this.waveTotal += 1;
       }
     } else {
       this.overflowTimer = Math.min(this.overflowTimer, 0.3);

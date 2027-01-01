@@ -34,6 +34,12 @@ export interface Zombie {
   boss: boolean;
   /** 出生时所在波次（用于波次击杀进度） */
   wave: number;
+  /** 是否计入本波击杀分母/分子：只有本波队列自带的僵尸计；召唤、溢增援、残留与复活的不计 */
+  counted: boolean;
+  /** 首领技能起手动画剩余秒数与类型（渲染用，不影响伤害） */
+  castAnim: number;
+  castKind: string;
+  castDur: number;
 }
 
 /** 尸山塌方时翻滚的单个尸体（渲染层按抛物线画） */
@@ -175,6 +181,17 @@ export interface HeavyTracer {
   y0: number;
   x1: number;
   y1: number;
+  t: number;
+  dur: number;
+}
+
+/** 首领施法的起手特效（只渲染）：从首领到目标点的技能表现 */
+export interface CastFx {
+  kind: string;
+  x: number;
+  y: number;
+  tx: number;
+  ty: number;
   t: number;
   dur: number;
 }

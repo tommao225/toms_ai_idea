@@ -1,4 +1,25 @@
 import { PILE_CELL_HP, geo } from './config';
+import type { EnemyKind } from './config';
+
+/** 尸山里的一个个体：按原僵尸的种类、剩余血量与废料存着，不再是统一血量的格子 */
+export interface PileUnit {
+  id: number;
+  kind: EnemyKind;
+  hp: number;
+  maxHp: number;
+  scrap: number;
+  /** 仍留在尸山里的格数（= 原僵尸 mass；被武器打掉/复活时清零） */
+  cells: number;
+  /** 受击白闪（渲染用） */
+  hitFlash: number;
+}
+
+/** 失去墙侧支撑、重新站起来活动的僵尸（World 取走转成活动僵尸） */
+export interface PileRevival {
+  unit: PileUnit;
+  col: number;
+  row: number;
+}
 
 /** 坍塌时从一格滑到另一格的尸体，渲染层拿去做翻滚动画 */
 export interface PileMove {
@@ -9,20 +30,23 @@ export interface PileMove {
 }
 
 /**
- * 45° 尸山：heights[i] 是第 i 列（贴着外墙，向右递增）堆的格数，实心柱体。
- * 稳定条件：相邻列高差 ≤ 1，且 h[i] ≤ maxHeight - i；墙（第 0 列左侧）提供支撑。
- * 加体积时从靠墙一侧加；被打掉一部分后由 settle() 把多出来的格逐格滑向低处，形成塌方。
- * 满堆时 heights[i] = 32 - i，共 528 格。
+ * 45° 尸山：按「一个个小僵尸」堆起来。
+ * - columns[col]：从地面往上的个体列表（同一只大体型僵尸可占多格，重复引用同一 PileUnit）；
+ * - heights[col] 与 columns[col].length 同步；
+ * - 稳定条件：贴墙向左非增（右侧列不能高过左侧列），相邻列高差 ≤ 1（45° 斜边）。
+ * - 右侧列高过左侧列时，高出的个体失去墙侧支撑，恢复为活动僵尸（不再留在堆里）。
  */
 export class Pile {
   readonly heights = new Uint16Array(geo.maxCols);
-  /** 每列顶格的剩余血量；顶格被打掉后重置 */
-  readonly topHp = new Float32Array(geo.maxCols);
+  readonly columns: PileUnit[][] = Array.from({ length: geo.maxCols }, () => []);
   volume = 0;
   /** 每次高度变化后自增，渲染层用它判断缓存的尸山图层是否要重画 */
   version = 0;
   /** 本次改动产生的滑落；由 World 取走生成翻滚尸体后毁灭 */
   moves: PileMove[] = [];
+  /** 失去支撑、等待 World 恢复成活动僵尸的个体 */
+  readonly revived: PileRevival[] = [];
+  private nextUnitId = 1;
 
   columnX(col: number): number {
     return geo.wallOuterX + col * geo.cell + geo.cell / 2;
@@ -75,7 +99,46 @@ export class Pile {
     return geo.groundY - (hA * (1 - f) + hB * f) * geo.cell;
   }
 
-  addCell(): boolean {
+  /** 某格上的个体（越界返回 null） */
+  unitAt(col: number, row: number): PileUnit | null {
+    if (col < 0 || col >= geo.maxCols) return null;
+    return this.columns[col][row] ?? null;
+  }
+
+  /** 某列最顶上的个体 */
+  topUnit(col: number): PileUnit | null {
+    if (col < 0 || col >= geo.maxCols) return null;
+    const arr = this.columns[col];
+    return arr.length > 0 ? arr[arr.length - 1] : null;
+  }
+
+  /** 某列顶格中心（武器瞄准 / 命中特效位置） */
+  topCenter(col: number): { x: number; y: number } {
+    return { x: this.columnX(col), y: this.topY(col) + geo.cell * 0.4 };
+  }
+
+  /** 个体当前在某列某行的中心位置（用于爆炸/点伤定位）；找不到返回 null */
+  unitCenter(u: PileUnit): { x: number; y: number; col: number; row: number } | null {
+    for (let col = 0; col < geo.maxCols; col++) {
+      const arr = this.columns[col];
+      for (let row = arr.length - 1; row >= 0; row--) {
+        if (arr[row] === u) {
+          return { x: this.columnX(col), y: this.cellY(row), col, row };
+        }
+      }
+    }
+    return null;
+  }
+
+  private pushCell(col: number, unit: PileUnit): void {
+    this.columns[col].push(unit);
+    this.heights[col] = this.columns[col].length;
+    this.volume++;
+    unit.cells++;
+  }
+
+  /** 尝试把一格加到符合坡度与容量的列上（不触发 settle） */
+  private addCell(unit: PileUnit): boolean {
     if (this.volume >= geo.maxZombies) return false;
     let col = -1;
     for (let i = 0; i < geo.maxCols; i++) {
@@ -86,32 +149,60 @@ export class Pile {
       }
     }
     if (col < 0) return false;
-    this.heights[col]++;
-    this.topHp[col] = PILE_CELL_HP;
-    this.volume++;
-    this.settle();
-    this.version++;
+    this.pushCell(col, unit);
     return true;
   }
 
-  addMass(cells: number): number {
-    let added = 0;
-    for (let n = 0; n < cells; n++) {
-      if (!this.addCell()) break;
-      added++;
+  /** 新进来的僵尸压进尸山：按它的 mass 占格，血量/种类/废料原样带入个体 */
+  addZombie(
+    kind: EnemyKind,
+    hp: number,
+    maxHp: number,
+    scrap: number,
+    mass: number,
+  ): PileUnit | null {
+    const unit: PileUnit = {
+      id: this.nextUnitId++,
+      kind,
+      hp: Math.max(1, hp),
+      maxHp: Math.max(1, maxHp),
+      scrap,
+      cells: 0,
+      hitFlash: 0,
+    };
+    const want = Math.max(1, Math.round(mass));
+    for (let i = 0; i < want; i++) {
+      if (!this.addCell(unit)) break;
     }
-    return added;
+    if (unit.cells <= 0) return null;
+    this.settle();
+    this.version++;
+    return unit;
+  }
+
+  /** 壮尸等死亡补堆的肉块：没有废料，血量按尸块折算 */
+  addCorpse(kind: EnemyKind, hp: number, maxHp: number, cells: number): PileUnit | null {
+    return this.addZombie(kind, hp, maxHp, 0, cells);
+  }
+
+  /** 兼容旧调用：按行尸血量的普通尸体补格（不作击杀/废料归属） */
+  addMass(cells: number): number {
+    if (cells <= 0) return 0;
+    const before = this.volume;
+    const unit = this.addZombie('walker', PILE_CELL_HP, PILE_CELL_HP, 0, cells);
+    if (!unit) return 0;
+    return Math.max(0, this.volume - before);
   }
 
   private slide(from: number, to: number): void {
-    const rowFrom = this.heights[from] - 1;
+    const src = this.columns[from];
+    if (src.length === 0) return;
+    const unit = src.pop()!;
+    this.heights[from] = src.length;
+    const rowFrom = this.heights[from];
     const rowTo = this.heights[to];
-    // 滑落的尸体是“原顶格”本身，已吃掉的伤害跟着它一起走，不能在新位置回满血
-    const movingHp = this.topHp[from] > 0 ? this.topHp[from] : PILE_CELL_HP;
-    this.heights[from]--;
-    this.heights[to]++;
-    this.topHp[from] = this.heights[from] > 0 ? PILE_CELL_HP : 0;
-    this.topHp[to] = movingHp;
+    this.columns[to].push(unit);
+    this.heights[to] = this.columns[to].length;
     this.moves.push({
       x0: this.columnX(from),
       y0: this.cellY(rowFrom),
@@ -120,23 +211,56 @@ export class Pile {
     });
   }
 
+  /** 整只个体从尸山移走（被打死或失去支撑复活）；所有属于它的格一起消失 */
+  removeUnit(u: PileUnit): void {
+    let removed = 0;
+    for (let col = 0; col < geo.maxCols; col++) {
+      const arr = this.columns[col];
+      if (arr.length === 0) continue;
+      const next = arr.filter((cell) => cell !== u);
+      if (next.length !== arr.length) {
+        removed += arr.length - next.length;
+        this.columns[col] = next;
+        this.heights[col] = next.length;
+      }
+    }
+    if (removed > 0) {
+      this.volume = Math.max(0, this.volume - removed);
+      u.cells = 0;
+    }
+  }
+
+  private reviveUnit(u: PileUnit, col: number, row: number): void {
+    this.revived.push({ unit: u, col, row });
+    this.removeUnit(u);
+  }
+
   /**
-   * 塌方：反复把高出邻列 1 格以上的格滑向低处（优先滑向靠墙侧，那里有墙挡着能重新堆起来），
-   * 直到每对相邻列高差 ≤ 1。
+   * 塌方与三角形整理：
+   * 1. 左侧列比右侧高 2 格以上 → 顶格向右滑落（45° 斜边约束）；
+   * 2. 右侧列高过左侧列 → 多出来的个体失去墙侧支撑，恢复为活动僵尸（不再压在堆里）。
    */
-  private settle(maxPasses = 500): void {
+  private settle(maxPasses = 600): void {
     for (let pass = 0; pass < maxPasses; pass++) {
       let moved = false;
-      for (let i = 0; i < geo.maxCols; i++) {
-        const h = this.heights[i];
-        if (h <= 1) continue;
-        if (i > 0 && h > this.heights[i - 1] + 1 && this.heights[i - 1] < this.cap(i - 1)) {
-          this.slide(i, i - 1);
-          moved = true;
-          continue;
-        }
-        if (i < geo.maxCols - 1 && h > this.heights[i + 1] + 1 && this.heights[i + 1] < this.cap(i + 1)) {
+      for (let i = 0; i < geo.maxCols - 1; i++) {
+        let guard = 0;
+        while (
+          this.heights[i] > this.heights[i + 1] + 1 &&
+          this.heights[i + 1] < this.cap(i + 1) &&
+          this.columns[i].length > 0 &&
+          guard++ < 64
+        ) {
           this.slide(i, i + 1);
+          moved = true;
+        }
+      }
+      for (let i = 1; i < geo.maxCols; i++) {
+        let guard = 0;
+        while (this.heights[i] > this.heights[i - 1] && this.columns[i].length > 0 && guard++ < 64) {
+          const row = this.heights[i] - 1;
+          const unit = this.columns[i][row];
+          this.reviveUnit(unit, i, row);
           moved = true;
         }
       }
@@ -144,116 +268,59 @@ export class Pile {
     }
   }
 
-  /** 从某列顶部打掉一格，返回是否真的掉了；相邻列超出 45° 时由 settle() 补滑 */
-  popCell(col: number): boolean {
-    if (this.heights[col] === 0) return false;
-    const row = this.heights[col] - 1;
-    this.heights[col]--;
-    this.volume--;
-    this.topHp[col] = this.heights[col] > 0 ? PILE_CELL_HP : 0;
-    this.version++;
-    // 顶格被削掉后，相邻列可能站不住而滑一格
-    const left = col > 0 ? this.heights[col - 1] - this.heights[col] : 0;
-    const right = col < geo.maxCols - 1 ? this.heights[col + 1] - this.heights[col] : 0;
-    if (left > 1 || right > 1) {
-      this.settle();
-    }
-    return true;
+  /** World 每帧取走待复活的个体 */
+  drainRevived(): PileRevival[] {
+    const out = this.revived.splice(0, this.revived.length);
+    return out;
   }
 
-  /** 某列顶格受到伤害；打空会连续掉格，返回掉了几格 */
-  damageTop(col: number, dmg: number): number {
-    if (this.heights[col] === 0) return 0;
-    let left = dmg;
-    let popped = 0;
-    while (left > 0 && this.heights[col] > 0) {
-      const hp = this.topHp[col] || PILE_CELL_HP;
-      if (left >= hp) {
-        left -= hp;
-        this.popCell(col);
-        popped++;
-      } else {
-        this.topHp[col] = hp - left;
-        left = 0;
-      }
-    }
-    return popped;
+  /** 重新整理（外部批量改过血量/移除个体后调用）并递增 version */
+  reorganize(): void {
+    this.settle();
+    this.version++;
   }
 
   /**
-   * 爆炸：把圆心半径内、柱体里的格子真的挖掉（不只是削顶），柱子剩下的部分原地落下去，
-   * 然后 settle() 让上方和两侧的尸堆塌进坑里。返回被炸掉的格数。
+   * 按“一圈圆形范围”找出尸山里受影响的个体（同一只多格只算一次）。
+   * 圆的度量与活动僵尸一致：个体格子中心落在圆心半径内。
    */
-  blast(cx: number, cy: number, radius: number, dmg: number): number {
-    const r2 = radius * radius;
-    const rng = Math.min(geo.maxCols, Math.ceil(radius / geo.cell) + 1);
-    const centerCol = Math.floor((cx - geo.wallOuterX) / geo.cell);
-    const power = dmg / PILE_CELL_HP;
-    const whole = Math.floor(power);
-    const frac = power - whole;
-    let popped = 0;
-    const colLo = Math.max(0, centerCol - rng);
-    const colHi = Math.min(geo.maxCols - 1, centerCol + rng);
-    let touched = false;
-    // 先横向算每列在圆内、且在柱体内的格子数
-    for (let col = colLo; col <= colHi; col++) {
-      const h = this.heights[col];
-      if (h === 0) continue;
-      const dx = this.columnX(col) - cx;
-      if (Math.abs(dx) > radius) continue;
-      const ry = Math.sqrt(Math.max(0, r2 - dx * dx));
-      // 圆内格子的行区间（行中心落在 [cy-ry, cy+ry] 内）
-      const rowLo = Math.max(0, Math.ceil((geo.groundY - (cy + ry)) / geo.cell - 0.5));
-      const rowHi = Math.min(h - 1, Math.floor((geo.groundY - (cy - ry)) / geo.cell - 0.5));
-      const inCircle = rowHi - rowLo + 1;
-      if (inCircle <= 0) continue;
-      let kill = Math.min(inCircle, whole + (Math.random() < frac ? 1 : 0));
-      if (kill <= 0 && rowHi === h - 1) {
-        // 只擦到顶格：按普通伤害扣血
-        const take = Math.min(this.topHp[col] || PILE_CELL_HP, dmg);
-        this.topHp[col] = (this.topHp[col] || PILE_CELL_HP) - take;
-        if (this.topHp[col] <= 0) kill = 1;
+  unitsInCircle(cx: number, cy: number, radius: number): PileUnit[] {
+    const seen = new Set<PileUnit>();
+    const out: PileUnit[] = [];
+    const r = radius + 8;
+    for (let col = 0; col < geo.maxCols; col++) {
+      const arr = this.columns[col];
+      if (arr.length === 0) continue;
+      const x = this.columnX(col);
+      if (Math.abs(x - cx) > r) continue;
+      for (let row = 0; row < arr.length; row++) {
+        const y = this.cellY(row);
+        if (Math.hypot(x - cx, y - cy) > r) continue;
+        const unit = arr[row];
+        if (seen.has(unit)) continue;
+        seen.add(unit);
+        out.push(unit);
       }
-      if (kill <= 0) continue;
-      const before = this.heights[col];
-      this.heights[col] = before - kill;
-      this.volume -= kill;
-      popped += kill;
-      this.topHp[col] = this.heights[col] > 0 ? PILE_CELL_HP : 0;
-      // 被掏空后，坑口上方的尸体往下掉，给几格翻滚动画
-      for (let k = 0; k < Math.min(3, kill); k++) {
-        this.moves.push({
-          x0: this.columnX(col) + (Math.random() - 0.5) * 10,
-          y0: this.cellY(before - 1 - k),
-          x1: this.columnX(col) + (Math.random() - 0.5) * 12,
-          y1: this.cellY(Math.max(0, before - 1 - kill - k)),
-        });
-      }
-      // 炸飞的尸体：朝外抛出去，落在坡面或地面
-      const fly = Math.min(kill, 3);
-      for (let k = 0; k < fly; k++) {
-        const sx = this.columnX(col) + (Math.random() - 0.5) * 14;
-        const sy = Math.min(geo.groundY - 8, cy) + (Math.random() - 0.5) * 30;
-        const lx = Math.min(geo.W - 40, this.columnX(col) + 60 + Math.random() * 210);
-        const ly = Math.min(geo.groundY - 8, this.surfaceY(lx) - 6);
-        this.moves.push({ x0: sx, y0: sy, x1: lx, y1: ly });
-      }
-      touched = true;
     }
-    if (touched) {
-      this.settle();
-      this.version++;
-    }
-    return popped;
+    return out;
+  }
+
+  /** 某列的个体（自底向上，去重；供范围/渲染查询） */
+  unitsInColumn(col: number): PileUnit[] {
+    if (col < 0 || col >= geo.maxCols) return [];
+    return Array.from(new Set(this.columns[col]));
   }
 
   clear(): { cells: number; profile: number[] } {
     const cells = this.volume;
     const profile = Array.from(this.heights);
+    this.columns.forEach((arr) => {
+      arr.length = 0;
+    });
     this.heights.fill(0);
-    this.topHp.fill(0);
     this.volume = 0;
     this.moves.length = 0;
+    this.revived.length = 0;
     this.version++;
     return { cells, profile };
   }

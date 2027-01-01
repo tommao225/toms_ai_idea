@@ -293,6 +293,61 @@ function drawZombies(ctx: CanvasRenderingContext2D, world: World, sprites: Sprit
     const img = frames[((z.frame % 4) + 4) % 4];
     const dx = Math.round(z.x - set.w / 2);
     const dy = Math.round(z.y - set.h + 2);
+    // 首领：行走时躯干起伏 + 前倾，施法时按技能类型做起手姿态（只改表现，不改判定位置）
+    let bob = 0;
+    let lean = 0;
+    let sx = 1;
+    let sy = 1;
+    if (z.boss) {
+      const walking = z.state === 'walk' || z.state === 'climb';
+      const ph = z.anim * Math.PI;
+      if (walking) {
+        bob = -Math.abs(Math.sin(ph)) * (set.h > 150 ? 5 : 3.6);
+        lean = -0.03 + Math.sin(ph) * 0.022;
+      } else {
+        bob = Math.sin(z.anim * 1.1) * 0.8;
+      }
+      if (z.castAnim > 0 && z.castDur > 0) {
+        const p = Math.max(0, Math.min(1, 1 - z.castAnim / z.castDur));
+        const bell = Math.sin(p * Math.PI);
+        if (z.castKind === 'smash') {
+          // 双臂举起后砸下：先抬高再压低身体
+          bob += p < 0.45 ? -10 * Math.sin((p / 0.45) * (Math.PI / 2)) : -10 + 22 * ((p - 0.45) / 0.55);
+          sy *= 1 + 0.03 * bell;
+        } else if (z.castKind === 'suppress') {
+          bob -= 5 * bell;
+          lean -= 0.04 * bell;
+          sy *= 1 + 0.035 * bell;
+        } else if (z.castKind === 'breach') {
+          lean += p < 0.5 ? 0.05 * Math.sin((p / 0.5) * Math.PI) : -0.06 * Math.sin(((p - 0.5) / 0.5) * Math.PI);
+          bob -= 3 * bell;
+        } else if (z.castKind === 'summon') {
+          bob -= 8 * bell;
+          sy *= 1 + 0.05 * bell;
+          sx *= 1 - 0.025 * bell;
+        } else if (z.castKind === 'pressure') {
+          lean -= 0.07 * bell;
+          bob -= 4 * bell;
+        } else if (z.castKind === 'heavy') {
+          bob -= 4 * bell;
+          sy *= 1 + 0.04 * bell;
+          lean -= 0.03 * bell;
+        } else if (z.castKind === 'spawn') {
+          const pulse = Math.sin(p * Math.PI * 3) * (1 - p);
+          sx *= 1 + 0.07 * pulse;
+          sy *= 1 - 0.05 * pulse;
+        }
+      }
+    }
+    ctx.save();
+    if (z.boss) {
+      const cx = Math.round(z.x);
+      const by = Math.round(z.y + 2);
+      ctx.translate(cx, by + bob);
+      ctx.rotate(lean);
+      ctx.scale(sx, sy);
+      ctx.translate(-cx, -by);
+    }
     ctx.drawImage(img, dx, dy);
     if (z.burn > 0) {
       // 燃烧：整只叠一层琥珀色火光 + 顶部跳动的小火星
@@ -313,6 +368,134 @@ function drawZombies(ctx: CanvasRenderingContext2D, world: World, sprites: Sprit
       ctx.drawImage(img, dx, dy);
       ctx.restore();
     }
+    ctx.restore();
+  }
+}
+
+/** 首领施法起手特效：每个技能有自己的颜色与走向，能看出在放什么 */
+function drawBossFx(ctx: CanvasRenderingContext2D, world: World, t: number): void {
+  if (world.bossFx.length === 0) return;
+  for (const f of world.bossFx) {
+    const u = Math.max(0, Math.min(1, f.t / f.dur));
+    const k = 1 - u;
+    const ease = 1 - (1 - u) * (1 - u);
+    ctx.save();
+    if (f.kind === 'suppress') {
+      // 蚀械：从权杖射向被腐蚀武器的橄榄绿脉冲线 + 目标处蚀纹圈
+      const mx = (f.x + f.tx) / 2;
+      const my = Math.min(f.y, f.ty) - 70;
+      ctx.strokeStyle = '#a9c24a';
+      ctx.globalAlpha = 0.55 * k;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.quadraticCurveTo(mx, my, f.tx, f.ty);
+      ctx.stroke();
+      ctx.strokeStyle = pal.flash;
+      ctx.globalAlpha = 0.8 * k;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.quadraticCurveTo(mx, my, f.tx, f.ty);
+      ctx.stroke();
+      ctx.globalAlpha = 0.8 * k;
+      ctx.strokeStyle = '#a9c24a';
+      ctx.lineWidth = 2;
+      const r = 8 + 20 * ease;
+      ctx.beginPath();
+      ctx.arc(f.tx, f.ty, r, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (f.kind === 'smash') {
+      // 砸墙：城墙落点爆开红铜色冲击环与裂缝
+      ctx.strokeStyle = pal.blood.bright;
+      ctx.globalAlpha = 0.8 * k;
+      ctx.lineWidth = 5;
+      const r = 14 + 34 * ease;
+      ctx.beginPath();
+      ctx.arc(f.tx, f.ty, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = pal.brass[2];
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI * 0.85 + i * 0.36;
+        ctx.globalAlpha = 0.7 * k;
+        ctx.beginPath();
+        ctx.moveTo(f.tx + Math.cos(a) * 8, f.ty + Math.sin(a) * 8);
+        ctx.lineTo(f.tx + Math.cos(a) * r, f.ty + Math.sin(a) * r);
+        ctx.stroke();
+      }
+      // 首领到墙面的冲击连线
+      ctx.strokeStyle = pal.blood.mist;
+      ctx.globalAlpha = 0.3 * k;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.lineTo(f.tx, f.ty);
+      ctx.stroke();
+    } else if (f.kind === 'breach' || f.kind === 'pressure') {
+      // 催墙 / 压城：从首领到墙顶的几道血红色裂隙
+      ctx.strokeStyle = pal.blood.bright;
+      ctx.globalAlpha = 0.75 * k;
+      ctx.lineWidth = f.kind === 'pressure' ? 4 : 3;
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(f.x + i * 10, f.y);
+        ctx.lineTo(f.tx + i * 14, f.ty + i * 12);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.85 * k;
+      ctx.fillStyle = pal.blood.bright;
+      const r = 4 + 10 * ease;
+      for (let i = -1; i <= 1; i++) ctx.fillRect(Math.round(f.tx + i * 14 - r / 2), Math.round(f.ty + i * 12 - r / 2), r, r);
+    } else if (f.kind === 'summon') {
+      // 唤山：尸山脚下的土尘环与向上跳的碎屑
+      ctx.strokeStyle = pal.brass[1];
+      ctx.globalAlpha = 0.8 * k;
+      ctx.lineWidth = 3;
+      const rx = 16 + 38 * ease;
+      ctx.beginPath();
+      ctx.ellipse(f.tx, f.ty, rx, rx * 0.35, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = pal.brass[2];
+      for (let i = 0; i < 6; i++) {
+        ctx.globalAlpha = (0.4 + 0.6 * k) * (i % 2 ? 0.7 : 1);
+        const ox = ((i * 37) % 60) - 30;
+        const oy = -Math.abs(Math.sin(u * Math.PI + i)) * (18 + i * 2);
+        ctx.fillRect(Math.round(f.tx + ox), Math.round(f.ty + oy), 3, 3);
+      }
+    } else if (f.kind === 'heavy') {
+      // 蚀重器：胸口源核到屋顶重器的黄铜色脉冲束
+      ctx.strokeStyle = pal.brass[2];
+      ctx.globalAlpha = 0.65 * k;
+      ctx.lineWidth = 2 + 3 * Math.abs(Math.sin(t * 30));
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.lineTo(f.tx, f.ty);
+      ctx.stroke();
+      ctx.strokeStyle = pal.flash;
+      ctx.globalAlpha = 0.9 * k;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(f.x, f.y);
+      ctx.lineTo(f.tx, f.ty);
+      ctx.stroke();
+      ctx.globalAlpha = 0.8 * k;
+      ctx.strokeStyle = pal.brass[1];
+      const r = 10 + 22 * ease;
+      ctx.beginPath();
+      ctx.arc(f.tx, f.ty, r, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (f.kind === 'spawn') {
+      // 母巢产仔：腹部向外的弧圈
+      ctx.strokeStyle = '#b8b060';
+      ctx.globalAlpha = 0.75 * k;
+      ctx.lineWidth = 3;
+      const r = 18 + 34 * ease;
+      ctx.beginPath();
+      ctx.arc(f.tx, f.ty, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 }
 
@@ -622,6 +805,7 @@ export function drawScene(
   blood.drawStains(ctx);
   drawDebris(ctx, world, sprites);
   drawZombies(ctx, world, sprites);
+  drawBossFx(ctx, world, t);
   drawTracers(ctx, world, t);
   drawProjectiles(ctx, world);
   blood.drawFx(ctx);

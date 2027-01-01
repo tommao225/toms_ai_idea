@@ -124,6 +124,11 @@ export type EnemyKind =
   | 'pontifex'
   | 'wellspring';
 
+/** 贫铀弹等改装的增伤对象：壮尸与所有首领（活动僵尸与尸山个体共用同一判定） */
+export function isBigZombie(kind: EnemyKind): boolean {
+  return kind === 'brute' || enemyDefs[kind]?.tier === 'boss';
+}
+
 /** 喷火塔点燃：每秒 3 伤害，持续 4 秒（燃烧层数按武器数据接入） */
 export const BURN_DPS = 3;
 export const BURN_SECONDS = 4;

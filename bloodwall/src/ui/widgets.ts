@@ -10,6 +10,9 @@ export interface Hit {
   arg?: unknown;
 }
 
+export type MetaTab = 'blueprint' | 'perk' | 'buff';
+export type QmTab = 'shop' | 'upgrade' | 'intel';
+
 export interface UiView {
   meta: import('../world/meta').MetaSave;
   world: import('../world/world').World;
@@ -19,6 +22,10 @@ export interface UiView {
   screen: string;
   /** 音效是否静音（开始页音效开关显示用） */
   muted: boolean;
+  /** 局外整备当前页签 */
+  metaTab: MetaTab;
+  /** 军需整备当前页签 */
+  qmTab: QmTab;
 }
 
 const FONT = '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif';
@@ -174,6 +181,8 @@ export interface BtnOpts {
   small?: boolean;
   sub?: string;
   tier?: Tier;
+  /** 按钮文字字号（缺省 small 14 / 普通 17；触控大按钮用 26–30） */
+  fontSize?: number;
 }
 
 /** 画一个按钮并把命中区推进 hits；返回命中区 */
@@ -206,7 +215,7 @@ export function button(
   ctx.strokeStyle = disabled ? pal.structure[0] : border;
   ctx.lineWidth = opts.selected || opts.primary ? 3 : 2;
   ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-  const size = opts.small ? 14 : 17;
+  const size = opts.fontSize ?? (opts.small ? 14 : 17);
   const col = disabled ? '#6b6a60' : opts.primary ? '#fff1e0' : pal.ui.text;
   if (opts.sub) {
     text(ctx, label, x + w / 2, y + h / 2 - 8, size, col, 'center', !disabled);
@@ -237,4 +246,47 @@ export function pageBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number
   ctx.fillRect(0, 86, w, 2);
   text(ctx, title, 48, 44, 34, pal.ui.text, 'left', true);
   if (subtitle) text(ctx, subtitle, w - 48, 44, 16, pal.ui.muted, 'right');
+}
+
+/** 大页头（手机触控页面用）：高 132，标题 44px，右侧可放副标题 */
+export function pageHeader(ctx: CanvasRenderingContext2D, w: number, title: string, subtitle?: string): void {
+  ctx.fillStyle = pal.background[0];
+  ctx.fillRect(0, 0, w, 1080);
+  ctx.fillStyle = 'rgba(18,19,16,0.92)';
+  ctx.fillRect(0, 0, w, 132);
+  ctx.fillStyle = pal.brass[1];
+  ctx.fillRect(0, 132, w, 2);
+  text(ctx, title, 48, 66, 44, pal.ui.text, 'left', true);
+  if (subtitle) text(ctx, subtitle, w - 48, 66, 28, pal.ui.muted, 'right');
+}
+
+/** 页签栏：等分宽、高 112；选中态黄铜描边 + 底部亮条，命中区 act 带页签 id */
+export function tabBar(
+  ctx: CanvasRenderingContext2D,
+  hits: Hit[],
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  tabs: { id: string; label: string }[],
+  active: string,
+  act: string,
+): void {
+  const gap = 12;
+  const tw = (w - gap * (tabs.length - 1)) / tabs.length;
+  tabs.forEach((t, i) => {
+    const tx = Math.round(x + i * (tw + gap));
+    const on = t.id === active;
+    hits.push({ x: tx, y, w: Math.round(tw), h, act, arg: t.id });
+    ctx.fillStyle = on ? '#2c3022' : '#191b16';
+    ctx.fillRect(tx, y, Math.round(tw), h);
+    ctx.strokeStyle = on ? pal.brass[2] : pal.structure[1];
+    ctx.lineWidth = on ? 3 : 2;
+    ctx.strokeRect(tx + 1, y + 1, Math.round(tw) - 2, h - 2);
+    if (on) {
+      ctx.fillStyle = pal.brass[2];
+      ctx.fillRect(tx, y + h - 6, Math.round(tw), 6);
+    }
+    text(ctx, t.label, tx + tw / 2, y + h / 2 + 1, on ? 32 : 28, on ? pal.ui.text : pal.ui.muted, 'center', on);
+  });
 }

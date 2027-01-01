@@ -171,9 +171,12 @@ for (const id of heavyIds) {
 must(weaponById.missile.salvo === 6, '导弹应为六联装（齐射 6 枚）');
 must(weaponById.metalstorm.burstSeconds === 4 && weaponById.lasercannon.duration === 3, '金属风暴持续 4 秒、激光炮持续 3 秒');
 must(
-  weaponById.metalstorm.burstRounds * weaponById.metalstorm.damage >= 4500,
+  weaponById.metalstorm.burstRounds * weaponById.metalstorm.damage >= 6000,
   '金属风暴单次触发的总伤害（弹数 × 单发伤害）应与其他绝境武器同量级',
 );
+must(weaponById.missile.damage >= 90, '导弹单枚伤害应足够打疼后期移动僵尸与尸山个体');
+must(weaponById.metalstorm.damage >= 5, '金属风暴单发伤害应足够打疼后期移动僵尸与尸山个体');
+must(weaponById.lasercannon.dps >= 130, '激光炮每秒伤害应足够打疼后期移动僵尸与尸山个体');
 must(weaponById.missile.kill.radius <= 3000, '导弹单枚杀伤半径不应接近全屏');
 for (const id of economy.startingLoadout) must(id in weaponById, `初始武器 ${id} 不存在`);
 for (const id of economy.basePool.weapons) {
@@ -310,6 +313,29 @@ allWaves.forEach((w, i) => {
 must(waves.bossAtPct > 0 && waves.bossAtPct < 1, '首领入场时点比例应在 0–1 之间');
 must(waves.residualCarrySec > 0, '波末残兵并入窗口应为正数');
 must(Array.isArray(waves.hpByAct) && waves.hpByAct.length === 5 && waves.hpByAct.every((v) => v > 0), '每幕血量倍率 hpByAct 应为 5 个正数');
+for (let i = 1; i < waves.hpByAct.length; i++) {
+  must(waves.hpByAct[i] > waves.hpByAct[i - 1], '每幕血量倍率 hpByAct 应逐幕递增');
+}
+// 首领实际血量（基础 × DEMO_HP 2.2 × 波次倍率）应逐幕递增，且后三幕控制在合理区间（避免收尾集火拖沓）
+{
+  const bossByWave = [
+    [3, 'butcher'],
+    [6, 'hive'],
+    [9, 'colossus'],
+    [12, 'pontifex'],
+    [15, 'wellspring'],
+  ];
+  const perAct = waves.wavesPerAct || 3;
+  const effs = bossByWave.map(([wave, id]) => {
+    const def = enemies.types.find((e) => e.id === id);
+    const actIdx = Math.min(waves.hpByAct.length - 1, Math.floor((wave - 1) / perAct));
+    const within = (wave - 1) % perAct;
+    const mult = waves.hpByAct[actIdx] + waves.hpPerWaveInAct * within;
+    return def.hp * 2.2 * mult;
+  });
+  for (let i = 1; i < effs.length; i++) must(effs[i] > effs[i - 1], `首领实际血量应逐幕递增（第 ${i} 个为 ${effs[i].toFixed(0)}）`);
+  must(effs[2] <= 6500 && effs[3] <= 7000 && effs[4] <= 9000, `后三幕首领实际血量应受控（当前 ${effs.slice(2).map((v) => Math.round(v)).join('/')}）`);
+}
 must(typeof waves.hpPerWaveInAct === 'number' && waves.hpPerWaveInAct >= 0, '幕内逐波血量成长 hpPerWaveInAct 应为非负数');
 must(typeof waves.countPerWave === 'number' && waves.countPerWave === 0, '15 波基础 spawnCount 已含锯齿曲线，countPerWave 应为 0（防双重成长）');
 for (const a of waves.acts) {

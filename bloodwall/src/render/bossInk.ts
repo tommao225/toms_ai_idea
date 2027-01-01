@@ -10,7 +10,7 @@ export function b(g: G, W: number, H: number, x0: number, y0: number, x1: number
   g.fillRect(px, py, pw, ph);
 }
 
-const FRAME_SWAY = [0, 1, 0, -1];
+const FRAME_SWAY = [0, 1.8, 0, -1.8];
 export const sway = (f: number): number => FRAME_SWAY[((f % 4) + 4) % 4];
 
 export const BONE = '#c9bd9a';

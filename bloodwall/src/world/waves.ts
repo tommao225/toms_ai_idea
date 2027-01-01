@@ -110,19 +110,19 @@ export function waveHasBoss(def: WaveDef): boolean {
 
 /**
  * 本波各兵种实际出怪数：首领保持基础数量，其余按围城契约与波次成长放大；
- * 再把「出怪 + 上一波残兵」的总数四舍五入到最近的 10 的倍数，差额记在数量最多的非首领兵种上。
+ * 最后把总数对齐到最近的 10 的倍数（差额记在数量最多的非首领兵种上）。
+ * 目标只由本波数据与契约决定，不读取上一波击杀/残兵，下一波目标固定。
  */
 export function waveMixCounts(
   def: WaveDef,
   contractLevel = 0,
-  residual = 0,
 ): { kind: string; count: number }[] {
   const scale = (1 + 0.1 * Math.max(0, contractLevel)) * waveCountMult(def.wave);
   const rows = Object.entries(def.mix).map(([kind, raw]) => {
     const boss = (enemyTier[kind] ?? 'normal') === 'boss';
     return { kind, boss, count: boss ? raw : Math.round(raw * scale) };
   });
-  const total = rows.reduce((n, r) => n + r.count, 0) + Math.max(0, residual);
+  const total = rows.reduce((n, r) => n + r.count, 0);
   let diff = Math.round(total / 10) * 10 - total;
   if (diff !== 0) {
     const adj = rows.filter((r) => !r.boss && r.count > 0).sort((a, b) => b.count - a.count);
@@ -152,7 +152,6 @@ export function buildWaveQueue(
   def: WaveDef,
   contractLevel = 0,
   rng: () => number = Math.random,
-  residual = 0,
 ): SpawnItem[] {
   const dur = def.durationSec;
   const q: SpawnItem[] = [];
@@ -163,7 +162,7 @@ export function buildWaveQueue(
   };
   const [r0, r1] = waveCfg.regularWindow;
   const [s0, s1] = waveCfg.specialWindow;
-  for (const { kind, count } of waveMixCounts(def, contractLevel, residual)) {
+  for (const { kind, count } of waveMixCounts(def, contractLevel)) {
     const tier = enemyTier[kind] ?? 'normal';
     if (tier === 'boss') {
       add(kind as EnemyKind, count, dur * waveCfg.bossAtPct, dur * waveCfg.bossAtPct);

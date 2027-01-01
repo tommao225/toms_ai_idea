@@ -103,7 +103,7 @@
       "slot": "general",
       "role": "锥形点燃尸山，靠燃烧扩散",
       "sprite": "turret_flamer",
-      "rangeFactor": 0.90,
+      "rangeFactor": 0.9,
       "dps": 16,
       "upgradeText": {
         "l2": "燃烧层数 +1",
@@ -187,7 +187,7 @@
       "rangeFactor": 1,
       "cooldown": 45,
       "salvo": 6,
-      "damage": 40,
+      "damage": 100,
       "upgradeText": {
         "l2": "齐射 +2",
         "l3": "冷却 -20%"
@@ -217,7 +217,7 @@
       "cooldown": 30,
       "burstRounds": 1200,
       "burstSeconds": 4,
-      "damage": 4,
+      "damage": 6,
       "upgradeText": {
         "l2": "弹数 +25%",
         "l3": "冷却 -25%"
@@ -244,7 +244,7 @@
       "sprite": "turret_lasercannon",
       "rangeFactor": 1,
       "cooldown": 60,
-      "dps": 90,
+      "dps": 150,
       "duration": 3,
       "upgradeText": {
         "l2": "伤害 +15%",

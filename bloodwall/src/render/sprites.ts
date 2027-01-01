@@ -1,4 +1,5 @@
 import { pal, outline } from './palette';
+import { oval, poly, px, slant, taper } from './pixelInk';
 import { K, enemyDefs } from '../world/config';
 import { drawBossBase } from './bossSprites';
 
@@ -93,12 +94,10 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     cloth2: '#566348',
     pants: '#2f342b',
     extra: (g, f) => {
-      // 头上缠着褪色布带，跑动时布尾上下摆
-      g.fillStyle = '#7f8a5a';
-      g.fillRect(7, 4, 10, 1);
-      g.fillStyle = '#657048';
-      g.fillRect(17, 5, 3, 1);
-      g.fillRect(20, 6, 2, 1 + (f % 2));
+      // 头上缠着褪色布带，布尾在脑后斜飘
+      slant(g, 6.6, 4.6, 14.2, 4.2, 1.6, '#7f8a5a');
+      slant(g, 14.2, 4.4, 18.0, 5.6, 1.3, '#657048');
+      px(g, 17.6, 5.8 + (f % 2), 2.2, 1, '#657048');
     },
   },
   sprinter: {
@@ -109,16 +108,12 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     pants: '#3a332c',
     extra: (g, f) => {
       // 赤红头带 + 外露肋骨
-      g.fillStyle = '#b23a34';
-      g.fillRect(7, 4, 10, 1);
-      g.fillRect(4, 5, 3, 1);
-      g.fillRect(3, 6 + (f % 2), 3, 1);
-      g.fillStyle = '#d0c6a4';
-      g.fillRect(8, 23, 5, 1);
-      g.fillRect(8, 26, 4, 1);
-      g.fillStyle = '#f0e4c2';
-      g.fillRect(8, 24, 1, 1);
-      g.fillRect(10, 24, 1, 1);
+      slant(g, 6.4, 4.6, 14.0, 4.2, 1.7, '#b23a34');
+      slant(g, 14.0, 4.4, 18.4, 6.2 + (f % 2), 1.4, '#b23a34');
+      slant(g, 8.2, 23.6, 11.6, 24.4, 1.2, '#d0c6a4');
+      slant(g, 8.2, 25.8, 11.0, 26.6, 1.0, '#d0c6a4');
+      px(g, 8.6, 24.2, 1, 1, '#f0e4c2');
+      px(g, 10.4, 24.8, 1, 1, '#f0e4c2');
     },
   },
   stout: {
@@ -127,17 +122,12 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     cloth2: '#68563c',
     pants: '#2f2a22',
     extra: (g) => {
-      // 鼓起的肚子 + 皮带铜扣
-      g.fillStyle = '#4a3d2c';
-      g.fillRect(5, 25, 14, 6);
-      g.fillStyle = '#665440';
-      g.fillRect(6, 25, 8, 2);
-      g.fillStyle = '#2c251c';
-      g.fillRect(5, 31, 14, 1);
-      g.fillStyle = '#c9a24a';
-      g.fillRect(11, 31, 2, 1);
-      g.fillStyle = '#2b2f28';
-      g.fillRect(9, 33, 1, 1);
+      // 鼓起的肚子（椭圆）+ 斜皮带铜扣
+      oval(g, 11.2, 26.6, 6.4, 5.0, '#4a3d2c');
+      oval(g, 10.0, 24.8, 3.6, 2.2, '#665440');
+      slant(g, 5.4, 30.6, 17.0, 29.6, 1.6, '#2c251c');
+      px(g, 10.8, 29.4, 2, 2, '#c9a24a');
+      px(g, 8.8, 32.4, 1, 1, '#2b2f28');
     },
   },
   brute: {
@@ -146,22 +136,15 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     cloth2: '#54443a',
     pants: '#2a2420',
     extra: (g) => {
-      // 隆起肩背、肩甲与胸口旧伤
-      g.fillStyle = '#3a3f35';
-      g.fillRect(3, 15, 5, 4);
-      g.fillRect(16, 15, 5, 4);
-      g.fillStyle = '#55604c';
-      g.fillRect(4, 15, 4, 1);
-      g.fillRect(17, 15, 3, 1);
-      g.fillStyle = '#2b2f28';
-      g.fillRect(3, 18, 5, 1);
-      g.fillRect(16, 18, 5, 1);
-      g.fillStyle = '#7a1e27';
-      g.fillRect(10, 22, 1, 5);
-      g.fillRect(13, 24, 1, 4);
-      g.fillStyle = '#9b8f6a';
-      g.fillRect(9, 22, 1, 1);
-      g.fillRect(9, 26, 1, 1);
+      // 斜切肩甲 + 斜向胸口旧伤
+      poly(g, [[5.0, 15.2], [9.4, 15.8], [10.0, 19.2], [5.4, 18.4]], '#3a3f35');
+      slant(g, 5.6, 15.6, 9.2, 16.0, 1.2, '#55604c');
+      poly(g, [[13.8, 14.0], [18.0, 14.4], [18.4, 18.2], [13.8, 17.0]], '#3a3f35');
+      slant(g, 14.4, 14.4, 17.6, 14.8, 1.2, '#55604c');
+      slant(g, 9.6, 21.8, 11.6, 25.6, 1.4, '#7a1e27');
+      slant(g, 12.2, 23.6, 13.2, 26.6, 1.1, '#7a1e27');
+      px(g, 9.4, 21.4, 1, 1, '#9b8f6a');
+      px(g, 9.4, 25.0, 1, 1, '#9b8f6a');
     },
   },
   climber: {
@@ -170,17 +153,17 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     cloth2: '#565c56',
     pants: '#2f332c',
     extra: (g, f, climb) => {
-      // 攀爬背带、腰侧绳圈与前爪铁钩
-      g.fillStyle = '#5a5f4a';
-      g.fillRect(6, 20, 11, 1);
-      g.fillRect(15, 20, 1, 8);
-      g.fillStyle = '#8a6a32';
-      for (let i = 0; i < 3; i++) g.fillRect(16, 27 + i * 2, 4, 1);
-      g.fillStyle = '#959892';
-      const armY = climb ? 12 : 17 + (f % 2);
-      g.fillRect(0, armY, 3, 2);
-      g.fillRect(1, armY - 2, 1, 2);
-      g.fillRect(1, armY - 4, 1, 2);
+      // 斜挎背带、腰侧斜挂绳圈与前爪铁钩
+      slant(g, 14.4, 16.2, 8.2, 28.0, 1.5, '#5a5f4a');
+      px(g, 15.4, 26.4, 3.2, 1.4, '#8a6a32');
+      px(g, 15.8, 28.4, 3.0, 1.3, '#8a6a32');
+      px(g, 15.4, 30.4, 2.8, 1.2, '#8a6a32');
+      const armSw = climb ? 0 : [1, -1, 1, -1][((f % 4) + 4) % 4];
+      const wx = climb ? 2.0 : 1.6 - armSw * 0.6;
+      const wy = climb ? 9.2 : 25.4 + armSw * 1.0;
+      slant(g, wx - 0.8, wy - 1.0, wx - 2.6, wy - 4.2, 1.1, '#959892');
+      px(g, wx - 3.6, wy - 5.0, 2, 1, '#959892');
+      px(g, wx - 4.0, wy - 4.2, 1, 2, '#959892');
     },
   },
   spitter: {
@@ -190,18 +173,14 @@ const ZOMBIE_STYLES: Record<string, Partial<ZombieStyle>> = {
     eye: '#c8e05a',
     pants: '#2c3026',
     extra: (g, f) => {
-      // 背上的酸囊与嘴角滴落的酸液
-      g.fillStyle = '#5b6b34';
-      g.fillRect(15, 16, 5, 5);
-      g.fillRect(16, 22, 5, 5);
-      g.fillStyle = '#a9c24a';
-      g.fillRect(16, 17, 3, 3);
-      g.fillRect(17, 23, 3, 3);
-      g.fillStyle = '#d4e27a';
-      g.fillRect(17, 18, 1, 1);
-      g.fillRect(18, 24, 1, 1);
-      g.fillStyle = '#a9c24a';
-      g.fillRect(9, 13, 2, 1 + (f % 2));
+      // 背上斜挂的酸囊与嘴角滴落的酸液
+      oval(g, 16.6, 18.4, 3.0, 3.4, '#5b6b34');
+      oval(g, 16.6, 18.2, 1.8, 1.9, '#a9c24a');
+      px(g, 16.2, 17.6, 1, 1, '#d4e27a');
+      oval(g, 17.2, 24.4, 2.7, 3.1, '#5b6b34');
+      oval(g, 17.2, 24.2, 1.6, 1.7, '#a9c24a');
+      px(g, 16.9, 23.8, 1, 1, '#d4e27a');
+      px(g, 6.4, 10.8, 1, 1 + (f % 2), '#a9c24a');
     },
   },
 };
@@ -210,110 +189,102 @@ function zombieStyle(id: string): ZombieStyle {
   return { ...BASE_STYLE, ...(ZOMBIE_STYLES[id] ?? {}) };
 }
 
-/** 24×43 站立僵尸（朝左），frame 0..3 行走，climb 时双臂上举；五官/肋骨/破衣/四肢都在新像素预算内 */
+/**
+ * 24×43 站立僵尸（朝左）：用斜向肢体（肩-肘-手、髋-膝-踝、颅顶弧线与斜下颌）
+ * 搭出连续骨架；frame 0..3 行走，climb 时双臂斜上举、双腿斜蹬。
+ */
 function drawZombieBase(g: CanvasRenderingContext2D, frame: number, climb: boolean, st: ZombieStyle): void {
   const S = st.skin;
   const f = ((frame % 4) + 4) % 4;
-  const armY = climb ? [11, 16] : [17 + (f % 2), 22 + (f % 2)];
+  const swing = climb ? 0 : [2, 0, -2, 0][f];
+  const armSw = climb ? 0 : [1, -1, 1, -1][f];
 
-  // 头部：颅顶/颧骨/眼窝/下颌/牙列
-  g.fillStyle = S[0];
-  g.fillRect(8, 3, 9, 10);
-  g.fillStyle = S[1];
-  g.fillRect(8, 3, 8, 9);
-  g.fillStyle = S[2];
-  g.fillRect(8, 3, 7, 2);
-  g.fillStyle = S[3];
-  g.fillRect(9, 4, 2, 2);
-  g.fillRect(14, 6, 1, 2);
-  g.fillStyle = S[0];
-  g.fillRect(8, 6, 9, 1);
-  g.fillStyle = st.eye;
-  g.fillRect(9, 7, 2, 1);
-  g.fillRect(13, 7, 2, 1);
-  g.fillStyle = S[0];
-  g.fillRect(9, 8, 1, 1);
-  g.fillRect(13, 8, 1, 1);
-  g.fillRect(8, 11, 9, 2);
-  g.fillStyle = S[2];
-  g.fillRect(8, 11, 3, 1);
-  g.fillStyle = '#d8d3a8';
-  g.fillRect(11, 12, 1, 1);
-  g.fillRect(13, 12, 1, 1);
-  g.fillStyle = S[0];
-  g.fillRect(10, 13, 4, 1);
+  // 后臂（在躯干之后，暗一档）
+  const shB = [14.9, 16.0];
+  const elB = climb ? [12.4, 13.2] : [18.2 + armSw * 0.5, 20.4 - armSw * 0.4];
+  const wrB = climb ? [7.4, 9.4] : [19.1 + armSw * 0.6, 24.6 - armSw * 1.2];
+  taper(g, shB[0], shB[1], elB[0], elB[1], 3.6, 3.0, S[0]);
+  oval(g, elB[0], elB[1], 1.7, 1.7, S[0]);
+  taper(g, elB[0], elB[1], wrB[0], wrB[1], 3.0, 2.4, S[0]);
+  oval(g, wrB[0], wrB[1], 1.5, 1.5, S[0]);
+  px(g, wrB[0] - 1.6, wrB[1] + (climb ? -2.4 : 1.2), 1, 2.2, S[0]);
+  px(g, wrB[0] + 0.4, wrB[1] + (climb ? -2.6 : 1.4), 1, 2.2, S[0]);
 
-  // 颈、驼背躯干、胸肋
-  g.fillStyle = S[0];
-  g.fillRect(10, 13, 4, 3);
-  g.fillStyle = S[1];
-  g.fillRect(10, 14, 3, 2);
-  g.fillStyle = S[0];
-  g.fillRect(6, 16, 12, 15);
-  g.fillStyle = S[1];
-  g.fillRect(6, 16, 10, 14);
-  g.fillStyle = S[2];
-  g.fillRect(7, 16, 7, 4);
-  g.fillRect(7, 16, 4, 2);
-  g.fillStyle = S[3];
-  g.fillRect(8, 17, 3, 1);
-  g.fillStyle = S[0];
-  g.fillRect(15, 19, 3, 10);
-  g.fillStyle = S[2];
-  g.fillRect(8, 21, 1, 3);
-  g.fillRect(10, 21, 1, 3);
-  g.fillRect(12, 21, 1, 2);
-  g.fillStyle = S[0];
-  g.fillRect(8, 22, 5, 1);
+  // 双腿：髋 → 膝 → 踝，行走时前后斜跨，攀爬时斜蹬
+  const hipF = [10.4, 29.2];
+  const hipB = [14.2, 29.2];
+  const kneeF = climb ? [7.6, 34.2] : [8.0 - swing * 0.45, 34.8];
+  const ankleF = climb ? [5.4, 38.6] : [6.0 - swing * 0.95, 40.3];
+  const kneeB = climb ? [16.8, 34.2] : [15.7 + swing * 0.45, 35.2];
+  const ankleB = climb ? [19.0, 38.6] : [16.5 + swing * 0.95, 40.3];
 
-  // 破衣：下摆撕边、破洞与褶皱
-  g.fillStyle = st.cloth;
-  g.fillRect(7, 21, 8, 8);
-  g.fillStyle = st.cloth2;
-  g.fillRect(8, 24, 2, 4);
-  g.fillRect(12, 22, 2, 2);
-  g.fillStyle = S[1];
-  g.fillRect(11, 23, 2, 2);
-  g.fillRect(9, 27, 2, 1);
-  g.fillStyle = st.cloth;
-  g.fillRect(8, 29, 2, 1);
-  g.fillRect(12, 29, 2, 1);
+  taper(g, hipB[0], hipB[1], kneeB[0], kneeB[1], 4.4, 3.6, st.pants);
+  oval(g, kneeB[0], kneeB[1], 1.9, 1.9, st.pants);
+  taper(g, kneeB[0], kneeB[1], ankleB[0], ankleB[1], 3.6, 2.8, st.pants);
+  taper(g, hipF[0], hipF[1], kneeF[0], kneeF[1], 4.6, 3.8, st.pants);
+  oval(g, kneeF[0], kneeF[1], 2.0, 2.0, st.pants);
+  taper(g, kneeF[0], kneeF[1], ankleF[0], ankleF[1], 3.8, 2.9, st.pants);
+  // 前腿大腿高光与膝头
+  slant(g, hipF[0] - 1.4, hipF[1] + 0.8, kneeF[0] - 0.8, kneeF[1] - 1.0, 1.0, S[2]);
+  px(g, kneeF[0] - 0.6, kneeF[1] - 1.2, 1.4, 1, S[3]);
 
-  // 双臂与手指
-  g.fillStyle = S[0];
-  g.fillRect(0, armY[0] - 1, 8, 4);
-  g.fillRect(1, armY[1] - 1, 7, 4);
-  g.fillStyle = S[1];
-  g.fillRect(1, armY[0], 7, 3);
-  g.fillRect(2, armY[1] + 1, 6, 3);
-  g.fillStyle = S[3];
-  g.fillRect(2, armY[0], 4, 1);
-  g.fillRect(0, armY[0] + 1, 2, 2);
-  g.fillStyle = S[2];
-  g.fillRect(0, armY[1] + 2, 2, 2);
-  g.fillStyle = S[3];
-  g.fillRect(0, armY[0] + 3, 1, 1);
-  g.fillRect(0, armY[1] + 4, 1, 1);
+  // 靴子：斜向脚掌 + 深色鞋底
+  const boot = (ax: number, ay: number, climbing: boolean): void => {
+    if (climbing) {
+      poly(g, [[ax - 2.6, ay - 1.2], [ax + 1.8, ay + 0.2], [ax + 1.4, ay + 2.8], [ax - 2.8, ay + 1.4]], S[0]);
+      slant(g, ax - 2.8, ay + 1.4, ax + 1.4, ay + 2.8, 1.0, '#1c1815');
+    } else {
+      poly(g, [[ax - 3.2, ay + 0.8], [ax + 2.4, ay - 0.2], [ax + 2.8, 42.6], [ax - 3.0, 42.6]], S[0]);
+      slant(g, ax - 3.0, 41.6, ax + 2.8, 41.6, 1.4, '#1c1815');
+    }
+  };
+  boot(ankleB[0], ankleB[1], climb);
+  boot(ankleF[0], ankleF[1], climb);
 
-  // 双腿：裤腿、膝盖、靴子，按步态前后错开
-  const strides = climb ? [[-1, 1], [1, -1], [-1, 1], [1, -1]] : [[-2, 2], [0, 0], [2, -2], [0, 0]];
-  const [s1, s2] = strides[f];
-  g.fillStyle = st.pants;
-  g.fillRect(8 + s1, 30, 4, 11);
-  g.fillRect(13 + s2, 30, 4, 11);
-  g.fillStyle = S[0];
-  g.fillRect(8 + s1, 30, 1, 11);
-  g.fillRect(13 + s2, 30, 1, 11);
-  g.fillStyle = S[2];
-  g.fillRect(10 + s1, 35, 1, 2);
-  g.fillRect(15 + s2, 35, 1, 2);
-  g.fillStyle = S[0];
-  g.fillRect(7 + s1, 39, 5, 4);
-  g.fillRect(12 + s2, 39, 5, 4);
-  g.fillStyle = '#1c1815';
-  g.fillRect(7 + s1, 41, 5, 2);
-  g.fillRect(12 + s2, 41, 5, 2);
-  // 种类配件画在底色之后、描边之前
+  // 颈（斜接肩）与躯干（驼背前倾、肩斜腰收）
+  taper(g, 10.2, 11.2, 11.6, 15.8, 3.2, 4.4, S[0]);
+  poly(g, [[8.6, 16.4], [14.6, 15.0], [16.4, 22.4], [15.2, 29.6], [9.2, 30.2], [6.6, 24.4], [6.4, 19.4]], S[1]);
+  poly(g, [[11.0, 15.4], [14.8, 15.0], [16.2, 21.8], [14.6, 20.0], [12.4, 17.2]], S[2]);
+  poly(g, [[14.6, 20.0], [16.2, 22.6], [15.1, 29.4], [9.4, 30.0], [9.6, 27.4], [13.4, 26.6]], S[0]);
+  // 肋骨（斜向）
+  slant(g, 7.4, 19.4, 10.4, 20.4, 1.2, S[3]);
+  slant(g, 7.2, 21.0, 10.2, 21.8, 1.0, S[0]);
+
+  // 破衣：斜下摆与撕口
+  poly(g, [[7.0, 22.0], [15.6, 20.8], [15.6, 27.6], [14.2, 30.4], [12.6, 28.0], [11.0, 30.6], [9.4, 28.2], [7.6, 30.2]], st.cloth);
+  poly(g, [[7.4, 22.2], [13.8, 21.0], [13.4, 23.0], [8.0, 24.0]], st.cloth2);
+  poly(g, [[11.8, 24.5], [13.8, 24.0], [13.6, 26.5], [12.0, 26.0]], S[1]);
+  px(g, 9, 26, 1, 2, st.cloth2);
+
+  // 前臂：肩 → 肘 → 腕 两段斜肢
+  const shF = [8.6, 17.2];
+  const elF = climb ? [4.8, 13.6] : [4.6 - armSw * 0.5, 21.0 - armSw * 0.4];
+  const wrF = climb ? [2.0, 9.2] : [1.6 - armSw * 0.6, 25.4 + armSw * 1.0];
+  taper(g, shF[0], shF[1], elF[0], elF[1], 3.6, 3.0, S[0]);
+  oval(g, elF[0], elF[1], 1.8, 1.8, S[1]);
+  taper(g, elF[0], elF[1], wrF[0], wrF[1], 3.0, 2.4, S[1]);
+  slant(g, shF[0] - 0.4, shF[1] - 0.2, elF[0] - 0.4, elF[1] - 0.4, 1.2, S[2]);
+  oval(g, wrF[0], wrF[1], 1.6, 1.6, S[1]);
+  // 手掌与斜向手指
+  px(g, wrF[0] - 1.9, wrF[1] + (climb ? -2.6 : 0.6), 1, 2.4, S[3]);
+  px(g, wrF[0] + 0.1, wrF[1] + (climb ? -3.0 : 0.8), 1, 2.6, S[1]);
+  px(g, wrF[0] + 1.4, wrF[1] + (climb ? -2.2 : 0.6), 1, 1.8, S[1]);
+
+  // 头：卵形颅顶 + 前探下颌（朝左）+ 斜眼窝与斜裂嘴
+  oval(g, 10.4, 6.8, 4.3, 4.4, S[0]);
+  oval(g, 10.2, 6.6, 3.9, 3.9, S[1]);
+  oval(g, 11.0, 5.6, 2.6, 2.2, S[2]);
+  poly(g, [[6.2, 8.2], [9.4, 9.0], [9.4, 12.2], [7.2, 11.4]], S[1]);
+  slant(g, 12.8, 7.6, 13.6, 10.6, 1.2, S[0]);
+  px(g, 11.6, 8.4, 1, 2, S[3]);
+  slant(g, 7.2, 6.2, 9.4, 6.8, 1.4, S[0]);
+  px(g, 8.0, 6.6, 1, 1, st.eye);
+  slant(g, 11.0, 6.4, 13.0, 6.9, 1.2, S[0]);
+  px(g, 11.6, 6.8, 1, 1, st.eye);
+  slant(g, 7.2, 10.0, 10.8, 10.9, 1.0, '#2a201c');
+  px(g, 8.0, 10.2, 1, 1, '#d8d3a8');
+  px(g, 9.4, 10.6, 1, 1, '#d8d3a8');
+  // 种类配件画在骨架之后、描边之前
   st.extra?.(g, f, climb);
 }
 
@@ -364,12 +335,9 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-/** 用 3px 宽的方块斜着铺一条胳膊 / 腿 */
+/** 3px 粗的斜肢：用锥形条铺出阶梯斜边 */
 function limb(g: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number, len: number, color: string): void {
-  g.fillStyle = color;
-  for (let i = 0; i < len; i++) {
-    g.fillRect(Math.round(x + dx * i), Math.round(y + dy * i), 3, 3);
-  }
+  taper(g, x + 1, y + 1, x + dx * len + 1, y + dy * len + 1, 3.0, 2.8, color);
 }
 
 const BODY_W = 44;
@@ -393,89 +361,96 @@ export interface CorpseBank {
 
 const ri = (rng: Rng, a: number, b: number): number => a + Math.floor(rng() * (b - a + 1));
 
-/** 9×9 圆角僵尸头。mode: 0 仰面、1 朝右、-1 朝左、2 面朝下只露侧脸 */
+/** 9×9 圆角僵尸头：卵形颅骨 + 偏斜下颌，按朝向调整头发、眼与嘴 */
 function corpseHead(g: CanvasRenderingContext2D, x: number, y: number, mode: number, rng: Rng): void {
-  g.fillStyle = Z[1];
-  g.fillRect(x + 1, y, 7, 9);
-  g.fillRect(x, y + 1, 9, 7);
-  g.fillStyle = Z[2];
-  g.fillRect(x + 1, y + 1, 6, 2);
-  g.fillStyle = Z[0];
-  g.fillRect(x, y + 7, 9, 2);
-  g.fillRect(x + 7, y + 2, 2, 5);
-  // 颧骨高光与下颌阴影：与活僵尸 24×43 的五官画法对齐
-  g.fillStyle = Z[3];
-  g.fillRect(x + 2, y + 3, 2, 1);
-  g.fillStyle = Z[0];
-  g.fillRect(x + 4, y + 8, 4, 1);
+  const cx = x + 4.5;
+  const cy = y + 4.4;
+  oval(g, cx, cy, 4.4, 4.3, Z[1]);
+  oval(g, cx + 0.3, cy - 0.8, 3.2, 2.3, Z[2]);
+  // 偏斜下颌
+  poly(g, [[x + 0.4, cy + 0.6], [x + 4.4, cy + 1.1], [x + 4.2, y + 8.9], [x + 1.6, y + 7.7]], Z[1]);
+  slant(g, x + 0.8, y + 7.0, x + 4.2, y + 7.8, 1.2, Z[0]);
+  slant(g, x + 7.8, y + 2.0, x + 8.2, y + 6.4, 1.2, Z[0]);
   // 头发（后脑 / 头顶）
   g.fillStyle = HAIR;
   if (mode === 1) {
-    g.fillRect(x, y + 1, 2, 6);
-    g.fillRect(x + 1, y, 4, 1);
+    slant(g, x + 0.4, y + 4.6, x + 1.2, y + 1.4, 2.0, HAIR);
+    slant(g, x + 1.2, y + 1.2, x + 5.6, y + 1.0, 1.6, HAIR);
   } else if (mode === -1) {
-    g.fillRect(x + 7, y + 1, 2, 6);
-    g.fillRect(x + 4, y, 4, 1);
+    slant(g, x + 7.6, y + 4.6, x + 6.8, y + 1.4, 2.0, HAIR);
+    slant(g, x + 6.8, y + 1.2, x + 2.4, y + 1.0, 1.6, HAIR);
   } else if (mode === 0) {
-    g.fillRect(x + 1, y, 7, 2);
+    oval(g, cx, y + 1.6, 3.2, 1.4, HAIR);
   } else {
-    g.fillRect(x + 1, y, 7, 4);
+    oval(g, cx, y + 2.0, 3.3, 1.9, HAIR);
   }
-  // 眼与口
+  // 颧骨与眼窝、嘴
+  px(g, x + 2.2, y + 3.2, 1.6, 1, Z[3]);
   if (mode === 2) {
-    g.fillStyle = EYE;
-    g.fillRect(x + 6, y + 5, 2, 1);
-    g.fillStyle = pal.blood.dark;
-    g.fillRect(x + 5, y + 7, 3, 1);
+    px(g, x + 5.8, y + 4.8, 2, 1.2, EYE);
+    slant(g, x + 4.6, y + 6.8, x + 8.0, y + 7.2, 1.3, pal.blood.dark);
   } else if (mode === 0) {
-    g.fillStyle = EYE;
-    g.fillRect(x + 2, y + 4, 2, 1);
-    g.fillRect(x + 5, y + 4, 2, 1);
-    g.fillStyle = pal.blood.dark;
-    g.fillRect(x + 3, y + 7, 4, 1);
-    if (rng() < 0.5) g.fillRect(x + 2, y + 5, 1, 2);
+    slant(g, x + 1.4, y + 4.0, x + 4.0, y + 4.4, 1.4, Z[0]);
+    slant(g, x + 4.6, y + 4.4, x + 7.2, y + 4.0, 1.4, Z[0]);
+    px(g, x + 2.0, y + 4.2, 1.6, 1.2, EYE);
+    px(g, x + 5.2, y + 4.2, 1.6, 1.2, EYE);
+    slant(g, x + 2.4, y + 7.0, x + 6.4, y + 7.3, 1.3, pal.blood.dark);
+    if (rng() < 0.5) px(g, x + 2.0, y + 5.2, 1, 2, Z[0]);
   } else if (mode === 1) {
-    g.fillStyle = EYE;
-    g.fillRect(x + 5, y + 3, 2, 2);
-    g.fillStyle = pal.blood.dark;
-    g.fillRect(x + 4, y + 6, 3, 1);
+    slant(g, x + 4.8, y + 3.6, x + 7.4, y + 3.9, 1.5, Z[0]);
+    px(g, x + 5.4, y + 3.8, 1.8, 1.4, EYE);
+    slant(g, x + 3.6, y + 6.4, x + 7.0, y + 6.8, 1.3, pal.blood.dark);
   } else {
-    g.fillStyle = EYE;
-    g.fillRect(x + 2, y + 3, 2, 2);
-    g.fillStyle = pal.blood.dark;
-    g.fillRect(x + 2, y + 6, 3, 1);
+    slant(g, x + 1.6, y + 3.6, x + 4.4, y + 3.9, 1.5, Z[0]);
+    px(g, x + 2.0, y + 3.8, 1.8, 1.4, EYE);
+    slant(g, x + 1.8, y + 6.4, x + 5.2, y + 6.8, 1.3, pal.blood.dark);
   }
 }
 
-/** 躯干：灰绿皮肤 + 破烂上衣（随机撕裂露肉、血污） */
+/** 躯干：斜切角多边形 + 破烂上衣（随机撕裂露肉、血污），不再是方盒 */
 function corpseTorso(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, rng: Rng, shirt: string): void {
-  // 去四角的肉色底，别让躯干像个正方盒子
-  g.fillStyle = Z[1];
-  g.fillRect(x + 1, y, w - 2, 1);
-  g.fillRect(x, y + 1, w, h - 2);
-  g.fillRect(x + 1, y + h - 1, w - 2, 1);
-  g.fillStyle = Z[2];
-  g.fillRect(x + 2, y + 1, w - 4, 2);
-  g.fillStyle = Z[0];
-  g.fillRect(x + 1, y + h - 2, w - 2, 2);
+  const c = 2;
+  poly(
+    g,
+    [
+      [x + c, y],
+      [x + w - c, y],
+      [x + w, y + c],
+      [x + w, y + h - c],
+      [x + w - c, y + h],
+      [x + c, y + h],
+      [x, y + h - c],
+      [x, y + c],
+    ],
+    Z[1],
+  );
+  slant(g, x + 1.6, y + 1.4, x + w - 2.4, y + 1.0, 1.8, Z[2]);
+  slant(g, x + 1.8, y + h - 1.4, x + w - 2.0, y + h - 1.8, 1.8, Z[0]);
   const sw = Math.max(4, w - 5);
-  g.fillStyle = shirt;
-  g.fillRect(x + 2, y + 2, sw, h - 5);
-  g.fillStyle = shirt === CLOTH ? CLOTH2 : CLOTH;
-  g.fillRect(x + 3, y + 2, Math.max(2, sw - 5), 1);
-  // 撕裂处露出皮肤
-  g.fillStyle = Z[2];
-  g.fillRect(x + 2 + ri(rng, 0, Math.max(0, sw - 5)), y + 3 + ri(rng, 0, Math.max(0, h - 7)), 2 + ri(rng, 0, 1), 2);
-  // 肋骨高光与衣服破洞：与活僵尸的胸肋/撕边对齐
-  g.fillStyle = Z[3];
-  g.fillRect(x + 4, y + 4, 1, 2);
-  g.fillRect(x + 6, y + 4, 1, 2);
-  g.fillStyle = CLOTH;
-  g.fillRect(x + sw - 1, y + 5, 1, 2);
+  poly(
+    g,
+    [
+      [x + 2.2, y + 2.2],
+      [x + 2.2 + sw, y + 1.8],
+      [x + 2.4 + sw, y + h - 3.0],
+      [x + 2.0, y + h - 2.6],
+    ],
+    shirt,
+  );
+  slant(g, x + 3.0, y + 2.6, x + sw, y + 2.2, 1.4, shirt === CLOTH ? CLOTH2 : CLOTH);
+  // 斜向撕裂露肉
+  const tx = x + 2 + ri(rng, 0, Math.max(0, sw - 5));
+  const ty = y + 3 + ri(rng, 0, Math.max(0, h - 7));
+  poly(g, [[tx, ty], [tx + 3.2, ty - 0.6], [tx + 3.6, ty + 2.4], [tx + 0.6, ty + 2.8]], Z[2]);
+  // 斜肋骨高光与破洞
+  slant(g, x + 4.2, y + 4.2, x + 4.8, y + 6.4, 1.2, Z[3]);
+  slant(g, x + 6.4, y + 4.0, x + 7.0, y + 6.2, 1.2, Z[3]);
+  slant(g, x + sw - 2.4, y + 5.2, x + sw - 1.6, y + 7.2, 1.2, CLOTH);
   // 血污
   if (rng() < 0.8) {
-    g.fillStyle = rng() < 0.5 ? pal.blood.dark : pal.blood.mid;
-    g.fillRect(x + 2 + ri(rng, 0, Math.max(0, sw - 3)), y + 3 + ri(rng, 0, Math.max(0, h - 7)), 2, 2);
+    const bx = x + 2 + ri(rng, 0, Math.max(0, sw - 3));
+    const by = y + 3 + ri(rng, 0, Math.max(0, h - 7));
+    slant(g, bx, by, bx + 2.6, by + 1.6, 1.6, rng() < 0.5 ? pal.blood.dark : pal.blood.mid);
   }
 }
 
@@ -685,114 +660,72 @@ function shadeCanvas(src: HTMLCanvasElement, k: number): HTMLCanvasElement {
   return c;
 }
 
-/** 半埋在尸堆里挣动的僵尸：破衣肩背 + 歪抬的头 + 一条往上刨的胳膊，f=0..3 手逐步抬高 */
+/** 半埋在尸堆里挣动的僵尸：斜肩破衣 + 歪抬的头 + 一条斜向上刨的胳膊，f=0..3 手逐步抬高 */
 function drawWriggler(g: CanvasRenderingContext2D, f: number): void {
-  // 肩背：破衣 + 露出的肩头肉，下缘没入尸堆
-  g.fillStyle = Z[1];
-  g.fillRect(8, 24, 12, 10);
-  g.fillRect(6, 27, 16, 7);
-  g.fillStyle = CLOTH;
-  g.fillRect(8, 26, 12, 8);
-  g.fillStyle = CLOTH2;
-  g.fillRect(9, 26, 8, 2);
-  g.fillRect(10, 29, 3, 3);
-  g.fillStyle = Z[0];
-  g.fillRect(6, 31, 16, 3);
-  g.fillRect(18, 26, 2, 6);
-  // 脖子
-  g.fillStyle = Z[0];
-  g.fillRect(12, 21, 4, 4);
-  // 头
+  // 斜肩躯干（下缘没入尸堆）
+  poly(g, [[7, 24], [19, 23], [21, 28], [19, 34], [6, 34], [5, 28]], Z[1]);
+  poly(g, [[8, 26], [19, 25], [20, 30.4], [8, 32]], CLOTH);
+  slant(g, 9, 26.6, 17.4, 25.9, 1.4, CLOTH2);
+  poly(g, [[9.4, 28.6], [12.6, 28.2], [12.8, 31.2], [9.6, 31.4]], CLOTH2);
+  poly(g, [[6, 31], [22, 30], [22, 34], [6, 34]], Z[0]);
+  slant(g, 19.2, 26, 20.0, 32, 1.8, Z[0]);
+  // 斜颈
+  taper(g, 13, 21, 13.6, 25.4, 3.4, 4.6, Z[0]);
+  // 头：卵形颅骨 + 前探下颌
   const hx = 10 + (f >= 2 ? 1 : 0);
   const hy = 12 - (f >= 1 ? 1 : 0);
-  g.fillStyle = Z[1];
-  g.fillRect(hx + 1, hy, 7, 9);
-  g.fillRect(hx, hy + 1, 9, 7);
-  g.fillStyle = Z[2];
-  g.fillRect(hx + 1, hy + 1, 6, 2);
-  g.fillStyle = HAIR;
-  g.fillRect(hx + 1, hy, 7, 2);
-  g.fillRect(hx, hy + 1, 1, 3);
-  g.fillRect(hx + 8, hy + 1, 1, 3);
-  g.fillStyle = Z[0];
-  g.fillRect(hx, hy + 7, 9, 2);
-  g.fillRect(hx + 8, hy + 2, 1, 5);
-  // 眼窝 + 眼 + 血口
-  g.fillStyle = Z[0];
-  g.fillRect(hx + 1, hy + 4, 3, 2);
-  g.fillRect(hx + 5, hy + 4, 3, 2);
-  g.fillStyle = EYE;
-  g.fillRect(hx + 2, hy + 4, 2, 2);
-  g.fillRect(hx + 6, hy + 4, 2, 2);
-  g.fillStyle = pal.blood.dark;
-  g.fillRect(hx + 2, hy + 7, 5, 1);
-  g.fillRect(hx + 4, hy + 8, 1, 1);
-  // 右臂往上刨
+  oval(g, hx + 4.3, hy + 4.4, 4.4, 4.4, Z[1]);
+  oval(g, hx + 4.0, hy + 3.8, 3.2, 3.0, Z[2]);
+  poly(g, [[hx - 0.2, hy + 5.4], [hx + 4.2, hy + 6.2], [hx + 4.0, hy + 9.2], [hx + 1.6, hy + 8.2]], Z[1]);
+  slant(g, hx + 1.2, hy + 1.0, hx + 7.4, hy + 0.6, 1.8, HAIR);
+  slant(g, hx + 0.6, hy + 1.8, hx + 1.4, hy + 4.2, 1.3, HAIR);
+  slant(g, hx + 7.8, hy + 1.8, hx + 8.2, hy + 5.2, 1.2, Z[0]);
+  slant(g, hx + 1.4, hy + 4.2, hx + 3.6, hy + 4.6, 1.4, Z[0]);
+  slant(g, hx + 4.6, hy + 4.6, hx + 7.0, hy + 4.2, 1.4, Z[0]);
+  px(g, hx + 2.0, hy + 4.4, 1.6, 1.3, EYE);
+  px(g, hx + 5.2, hy + 4.4, 1.6, 1.3, EYE);
+  slant(g, hx + 1.8, hy + 7.0, hx + 6.4, hy + 7.4, 1.4, pal.blood.dark);
+  px(g, hx + 4.4, hy + 7.6, 1, 1.6, pal.blood.dark);
+  // 右臂斜向上刨
   const handY = [20, 15, 10, 6][f];
   const handX = [23, 24, 24, 25][f];
-  const len = Math.max(3, Math.round(Math.hypot(handX - 20, handY - 27)));
-  limb(g, 20, 27, (handX - 20) / len, (handY - 27) / len, len, Z[1]);
-  g.fillStyle = Z[3];
-  g.fillRect(handX, handY, 3, 3);
-  g.fillStyle = Z[1];
-  g.fillRect(handX + 3, handY - 1, 1, 2);
+  taper(g, 19.6, 27.0, handX + 0.4, handY + 0.6, 3.6, 2.8, Z[1]);
+  oval(g, handX + 2.0, handY + 1.6, 1.8, 1.7, Z[3]);
+  slant(g, handX + 3.0, handY - 0.8, handX + 3.8, handY + 1.6, 1.2, Z[1]);
   // 左臂撑在堆上
-  g.fillStyle = Z[0];
-  g.fillRect(4, 29, 4, 3);
-  g.fillStyle = Z[1];
-  g.fillRect(5, 28, 3, 3);
+  taper(g, 8.4, 28.4, 5.4, 31.4, 3.2, 2.8, Z[0]);
+  oval(g, 5.6, 30.8, 1.7, 1.6, Z[1]);
 }
 
-/** 第二种：从堆里斜探出半个身子，歪着头只露一只眼，一手往左扒地 */
+/** 第二种：从堆里斜探出半个身子，歪着头只露一只眼，一手斜向左上方扒地 */
 function drawWriggler2(g: CanvasRenderingContext2D, f: number): void {
-  g.fillStyle = Z[1];
-  g.fillRect(9, 25, 13, 9);
-  g.fillRect(11, 22, 9, 6);
-  g.fillStyle = CLOTH2;
-  g.fillRect(10, 24, 11, 7);
-  g.fillStyle = CLOTH;
-  g.fillRect(11, 24, 7, 2);
-  g.fillStyle = Z[0];
-  g.fillRect(9, 31, 13, 3);
-  // 颈
-  g.fillStyle = Z[0];
-  g.fillRect(15, 19, 4, 4);
+  poly(g, [[9, 25], [21, 23], [22, 30], [21, 34], [8, 34], [7, 28]], Z[1]);
+  poly(g, [[10, 24], [20, 23], [21, 30], [10, 31.6]], CLOTH2);
+  slant(g, 11, 24.6, 18, 23.8, 1.6, CLOTH);
+  poly(g, [[8, 31], [22, 30], [22, 34], [8, 34]], Z[0]);
+  // 斜颈
+  taper(g, 15.4, 19, 15.8, 24, 3.4, 4.4, Z[0]);
   // 歪着的头
   const hx = 13 + (f === 3 ? 1 : 0);
   const hy = 11 - (f >= 1 ? 1 : 0);
-  g.fillStyle = Z[1];
-  g.fillRect(hx + 1, hy, 7, 9);
-  g.fillRect(hx, hy + 1, 9, 7);
-  g.fillStyle = Z[2];
-  g.fillRect(hx + 1, hy + 1, 6, 2);
-  g.fillStyle = HAIR;
-  g.fillRect(hx + 1, hy, 7, 2);
-  g.fillRect(hx, hy + 1, 1, 4);
-  g.fillRect(hx + 8, hy + 1, 1, 2);
-  g.fillStyle = Z[0];
-  g.fillRect(hx, hy + 7, 9, 2);
-  g.fillRect(hx + 8, hy + 2, 1, 5);
-  g.fillRect(hx + 1, hy + 4, 2, 2);
-  g.fillStyle = EYE;
-  g.fillRect(hx + 1, hy + 4, 2, 2);
-  g.fillStyle = pal.blood.dark;
-  g.fillRect(hx + 2, hy + 7, 4, 1);
-  g.fillStyle = Z[3];
-  g.fillRect(hx + 5, hy + 3, 2, 1);
-  g.fillStyle = Z[0];
-  g.fillRect(hx + 4, hy + 8, 4, 1);
-  // 往左扒地的手
+  oval(g, hx + 4.6, hy + 4.2, 4.5, 4.5, Z[1]);
+  oval(g, hx + 4.6, hy + 3.6, 3.3, 3.0, Z[2]);
+  poly(g, [[hx + 0.2, hy + 5.2], [hx + 4.6, hy + 6.2], [hx + 4.4, hy + 9.2], [hx + 1.8, hy + 8.0]], Z[1]);
+  slant(g, hx + 1.4, hy + 1.2, hx + 7.6, hy + 0.4, 1.9, HAIR);
+  slant(g, hx + 0.4, hy + 2.2, hx + 1.2, hy + 5.2, 1.3, HAIR);
+  slant(g, hx + 8.2, hy + 1.6, hx + 8.4, hy + 4.8, 1.2, HAIR);
+  slant(g, hx + 1.4, hy + 4.4, hx + 3.8, hy + 4.8, 1.5, Z[0]);
+  px(g, hx + 1.6, hy + 4.6, 2.0, 1.5, EYE);
+  slant(g, hx + 2.0, hy + 7.0, hx + 6.2, hy + 7.4, 1.4, pal.blood.dark);
+  px(g, hx + 5.4, hy + 3.2, 1.8, 1, Z[3]);
+  // 往左上扒地的手
   const handY = [22, 19, 15, 11][f];
   const handX = [6, 5, 5, 4][f];
-  const len = Math.max(3, Math.round(Math.hypot(handX - 11, handY - 27)));
-  limb(g, 11, 27, (handX - 11) / len, (handY - 27) / len, len, Z[1]);
-  g.fillStyle = Z[3];
-  g.fillRect(handX - 1, handY, 3, 3);
-  // 另一条胳膊垂在身侧
-  g.fillStyle = Z[1];
-  g.fillRect(21, 27, 3, 6);
-  g.fillStyle = Z[3];
-  g.fillRect(21, 32, 3, 2);
+  taper(g, 10.8, 27.2, handX + 0.6, handY + 0.6, 3.4, 2.8, Z[1]);
+  oval(g, handX + 1.6, handY + 1.6, 1.8, 1.7, Z[3]);
+  // 另一条胳膊斜垂在身侧
+  taper(g, 21.4, 26.8, 22.0, 32.4, 3.2, 2.6, Z[1]);
+  oval(g, 22.0, 32.2, 1.7, 1.5, Z[3]);
 }
 
 function makeWrigglers(): HTMLCanvasElement[][] {

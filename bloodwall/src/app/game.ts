@@ -7,13 +7,14 @@ import { pal } from '../render/palette';
 import { createSprites, type SpriteBank } from '../render/sprites';
 import { PileView } from '../render/pileView';
 import { drawScene } from '../render/scene';
-import { arrangeBtn, drawHud, heavyBtns, inRect } from '../ui/hud';
+import { arrangeBtn, drawHud, exitBtn, heavyBtns, inRect } from '../ui/hud';
 import { renderTitle } from '../ui/title';
 import { renderMetaScreen } from '../ui/meta';
-import { renderDeployOverlay, renderQuartermaster } from '../ui/quartermaster';
-import { renderLoot } from '../ui/loot';
+import { renderDeployOverlay } from '../ui/deploy';
+import { renderQuartermaster } from '../ui/quartermaster';
+import { renderDraftModal, renderLoot } from '../ui/loot';
 import { renderSettlement } from '../ui/settlement';
-import type { Hit, UiView } from '../ui/widgets';
+import type { Hit, MetaTab, QmTab, UiView } from '../ui/widgets';
 import economy from '../../data/economy.json';
 import {
   buyMeta,
@@ -52,7 +53,7 @@ import { overclockCost, upgradeCost } from '../world/progression';
 
 const STEP = 1 / 60;
 
-type Screen = 'title' | 'meta' | 'playing' | 'quartermaster' | 'loot' | 'settlement';
+type Screen = 'title' | 'meta' | 'playing' | 'quartermaster' | 'loot' | 'draft' | 'settlement';
 
 export class Game {
   private ctx: CanvasRenderingContext2D;
@@ -69,6 +70,8 @@ export class Game {
   private result: { victory: boolean; clearedWave: number } | null = null;
   private screen: Screen = 'title';
   private hits: Hit[] = [];
+  private metaTab: MetaTab = 'blueprint';
+  private qmTab: QmTab = 'shop';
 
   private paused = false;
   private hitstop = 0;
@@ -180,11 +183,26 @@ export class Game {
     this.resetFx();
   }
 
+  /** 回标题页：清空本局状态（中途退出不结算），停掉战场音效与血迹 */
+  private goTitle(): void {
+    this.run = null;
+    this.settle = null;
+    this.result = null;
+    this.paused = false;
+    this.inspectUid = null;
+    this.world = new World();
+    this.resetFx();
+    this.screen = 'title';
+    saveMeta(this.meta);
+  }
+
+  /** 波次结束（或首领战利品确认后）：准备下一波军需，先进入波次奖励弹窗 */
   private enterQuartermaster(): void {
     if (!this.run) return;
     this.run.nextWave = this.world.wave + 1;
     prepareQuartermaster(this.run, this.world, this.meta);
-    this.screen = 'quartermaster';
+    this.qmTab = 'shop';
+    this.screen = 'draft';
   }
 
   private finishRun(victory: boolean): void {
@@ -234,6 +252,8 @@ export class Game {
       result: this.result,
       screen: this.screen,
       muted: this.sfx.muted,
+      metaTab: this.metaTab,
+      qmTab: this.qmTab,
     };
   }
 
@@ -245,15 +265,27 @@ export class Game {
         this.sfx.play('uiStart');
         break;
       case 'meta':
+        this.metaTab = 'blueprint';
         this.screen = 'meta';
         this.sfx.play('uiClick');
         break;
+      case 'metaTab':
+        this.metaTab = arg as MetaTab;
+        this.sfx.play('uiClick');
+        break;
+      case 'qmTab':
+        this.qmTab = arg as QmTab;
+        this.sfx.play('uiClick');
+        break;
       case 'title':
-        this.screen = 'title';
-        this.settle = null;
-        this.result = null;
-        saveMeta(this.meta);
+        this.goTitle();
         this.sfx.play('uiBack');
+        break;
+      case 'exit':
+        if (this.run) {
+          this.goTitle();
+          this.sfx.play('uiBack');
+        }
         break;
       case 'contract+':
         if (contractUnlocked(this.meta)) {
@@ -347,8 +379,8 @@ export class Game {
         if (this.run && refreshShop(this.run, w, this.meta)) this.sfx.play('uiReroll');
         else this.sfx.play('uiError');
         break;
-      case 'advance':
-        if (this.run && draftReady(this.run) && !this.run.deploy && !this.run.arrangeOpen) {
+      case 'draftConfirm':
+        if (this.run && this.screen === 'draft' && !this.run.deploy && draftReady(this.run)) {
           const idx = this.run.draftChosen;
           if (!commitDraft(this.run, w)) {
             // 选中的槽位在确认时已不可用（例如重新摆位占用）：回到选位面板重选
@@ -358,8 +390,15 @@ export class Game {
               this.run.draftSlot = null;
               this.run.deploy = { source: 'draft', cardIdx: idx, card: failed };
             }
+            this.sfx.play('uiError');
             break;
           }
+          this.screen = 'quartermaster';
+          this.sfx.play('uiConfirm');
+        }
+        break;
+      case 'advance':
+        if (this.run && !this.run.deploy && !this.run.arrangeOpen) {
           w.startWave(this.run.nextWave);
           this.screen = 'playing';
           this.inspectUid = null;
@@ -461,6 +500,20 @@ export class Game {
       }
       return;
     }
+    if (this.screen === 'draft') {
+      if (this.run?.deploy) {
+        if (e.code === 'Escape') this.handleAction('deployCancel');
+        return;
+      }
+      if (e.code === 'Digit1') this.handleAction('pick', 0);
+      else if (e.code === 'Digit2') this.handleAction('pick', 1);
+      else if (e.code === 'Digit3') this.handleAction('pick', 2);
+      else if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault();
+        this.handleAction('draftConfirm');
+      } else if (e.code === 'Escape') this.handleAction('reroll');
+      return;
+    }
     if (this.screen === 'quartermaster') {
       if (this.run?.deploy) {
         if (e.code === 'Escape') this.handleAction('deployCancel');
@@ -470,13 +523,13 @@ export class Game {
         if (e.code === 'Escape') this.handleAction('arrangeClose');
         return;
       }
-      if (e.code === 'Digit1') this.handleAction('pick', 0);
-      else if (e.code === 'Digit2') this.handleAction('pick', 1);
-      else if (e.code === 'Digit3') this.handleAction('pick', 2);
+      if (e.code === 'Digit1') this.handleAction('qmTab', 'shop');
+      else if (e.code === 'Digit2') this.handleAction('qmTab', 'upgrade');
+      else if (e.code === 'Digit3') this.handleAction('qmTab', 'intel');
       else if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
         this.handleAction('advance');
-      } else if (e.code === 'Escape') this.handleAction('reroll');
+      }
       return;
     }
     if (this.screen === 'loot') {
@@ -491,6 +544,9 @@ export class Game {
     }
     if (this.screen === 'meta') {
       if (e.code === 'Escape') this.handleAction('title');
+      else if (e.code === 'Digit1') this.handleAction('metaTab', 'blueprint');
+      else if (e.code === 'Digit2') this.handleAction('metaTab', 'perk');
+      else if (e.code === 'Digit3') this.handleAction('metaTab', 'buff');
       return;
     }
     if (e.code === 'KeyB' && this.run && this.world.status === 'playing') {
@@ -598,9 +654,14 @@ export class Game {
       }
     };
     if (this.run) consider(arrangeBtn, 'arrange', 0);
+    if (this.run) consider(exitBtn, 'exit', 0);
     for (let i = 0; i < heavyBtns.length; i++) consider(heavyBtns[i], 'heavy', i);
     if (bar === 'arrange') {
       this.handleAction('arrange');
+      return;
+    }
+    if (bar === 'exit') {
+      this.handleAction('exit');
       return;
     }
     if (bar === 'heavy') {
@@ -685,10 +746,9 @@ export class Game {
   private update(dt: number): void {
     this.realT += dt;
     this.flash = Math.max(0, this.flash - dt * 7);
-    // 兼容旧演示脚本：停在标题页时后台仍推进无波次的 demo 世界（正式流程走 startRun）
-    const legacyDemo = this.screen === 'title' && this.run === null && this.world.mode === 'demo';
-    if (this.screen !== 'playing' && !legacyDemo) return;
-    if (this.paused && !legacyDemo) return;
+    // 只有战斗页才推进世界：标题、整备、奖励与结算页都静止，不会在后台开火/出声
+    if (this.screen !== 'playing') return;
+    if (this.paused) return;
     if ((this.world.status as string) === 'defeat') {
       this.shake = Math.max(0, this.shake - 40 * dt);
       return;
@@ -795,6 +855,10 @@ export class Game {
     drawScene(ctx, this.world, { bg: this.bg, sprites: this.sprites, blood: this.blood, pileView: this.pileView }, sx, sy, this.flash, this.realT, hover);
     if (this.screen === 'quartermaster') {
       this.hits = renderQuartermaster(ctx, this.view());
+      return;
+    }
+    if (this.screen === 'draft') {
+      this.hits = this.run?.deploy ? renderDeployOverlay(ctx, this.view()) : renderDraftModal(ctx, this.view());
       return;
     }
     if (this.screen === 'playing' && this.run?.arrangeOpen) {

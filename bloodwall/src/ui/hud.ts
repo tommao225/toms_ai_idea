@@ -26,6 +26,13 @@ export const heavyBtns: Rect[] = [
 /** 顶栏左侧（标题/波次文字与武器区块之间）的蓝灰「阵型」按钮，与顶栏区块同高 60 */
 export const arrangeBtn: Rect = { x: 184, y: 8, w: 72, h: 60 };
 
+/** 顶栏最右侧「退出」按钮（回标题页），与区块同高 60；威胁区块相应缩窄让出位置 */
+export const exitBtn: Rect = { x: 1824, y: 8, w: 72, h: 60 };
+
+/** 顶栏威胁区块：1576 起、宽 238（1814 止），右侧留 10px 给「退出」按钮 */
+const THREAT_X = 1576;
+const THREAT_W = 238;
+
 export function inRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 }
@@ -174,11 +181,11 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
   drawGroup(ctx, 1430, PANEL_Y, 136, PANEL_H, pal.brass[1], 'rgba(196,148,70,0.12)', pal.brass[2]);
   inlineStat(ctx, 1450, CY, '废料', String(w.scrap), pal.brass[1], pal.brass[2], 22);
 
-  // ── 威胁区块（血红）：墙内（红）、尸山；达到失守阈值时区块与倒计时一起脉冲
+  // ── 威胁区块（血红，宽 238）：墙内 + 尸山；达失守阈值时改为墙内 + 失守倒计时并一起脉冲
   const inside = w.insideCount;
   const breaching = inside >= w.breachLimit;
   const thLine = breaching ? (pulse ? pal.blood.mist : pal.blood.bright) : pal.blood.mid;
-  drawGroup(ctx, 1576, PANEL_Y, 320, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright);
+  drawGroup(ctx, THREAT_X, PANEL_Y, THREAT_W, PANEL_H, thLine, 'rgba(143,29,43,0.20)', breaching ? thLine : pal.blood.bright);
   const dimLabel = 'rgba(224,96,104,0.72)';
   const tx = inlineStat(
     ctx,
@@ -190,18 +197,36 @@ function drawTopBar(ctx: CanvasRenderingContext2D, w: World, t: number): void {
     breaching && pulse ? pal.flash : pal.blood.mist,
     20,
   );
-  inlineStat(ctx, tx + 16, CY, '尸山', `${w.pile.volume}/${geo.maxZombies}`, dimLabel, pal.blood.mist, 20);
   if (breaching) {
     const remain = Math.max(0, w.breachHold - w.breachTimer);
-    text(ctx, `失守 ${remain.toFixed(1)}s`, 1878, CY, 16, pulse ? pal.flash : pal.blood.mist, 'right', true, true);
+    text(ctx, `失守 ${remain.toFixed(1)}s`, THREAT_X + THREAT_W - 14, CY, 16, pulse ? pal.flash : pal.blood.mist, 'right', true, true);
     // 区块底边：失守倒计时进度
-    const bw = 320 - 8;
+    const bw = THREAT_W - 8;
     ctx.fillStyle = 'rgba(10,10,8,0.55)';
     ctx.fillRect(1580, PANEL_Y + PANEL_H - 5, bw, 5);
     ctx.fillStyle = pal.blood.mist;
     ctx.fillRect(1580, PANEL_Y + PANEL_H - 5, Math.round(bw * Math.min(1, w.breachTimer / w.breachHold)), 5);
+  } else {
+    inlineStat(ctx, tx + 16, CY, '尸山', `${w.pile.volume}/${geo.maxZombies}`, dimLabel, pal.blood.mist, 20);
   }
   void ui;
+}
+
+/** 顶栏最右侧的「退出」按钮（回标题页）：中性钢灰，与区块同高的同套边框语言 */
+function drawExitButton(ctx: CanvasRenderingContext2D): void {
+  const b = exitBtn;
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  ctx.fillStyle = pal.gunmetal[2];
+  ctx.fillRect(b.x, b.y, b.w, b.h);
+  ctx.globalAlpha = 0.8;
+  ctx.strokeStyle = pal.gunmetal[2];
+  ctx.lineWidth = 1;
+  ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+  ctx.restore();
+  ctx.fillStyle = pal.gunmetal[3];
+  ctx.fillRect(b.x, b.y, 4, b.h);
+  text(ctx, '退出', b.x + 4 + (b.w - 4) / 2, b.y + b.h / 2, 24, pal.ui.text, 'center', false);
 }
 
 /** 顶栏左侧的「阵型」按钮（与区块同高 60）：与区块同一套边框语言——淡色叠底 + 1px 细边 + 左侧 4px 粗色条，浅字居中 */
@@ -227,6 +252,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, w: World, paused: boolean
   const ui = pal.ui;
   drawTopBar(ctx, w, t);
 
+  if (w.mode === 'run') drawExitButton(ctx);
   if (w.status === 'playing' && !paused && w.mode === 'run') drawArrangeButton(ctx);
 
   if (w.status === 'defeat') {
